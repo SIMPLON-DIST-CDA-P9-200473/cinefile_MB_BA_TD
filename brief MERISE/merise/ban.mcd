@@ -1,0 +1,19 @@
+%% MCD - Base Adresse Nationale (Gironde)
+%% Syntaxe Mocodo : le 1er attribut d'une entité est son identifiant.
+%% Rendu : mocodo -i ban.mcd --language fr
+
+CODE_POSTAL: code postal
+DESSERVIR, 1N COMMUNE, 1N CODE_POSTAL: libelle acheminement
+COMMUNE: code insee, nom commune
+
+DISTRIBUER, 01 ADRESSE, 1N CODE_POSTAL
+:
+APPARTENIR, 11 VOIE, 1N COMMUNE
+
+ADRESSE: id adresse, numero, indice repetition, nom lieu dit, certification commune
+SITUER, 11 ADRESSE, 1N VOIE
+VOIE: id voie, id fantoir, nom voie, nom afnor, source nom voie
+
+LOCALISER, 11 POSITION, 1N ADRESSE
+POSITION: id position, longitude, latitude, x lambert93, y lambert93, type position, source position
+:
