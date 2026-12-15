@@ -1,33 +1,11 @@
 export default function RegisterPage() {
   return (
-    <main className="min-h-screen flex items-center justify-center">
-      <div className="card bg-base-100 shadow-xl w-96">
+    <main className="flex justify-center py-20">
+      <div className="card w-96 bg-base-100 shadow-xl">
         <div className="card-body">
-          <h1 className="text-2xl font-bold">
+          <h1 className="card-title">
             Inscription
           </h1>
-
-          <input
-            type="text"
-            placeholder="Pseudo"
-            className="input input-bordered"
-          />
-
-          <input
-            type="email"
-            placeholder="Email"
-            className="input input-bordered"
-          />
-
-          <input
-            type="password"
-            placeholder="Mot de passe"
-            className="input input-bordered"
-          />
-
-          <button className="btn btn-primary">
-            Créer un compte
-          </button>
         </div>
       </div>
     </main>
