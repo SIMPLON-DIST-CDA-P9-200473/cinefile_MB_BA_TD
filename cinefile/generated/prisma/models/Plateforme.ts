@@ -27,67 +27,67 @@ export type AggregatePlateforme = {
 }
 
 export type PlateformeAvgAggregateOutputType = {
-  idPlateforme: number | null
-  idTmdbPlateforme: number | null
+  id: number | null
+  idTmdb: number | null
 }
 
 export type PlateformeSumAggregateOutputType = {
-  idPlateforme: number | null
-  idTmdbPlateforme: number | null
+  id: number | null
+  idTmdb: number | null
 }
 
 export type PlateformeMinAggregateOutputType = {
-  idPlateforme: number | null
-  idTmdbPlateforme: number | null
-  nomPlateforme: string | null
-  logoPlateforme: string | null
+  id: number | null
+  idTmdb: number | null
+  nom: string | null
+  logo: string | null
 }
 
 export type PlateformeMaxAggregateOutputType = {
-  idPlateforme: number | null
-  idTmdbPlateforme: number | null
-  nomPlateforme: string | null
-  logoPlateforme: string | null
+  id: number | null
+  idTmdb: number | null
+  nom: string | null
+  logo: string | null
 }
 
 export type PlateformeCountAggregateOutputType = {
-  idPlateforme: number
-  idTmdbPlateforme: number
-  nomPlateforme: number
-  logoPlateforme: number
+  id: number
+  idTmdb: number
+  nom: number
+  logo: number
   _all: number
 }
 
 
 export type PlateformeAvgAggregateInputType = {
-  idPlateforme?: true
-  idTmdbPlateforme?: true
+  id?: true
+  idTmdb?: true
 }
 
 export type PlateformeSumAggregateInputType = {
-  idPlateforme?: true
-  idTmdbPlateforme?: true
+  id?: true
+  idTmdb?: true
 }
 
 export type PlateformeMinAggregateInputType = {
-  idPlateforme?: true
-  idTmdbPlateforme?: true
-  nomPlateforme?: true
-  logoPlateforme?: true
+  id?: true
+  idTmdb?: true
+  nom?: true
+  logo?: true
 }
 
 export type PlateformeMaxAggregateInputType = {
-  idPlateforme?: true
-  idTmdbPlateforme?: true
-  nomPlateforme?: true
-  logoPlateforme?: true
+  id?: true
+  idTmdb?: true
+  nom?: true
+  logo?: true
 }
 
 export type PlateformeCountAggregateInputType = {
-  idPlateforme?: true
-  idTmdbPlateforme?: true
-  nomPlateforme?: true
-  logoPlateforme?: true
+  id?: true
+  idTmdb?: true
+  nom?: true
+  logo?: true
   _all?: true
 }
 
@@ -178,10 +178,10 @@ export type PlateformeGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inter
 }
 
 export type PlateformeGroupByOutputType = {
-  idPlateforme: number
-  idTmdbPlateforme: number
-  nomPlateforme: string
-  logoPlateforme: string
+  id: number
+  idTmdb: number
+  nom: string
+  logo: string
   _count: PlateformeCountAggregateOutputType | null
   _avg: PlateformeAvgAggregateOutputType | null
   _sum: PlateformeSumAggregateOutputType | null
@@ -208,37 +208,37 @@ export type PlateformeWhereInput = {
   AND?: Prisma.PlateformeWhereInput | Prisma.PlateformeWhereInput[]
   OR?: Prisma.PlateformeWhereInput[]
   NOT?: Prisma.PlateformeWhereInput | Prisma.PlateformeWhereInput[]
-  idPlateforme?: Prisma.IntFilter<"Plateforme"> | number
-  idTmdbPlateforme?: Prisma.IntFilter<"Plateforme"> | number
-  nomPlateforme?: Prisma.StringFilter<"Plateforme"> | string
-  logoPlateforme?: Prisma.StringFilter<"Plateforme"> | string
+  id?: Prisma.IntFilter<"Plateforme"> | number
+  idTmdb?: Prisma.IntFilter<"Plateforme"> | number
+  nom?: Prisma.StringFilter<"Plateforme"> | string
+  logo?: Prisma.StringFilter<"Plateforme"> | string
   disponibilites?: Prisma.EtreDisponibleListRelationFilter
 }
 
 export type PlateformeOrderByWithRelationInput = {
-  idPlateforme?: Prisma.SortOrder
-  idTmdbPlateforme?: Prisma.SortOrder
-  nomPlateforme?: Prisma.SortOrder
-  logoPlateforme?: Prisma.SortOrder
+  id?: Prisma.SortOrder
+  idTmdb?: Prisma.SortOrder
+  nom?: Prisma.SortOrder
+  logo?: Prisma.SortOrder
   disponibilites?: Prisma.EtreDisponibleOrderByRelationAggregateInput
 }
 
 export type PlateformeWhereUniqueInput = Prisma.AtLeast<{
-  idPlateforme?: number
-  idTmdbPlateforme?: number
-  nomPlateforme?: string
+  id?: number
+  idTmdb?: number
+  nom?: string
   AND?: Prisma.PlateformeWhereInput | Prisma.PlateformeWhereInput[]
   OR?: Prisma.PlateformeWhereInput[]
   NOT?: Prisma.PlateformeWhereInput | Prisma.PlateformeWhereInput[]
-  logoPlateforme?: Prisma.StringFilter<"Plateforme"> | string
+  logo?: Prisma.StringFilter<"Plateforme"> | string
   disponibilites?: Prisma.EtreDisponibleListRelationFilter
-}, "idPlateforme" | "idTmdbPlateforme" | "nomPlateforme">
+}, "id" | "idTmdb" | "nom">
 
 export type PlateformeOrderByWithAggregationInput = {
-  idPlateforme?: Prisma.SortOrder
-  idTmdbPlateforme?: Prisma.SortOrder
-  nomPlateforme?: Prisma.SortOrder
-  logoPlateforme?: Prisma.SortOrder
+  id?: Prisma.SortOrder
+  idTmdb?: Prisma.SortOrder
+  nom?: Prisma.SortOrder
+  logo?: Prisma.SortOrder
   _count?: Prisma.PlateformeCountOrderByAggregateInput
   _avg?: Prisma.PlateformeAvgOrderByAggregateInput
   _max?: Prisma.PlateformeMaxOrderByAggregateInput
@@ -250,91 +250,91 @@ export type PlateformeScalarWhereWithAggregatesInput = {
   AND?: Prisma.PlateformeScalarWhereWithAggregatesInput | Prisma.PlateformeScalarWhereWithAggregatesInput[]
   OR?: Prisma.PlateformeScalarWhereWithAggregatesInput[]
   NOT?: Prisma.PlateformeScalarWhereWithAggregatesInput | Prisma.PlateformeScalarWhereWithAggregatesInput[]
-  idPlateforme?: Prisma.IntWithAggregatesFilter<"Plateforme"> | number
-  idTmdbPlateforme?: Prisma.IntWithAggregatesFilter<"Plateforme"> | number
-  nomPlateforme?: Prisma.StringWithAggregatesFilter<"Plateforme"> | string
-  logoPlateforme?: Prisma.StringWithAggregatesFilter<"Plateforme"> | string
+  id?: Prisma.IntWithAggregatesFilter<"Plateforme"> | number
+  idTmdb?: Prisma.IntWithAggregatesFilter<"Plateforme"> | number
+  nom?: Prisma.StringWithAggregatesFilter<"Plateforme"> | string
+  logo?: Prisma.StringWithAggregatesFilter<"Plateforme"> | string
 }
 
 export type PlateformeCreateInput = {
-  idTmdbPlateforme: number
-  nomPlateforme: string
-  logoPlateforme: string
+  idTmdb: number
+  nom: string
+  logo: string
   disponibilites?: Prisma.EtreDisponibleCreateNestedManyWithoutPlateformeInput
 }
 
 export type PlateformeUncheckedCreateInput = {
-  idPlateforme?: number
-  idTmdbPlateforme: number
-  nomPlateforme: string
-  logoPlateforme: string
+  id?: number
+  idTmdb: number
+  nom: string
+  logo: string
   disponibilites?: Prisma.EtreDisponibleUncheckedCreateNestedManyWithoutPlateformeInput
 }
 
 export type PlateformeUpdateInput = {
-  idTmdbPlateforme?: Prisma.IntFieldUpdateOperationsInput | number
-  nomPlateforme?: Prisma.StringFieldUpdateOperationsInput | string
-  logoPlateforme?: Prisma.StringFieldUpdateOperationsInput | string
+  idTmdb?: Prisma.IntFieldUpdateOperationsInput | number
+  nom?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.StringFieldUpdateOperationsInput | string
   disponibilites?: Prisma.EtreDisponibleUpdateManyWithoutPlateformeNestedInput
 }
 
 export type PlateformeUncheckedUpdateInput = {
-  idPlateforme?: Prisma.IntFieldUpdateOperationsInput | number
-  idTmdbPlateforme?: Prisma.IntFieldUpdateOperationsInput | number
-  nomPlateforme?: Prisma.StringFieldUpdateOperationsInput | string
-  logoPlateforme?: Prisma.StringFieldUpdateOperationsInput | string
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  idTmdb?: Prisma.IntFieldUpdateOperationsInput | number
+  nom?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.StringFieldUpdateOperationsInput | string
   disponibilites?: Prisma.EtreDisponibleUncheckedUpdateManyWithoutPlateformeNestedInput
 }
 
 export type PlateformeCreateManyInput = {
-  idPlateforme?: number
-  idTmdbPlateforme: number
-  nomPlateforme: string
-  logoPlateforme: string
+  id?: number
+  idTmdb: number
+  nom: string
+  logo: string
 }
 
 export type PlateformeUpdateManyMutationInput = {
-  idTmdbPlateforme?: Prisma.IntFieldUpdateOperationsInput | number
-  nomPlateforme?: Prisma.StringFieldUpdateOperationsInput | string
-  logoPlateforme?: Prisma.StringFieldUpdateOperationsInput | string
+  idTmdb?: Prisma.IntFieldUpdateOperationsInput | number
+  nom?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type PlateformeUncheckedUpdateManyInput = {
-  idPlateforme?: Prisma.IntFieldUpdateOperationsInput | number
-  idTmdbPlateforme?: Prisma.IntFieldUpdateOperationsInput | number
-  nomPlateforme?: Prisma.StringFieldUpdateOperationsInput | string
-  logoPlateforme?: Prisma.StringFieldUpdateOperationsInput | string
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  idTmdb?: Prisma.IntFieldUpdateOperationsInput | number
+  nom?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type PlateformeCountOrderByAggregateInput = {
-  idPlateforme?: Prisma.SortOrder
-  idTmdbPlateforme?: Prisma.SortOrder
-  nomPlateforme?: Prisma.SortOrder
-  logoPlateforme?: Prisma.SortOrder
+  id?: Prisma.SortOrder
+  idTmdb?: Prisma.SortOrder
+  nom?: Prisma.SortOrder
+  logo?: Prisma.SortOrder
 }
 
 export type PlateformeAvgOrderByAggregateInput = {
-  idPlateforme?: Prisma.SortOrder
-  idTmdbPlateforme?: Prisma.SortOrder
+  id?: Prisma.SortOrder
+  idTmdb?: Prisma.SortOrder
 }
 
 export type PlateformeMaxOrderByAggregateInput = {
-  idPlateforme?: Prisma.SortOrder
-  idTmdbPlateforme?: Prisma.SortOrder
-  nomPlateforme?: Prisma.SortOrder
-  logoPlateforme?: Prisma.SortOrder
+  id?: Prisma.SortOrder
+  idTmdb?: Prisma.SortOrder
+  nom?: Prisma.SortOrder
+  logo?: Prisma.SortOrder
 }
 
 export type PlateformeMinOrderByAggregateInput = {
-  idPlateforme?: Prisma.SortOrder
-  idTmdbPlateforme?: Prisma.SortOrder
-  nomPlateforme?: Prisma.SortOrder
-  logoPlateforme?: Prisma.SortOrder
+  id?: Prisma.SortOrder
+  idTmdb?: Prisma.SortOrder
+  nom?: Prisma.SortOrder
+  logo?: Prisma.SortOrder
 }
 
 export type PlateformeSumOrderByAggregateInput = {
-  idPlateforme?: Prisma.SortOrder
-  idTmdbPlateforme?: Prisma.SortOrder
+  id?: Prisma.SortOrder
+  idTmdb?: Prisma.SortOrder
 }
 
 export type PlateformeScalarRelationFilter = {
@@ -357,16 +357,16 @@ export type PlateformeUpdateOneRequiredWithoutDisponibilitesNestedInput = {
 }
 
 export type PlateformeCreateWithoutDisponibilitesInput = {
-  idTmdbPlateforme: number
-  nomPlateforme: string
-  logoPlateforme: string
+  idTmdb: number
+  nom: string
+  logo: string
 }
 
 export type PlateformeUncheckedCreateWithoutDisponibilitesInput = {
-  idPlateforme?: number
-  idTmdbPlateforme: number
-  nomPlateforme: string
-  logoPlateforme: string
+  id?: number
+  idTmdb: number
+  nom: string
+  logo: string
 }
 
 export type PlateformeCreateOrConnectWithoutDisponibilitesInput = {
@@ -386,16 +386,16 @@ export type PlateformeUpdateToOneWithWhereWithoutDisponibilitesInput = {
 }
 
 export type PlateformeUpdateWithoutDisponibilitesInput = {
-  idTmdbPlateforme?: Prisma.IntFieldUpdateOperationsInput | number
-  nomPlateforme?: Prisma.StringFieldUpdateOperationsInput | string
-  logoPlateforme?: Prisma.StringFieldUpdateOperationsInput | string
+  idTmdb?: Prisma.IntFieldUpdateOperationsInput | number
+  nom?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type PlateformeUncheckedUpdateWithoutDisponibilitesInput = {
-  idPlateforme?: Prisma.IntFieldUpdateOperationsInput | number
-  idTmdbPlateforme?: Prisma.IntFieldUpdateOperationsInput | number
-  nomPlateforme?: Prisma.StringFieldUpdateOperationsInput | string
-  logoPlateforme?: Prisma.StringFieldUpdateOperationsInput | string
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  idTmdb?: Prisma.IntFieldUpdateOperationsInput | number
+  nom?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 
@@ -430,36 +430,36 @@ export type PlateformeCountOutputTypeCountDisponibilitesArgs<ExtArgs extends run
 
 
 export type PlateformeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  idPlateforme?: boolean
-  idTmdbPlateforme?: boolean
-  nomPlateforme?: boolean
-  logoPlateforme?: boolean
+  id?: boolean
+  idTmdb?: boolean
+  nom?: boolean
+  logo?: boolean
   disponibilites?: boolean | Prisma.Plateforme$disponibilitesArgs<ExtArgs>
   _count?: boolean | Prisma.PlateformeCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["plateforme"]>
 
 export type PlateformeSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  idPlateforme?: boolean
-  idTmdbPlateforme?: boolean
-  nomPlateforme?: boolean
-  logoPlateforme?: boolean
+  id?: boolean
+  idTmdb?: boolean
+  nom?: boolean
+  logo?: boolean
 }, ExtArgs["result"]["plateforme"]>
 
 export type PlateformeSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  idPlateforme?: boolean
-  idTmdbPlateforme?: boolean
-  nomPlateforme?: boolean
-  logoPlateforme?: boolean
+  id?: boolean
+  idTmdb?: boolean
+  nom?: boolean
+  logo?: boolean
 }, ExtArgs["result"]["plateforme"]>
 
 export type PlateformeSelectScalar = {
-  idPlateforme?: boolean
-  idTmdbPlateforme?: boolean
-  nomPlateforme?: boolean
-  logoPlateforme?: boolean
+  id?: boolean
+  idTmdb?: boolean
+  nom?: boolean
+  logo?: boolean
 }
 
-export type PlateformeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"idPlateforme" | "idTmdbPlateforme" | "nomPlateforme" | "logoPlateforme", ExtArgs["result"]["plateforme"]>
+export type PlateformeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "idTmdb" | "nom" | "logo", ExtArgs["result"]["plateforme"]>
 export type PlateformeInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   disponibilites?: boolean | Prisma.Plateforme$disponibilitesArgs<ExtArgs>
   _count?: boolean | Prisma.PlateformeCountOutputTypeDefaultArgs<ExtArgs>
@@ -473,10 +473,10 @@ export type $PlateformePayload<ExtArgs extends runtime.Types.Extensions.Internal
     disponibilites: Prisma.$EtreDisponiblePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    idPlateforme: number
-    idTmdbPlateforme: number
-    nomPlateforme: string
-    logoPlateforme: string
+    id: number
+    idTmdb: number
+    nom: string
+    logo: string
   }, ExtArgs["result"]["plateforme"]>
   composites: {}
 }
@@ -560,8 +560,8 @@ export interface PlateformeDelegate<ExtArgs extends runtime.Types.Extensions.Int
    * // Get first 10 Plateformes
    * const plateformes = await prisma.plateforme.findMany({ take: 10 })
    * 
-   * // Only select the `idPlateforme`
-   * const plateformeWithIdPlateformeOnly = await prisma.plateforme.findMany({ select: { idPlateforme: true } })
+   * // Only select the `id`
+   * const plateformeWithIdOnly = await prisma.plateforme.findMany({ select: { id: true } })
    * 
    */
   findMany<T extends PlateformeFindManyArgs>(args?: Prisma.SelectSubset<T, PlateformeFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlateformePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -605,9 +605,9 @@ export interface PlateformeDelegate<ExtArgs extends runtime.Types.Extensions.Int
    *   ]
    * })
    * 
-   * // Create many Plateformes and only return the `idPlateforme`
-   * const plateformeWithIdPlateformeOnly = await prisma.plateforme.createManyAndReturn({
-   *   select: { idPlateforme: true },
+   * // Create many Plateformes and only return the `id`
+   * const plateformeWithIdOnly = await prisma.plateforme.createManyAndReturn({
+   *   select: { id: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -696,9 +696,9 @@ export interface PlateformeDelegate<ExtArgs extends runtime.Types.Extensions.Int
    *   ]
    * })
    * 
-   * // Update zero or more Plateformes and only return the `idPlateforme`
-   * const plateformeWithIdPlateformeOnly = await prisma.plateforme.updateManyAndReturn({
-   *   select: { idPlateforme: true },
+   * // Update zero or more Plateformes and only return the `id`
+   * const plateformeWithIdOnly = await prisma.plateforme.updateManyAndReturn({
+   *   select: { id: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -901,10 +901,10 @@ export interface Prisma__PlateformeClient<T, Null = never, ExtArgs extends runti
  * Fields of the Plateforme model
  */
 export interface PlateformeFieldRefs {
-  readonly idPlateforme: Prisma.FieldRef<"Plateforme", 'Int'>
-  readonly idTmdbPlateforme: Prisma.FieldRef<"Plateforme", 'Int'>
-  readonly nomPlateforme: Prisma.FieldRef<"Plateforme", 'String'>
-  readonly logoPlateforme: Prisma.FieldRef<"Plateforme", 'String'>
+  readonly id: Prisma.FieldRef<"Plateforme", 'Int'>
+  readonly idTmdb: Prisma.FieldRef<"Plateforme", 'Int'>
+  readonly nom: Prisma.FieldRef<"Plateforme", 'String'>
+  readonly logo: Prisma.FieldRef<"Plateforme", 'String'>
 }
     
 

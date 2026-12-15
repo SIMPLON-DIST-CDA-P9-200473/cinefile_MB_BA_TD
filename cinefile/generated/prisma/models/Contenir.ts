@@ -27,71 +27,71 @@ export type AggregateContenir = {
 }
 
 export type ContenirAvgAggregateOutputType = {
-  listeId: number | null
-  filmId: number | null
-  positionFilmListe: number | null
+  idListe: number | null
+  idFilm: number | null
+  position: number | null
 }
 
 export type ContenirSumAggregateOutputType = {
-  listeId: number | null
-  filmId: number | null
-  positionFilmListe: number | null
+  idListe: number | null
+  idFilm: number | null
+  position: number | null
 }
 
 export type ContenirMinAggregateOutputType = {
-  listeId: number | null
-  filmId: number | null
-  positionFilmListe: number | null
-  dateAjoutListe: Date | null
+  idListe: number | null
+  idFilm: number | null
+  position: number | null
+  dateAjout: Date | null
 }
 
 export type ContenirMaxAggregateOutputType = {
-  listeId: number | null
-  filmId: number | null
-  positionFilmListe: number | null
-  dateAjoutListe: Date | null
+  idListe: number | null
+  idFilm: number | null
+  position: number | null
+  dateAjout: Date | null
 }
 
 export type ContenirCountAggregateOutputType = {
-  listeId: number
-  filmId: number
-  positionFilmListe: number
-  dateAjoutListe: number
+  idListe: number
+  idFilm: number
+  position: number
+  dateAjout: number
   _all: number
 }
 
 
 export type ContenirAvgAggregateInputType = {
-  listeId?: true
-  filmId?: true
-  positionFilmListe?: true
+  idListe?: true
+  idFilm?: true
+  position?: true
 }
 
 export type ContenirSumAggregateInputType = {
-  listeId?: true
-  filmId?: true
-  positionFilmListe?: true
+  idListe?: true
+  idFilm?: true
+  position?: true
 }
 
 export type ContenirMinAggregateInputType = {
-  listeId?: true
-  filmId?: true
-  positionFilmListe?: true
-  dateAjoutListe?: true
+  idListe?: true
+  idFilm?: true
+  position?: true
+  dateAjout?: true
 }
 
 export type ContenirMaxAggregateInputType = {
-  listeId?: true
-  filmId?: true
-  positionFilmListe?: true
-  dateAjoutListe?: true
+  idListe?: true
+  idFilm?: true
+  position?: true
+  dateAjout?: true
 }
 
 export type ContenirCountAggregateInputType = {
-  listeId?: true
-  filmId?: true
-  positionFilmListe?: true
-  dateAjoutListe?: true
+  idListe?: true
+  idFilm?: true
+  position?: true
+  dateAjout?: true
   _all?: true
 }
 
@@ -182,10 +182,10 @@ export type ContenirGroupByArgs<ExtArgs extends runtime.Types.Extensions.Interna
 }
 
 export type ContenirGroupByOutputType = {
-  listeId: number
-  filmId: number
-  positionFilmListe: number
-  dateAjoutListe: Date
+  idListe: number
+  idFilm: number
+  position: number
+  dateAjout: Date
   _count: ContenirCountAggregateOutputType | null
   _avg: ContenirAvgAggregateOutputType | null
   _sum: ContenirSumAggregateOutputType | null
@@ -212,42 +212,42 @@ export type ContenirWhereInput = {
   AND?: Prisma.ContenirWhereInput | Prisma.ContenirWhereInput[]
   OR?: Prisma.ContenirWhereInput[]
   NOT?: Prisma.ContenirWhereInput | Prisma.ContenirWhereInput[]
-  listeId?: Prisma.IntFilter<"Contenir"> | number
-  filmId?: Prisma.IntFilter<"Contenir"> | number
-  positionFilmListe?: Prisma.IntFilter<"Contenir"> | number
-  dateAjoutListe?: Prisma.DateTimeFilter<"Contenir"> | Date | string
+  idListe?: Prisma.IntFilter<"Contenir"> | number
+  idFilm?: Prisma.IntFilter<"Contenir"> | number
+  position?: Prisma.IntFilter<"Contenir"> | number
+  dateAjout?: Prisma.DateTimeFilter<"Contenir"> | Date | string
   liste?: Prisma.XOR<Prisma.ListeScalarRelationFilter, Prisma.ListeWhereInput>
   film?: Prisma.XOR<Prisma.FilmScalarRelationFilter, Prisma.FilmWhereInput>
 }
 
 export type ContenirOrderByWithRelationInput = {
-  listeId?: Prisma.SortOrder
-  filmId?: Prisma.SortOrder
-  positionFilmListe?: Prisma.SortOrder
-  dateAjoutListe?: Prisma.SortOrder
+  idListe?: Prisma.SortOrder
+  idFilm?: Prisma.SortOrder
+  position?: Prisma.SortOrder
+  dateAjout?: Prisma.SortOrder
   liste?: Prisma.ListeOrderByWithRelationInput
   film?: Prisma.FilmOrderByWithRelationInput
 }
 
 export type ContenirWhereUniqueInput = Prisma.AtLeast<{
-  listeId_positionFilmListe?: Prisma.ContenirListeIdPositionFilmListeCompoundUniqueInput
-  listeId_filmId?: Prisma.ContenirListeIdFilmIdCompoundUniqueInput
+  idListe_position?: Prisma.ContenirIdListePositionCompoundUniqueInput
+  idListe_idFilm?: Prisma.ContenirIdListeIdFilmCompoundUniqueInput
   AND?: Prisma.ContenirWhereInput | Prisma.ContenirWhereInput[]
   OR?: Prisma.ContenirWhereInput[]
   NOT?: Prisma.ContenirWhereInput | Prisma.ContenirWhereInput[]
-  listeId?: Prisma.IntFilter<"Contenir"> | number
-  filmId?: Prisma.IntFilter<"Contenir"> | number
-  positionFilmListe?: Prisma.IntFilter<"Contenir"> | number
-  dateAjoutListe?: Prisma.DateTimeFilter<"Contenir"> | Date | string
+  idListe?: Prisma.IntFilter<"Contenir"> | number
+  idFilm?: Prisma.IntFilter<"Contenir"> | number
+  position?: Prisma.IntFilter<"Contenir"> | number
+  dateAjout?: Prisma.DateTimeFilter<"Contenir"> | Date | string
   liste?: Prisma.XOR<Prisma.ListeScalarRelationFilter, Prisma.ListeWhereInput>
   film?: Prisma.XOR<Prisma.FilmScalarRelationFilter, Prisma.FilmWhereInput>
-}, "listeId_filmId" | "listeId_positionFilmListe">
+}, "idListe_idFilm" | "idListe_position">
 
 export type ContenirOrderByWithAggregationInput = {
-  listeId?: Prisma.SortOrder
-  filmId?: Prisma.SortOrder
-  positionFilmListe?: Prisma.SortOrder
-  dateAjoutListe?: Prisma.SortOrder
+  idListe?: Prisma.SortOrder
+  idFilm?: Prisma.SortOrder
+  position?: Prisma.SortOrder
+  dateAjout?: Prisma.SortOrder
   _count?: Prisma.ContenirCountOrderByAggregateInput
   _avg?: Prisma.ContenirAvgOrderByAggregateInput
   _max?: Prisma.ContenirMaxOrderByAggregateInput
@@ -259,57 +259,57 @@ export type ContenirScalarWhereWithAggregatesInput = {
   AND?: Prisma.ContenirScalarWhereWithAggregatesInput | Prisma.ContenirScalarWhereWithAggregatesInput[]
   OR?: Prisma.ContenirScalarWhereWithAggregatesInput[]
   NOT?: Prisma.ContenirScalarWhereWithAggregatesInput | Prisma.ContenirScalarWhereWithAggregatesInput[]
-  listeId?: Prisma.IntWithAggregatesFilter<"Contenir"> | number
-  filmId?: Prisma.IntWithAggregatesFilter<"Contenir"> | number
-  positionFilmListe?: Prisma.IntWithAggregatesFilter<"Contenir"> | number
-  dateAjoutListe?: Prisma.DateTimeWithAggregatesFilter<"Contenir"> | Date | string
+  idListe?: Prisma.IntWithAggregatesFilter<"Contenir"> | number
+  idFilm?: Prisma.IntWithAggregatesFilter<"Contenir"> | number
+  position?: Prisma.IntWithAggregatesFilter<"Contenir"> | number
+  dateAjout?: Prisma.DateTimeWithAggregatesFilter<"Contenir"> | Date | string
 }
 
 export type ContenirCreateInput = {
-  positionFilmListe: number
-  dateAjoutListe?: Date | string
+  position: number
+  dateAjout?: Date | string
   liste: Prisma.ListeCreateNestedOneWithoutFilmsInput
-  film: Prisma.FilmCreateNestedOneWithoutContenusInput
+  film: Prisma.FilmCreateNestedOneWithoutListesInput
 }
 
 export type ContenirUncheckedCreateInput = {
-  listeId: number
-  filmId: number
-  positionFilmListe: number
-  dateAjoutListe?: Date | string
+  idListe: number
+  idFilm: number
+  position: number
+  dateAjout?: Date | string
 }
 
 export type ContenirUpdateInput = {
-  positionFilmListe?: Prisma.IntFieldUpdateOperationsInput | number
-  dateAjoutListe?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  dateAjout?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   liste?: Prisma.ListeUpdateOneRequiredWithoutFilmsNestedInput
-  film?: Prisma.FilmUpdateOneRequiredWithoutContenusNestedInput
+  film?: Prisma.FilmUpdateOneRequiredWithoutListesNestedInput
 }
 
 export type ContenirUncheckedUpdateInput = {
-  listeId?: Prisma.IntFieldUpdateOperationsInput | number
-  filmId?: Prisma.IntFieldUpdateOperationsInput | number
-  positionFilmListe?: Prisma.IntFieldUpdateOperationsInput | number
-  dateAjoutListe?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  idListe?: Prisma.IntFieldUpdateOperationsInput | number
+  idFilm?: Prisma.IntFieldUpdateOperationsInput | number
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  dateAjout?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ContenirCreateManyInput = {
-  listeId: number
-  filmId: number
-  positionFilmListe: number
-  dateAjoutListe?: Date | string
+  idListe: number
+  idFilm: number
+  position: number
+  dateAjout?: Date | string
 }
 
 export type ContenirUpdateManyMutationInput = {
-  positionFilmListe?: Prisma.IntFieldUpdateOperationsInput | number
-  dateAjoutListe?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  dateAjout?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ContenirUncheckedUpdateManyInput = {
-  listeId?: Prisma.IntFieldUpdateOperationsInput | number
-  filmId?: Prisma.IntFieldUpdateOperationsInput | number
-  positionFilmListe?: Prisma.IntFieldUpdateOperationsInput | number
-  dateAjoutListe?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  idListe?: Prisma.IntFieldUpdateOperationsInput | number
+  idFilm?: Prisma.IntFieldUpdateOperationsInput | number
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  dateAjout?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ContenirListRelationFilter = {
@@ -322,47 +322,47 @@ export type ContenirOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type ContenirListeIdPositionFilmListeCompoundUniqueInput = {
-  listeId: number
-  positionFilmListe: number
+export type ContenirIdListePositionCompoundUniqueInput = {
+  idListe: number
+  position: number
 }
 
-export type ContenirListeIdFilmIdCompoundUniqueInput = {
-  listeId: number
-  filmId: number
+export type ContenirIdListeIdFilmCompoundUniqueInput = {
+  idListe: number
+  idFilm: number
 }
 
 export type ContenirCountOrderByAggregateInput = {
-  listeId?: Prisma.SortOrder
-  filmId?: Prisma.SortOrder
-  positionFilmListe?: Prisma.SortOrder
-  dateAjoutListe?: Prisma.SortOrder
+  idListe?: Prisma.SortOrder
+  idFilm?: Prisma.SortOrder
+  position?: Prisma.SortOrder
+  dateAjout?: Prisma.SortOrder
 }
 
 export type ContenirAvgOrderByAggregateInput = {
-  listeId?: Prisma.SortOrder
-  filmId?: Prisma.SortOrder
-  positionFilmListe?: Prisma.SortOrder
+  idListe?: Prisma.SortOrder
+  idFilm?: Prisma.SortOrder
+  position?: Prisma.SortOrder
 }
 
 export type ContenirMaxOrderByAggregateInput = {
-  listeId?: Prisma.SortOrder
-  filmId?: Prisma.SortOrder
-  positionFilmListe?: Prisma.SortOrder
-  dateAjoutListe?: Prisma.SortOrder
+  idListe?: Prisma.SortOrder
+  idFilm?: Prisma.SortOrder
+  position?: Prisma.SortOrder
+  dateAjout?: Prisma.SortOrder
 }
 
 export type ContenirMinOrderByAggregateInput = {
-  listeId?: Prisma.SortOrder
-  filmId?: Prisma.SortOrder
-  positionFilmListe?: Prisma.SortOrder
-  dateAjoutListe?: Prisma.SortOrder
+  idListe?: Prisma.SortOrder
+  idFilm?: Prisma.SortOrder
+  position?: Prisma.SortOrder
+  dateAjout?: Prisma.SortOrder
 }
 
 export type ContenirSumOrderByAggregateInput = {
-  listeId?: Prisma.SortOrder
-  filmId?: Prisma.SortOrder
-  positionFilmListe?: Prisma.SortOrder
+  idListe?: Prisma.SortOrder
+  idFilm?: Prisma.SortOrder
+  position?: Prisma.SortOrder
 }
 
 export type ContenirCreateNestedManyWithoutFilmInput = {
@@ -450,15 +450,15 @@ export type ContenirUncheckedUpdateManyWithoutListeNestedInput = {
 }
 
 export type ContenirCreateWithoutFilmInput = {
-  positionFilmListe: number
-  dateAjoutListe?: Date | string
+  position: number
+  dateAjout?: Date | string
   liste: Prisma.ListeCreateNestedOneWithoutFilmsInput
 }
 
 export type ContenirUncheckedCreateWithoutFilmInput = {
-  listeId: number
-  positionFilmListe: number
-  dateAjoutListe?: Date | string
+  idListe: number
+  position: number
+  dateAjout?: Date | string
 }
 
 export type ContenirCreateOrConnectWithoutFilmInput = {
@@ -491,22 +491,22 @@ export type ContenirScalarWhereInput = {
   AND?: Prisma.ContenirScalarWhereInput | Prisma.ContenirScalarWhereInput[]
   OR?: Prisma.ContenirScalarWhereInput[]
   NOT?: Prisma.ContenirScalarWhereInput | Prisma.ContenirScalarWhereInput[]
-  listeId?: Prisma.IntFilter<"Contenir"> | number
-  filmId?: Prisma.IntFilter<"Contenir"> | number
-  positionFilmListe?: Prisma.IntFilter<"Contenir"> | number
-  dateAjoutListe?: Prisma.DateTimeFilter<"Contenir"> | Date | string
+  idListe?: Prisma.IntFilter<"Contenir"> | number
+  idFilm?: Prisma.IntFilter<"Contenir"> | number
+  position?: Prisma.IntFilter<"Contenir"> | number
+  dateAjout?: Prisma.DateTimeFilter<"Contenir"> | Date | string
 }
 
 export type ContenirCreateWithoutListeInput = {
-  positionFilmListe: number
-  dateAjoutListe?: Date | string
-  film: Prisma.FilmCreateNestedOneWithoutContenusInput
+  position: number
+  dateAjout?: Date | string
+  film: Prisma.FilmCreateNestedOneWithoutListesInput
 }
 
 export type ContenirUncheckedCreateWithoutListeInput = {
-  filmId: number
-  positionFilmListe: number
-  dateAjoutListe?: Date | string
+  idFilm: number
+  position: number
+  dateAjout?: Date | string
 }
 
 export type ContenirCreateOrConnectWithoutListeInput = {
@@ -536,90 +536,90 @@ export type ContenirUpdateManyWithWhereWithoutListeInput = {
 }
 
 export type ContenirCreateManyFilmInput = {
-  listeId: number
-  positionFilmListe: number
-  dateAjoutListe?: Date | string
+  idListe: number
+  position: number
+  dateAjout?: Date | string
 }
 
 export type ContenirUpdateWithoutFilmInput = {
-  positionFilmListe?: Prisma.IntFieldUpdateOperationsInput | number
-  dateAjoutListe?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  dateAjout?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   liste?: Prisma.ListeUpdateOneRequiredWithoutFilmsNestedInput
 }
 
 export type ContenirUncheckedUpdateWithoutFilmInput = {
-  listeId?: Prisma.IntFieldUpdateOperationsInput | number
-  positionFilmListe?: Prisma.IntFieldUpdateOperationsInput | number
-  dateAjoutListe?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  idListe?: Prisma.IntFieldUpdateOperationsInput | number
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  dateAjout?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ContenirUncheckedUpdateManyWithoutFilmInput = {
-  listeId?: Prisma.IntFieldUpdateOperationsInput | number
-  positionFilmListe?: Prisma.IntFieldUpdateOperationsInput | number
-  dateAjoutListe?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  idListe?: Prisma.IntFieldUpdateOperationsInput | number
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  dateAjout?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ContenirCreateManyListeInput = {
-  filmId: number
-  positionFilmListe: number
-  dateAjoutListe?: Date | string
+  idFilm: number
+  position: number
+  dateAjout?: Date | string
 }
 
 export type ContenirUpdateWithoutListeInput = {
-  positionFilmListe?: Prisma.IntFieldUpdateOperationsInput | number
-  dateAjoutListe?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  film?: Prisma.FilmUpdateOneRequiredWithoutContenusNestedInput
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  dateAjout?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  film?: Prisma.FilmUpdateOneRequiredWithoutListesNestedInput
 }
 
 export type ContenirUncheckedUpdateWithoutListeInput = {
-  filmId?: Prisma.IntFieldUpdateOperationsInput | number
-  positionFilmListe?: Prisma.IntFieldUpdateOperationsInput | number
-  dateAjoutListe?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  idFilm?: Prisma.IntFieldUpdateOperationsInput | number
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  dateAjout?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ContenirUncheckedUpdateManyWithoutListeInput = {
-  filmId?: Prisma.IntFieldUpdateOperationsInput | number
-  positionFilmListe?: Prisma.IntFieldUpdateOperationsInput | number
-  dateAjoutListe?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  idFilm?: Prisma.IntFieldUpdateOperationsInput | number
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  dateAjout?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
 
 export type ContenirSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  listeId?: boolean
-  filmId?: boolean
-  positionFilmListe?: boolean
-  dateAjoutListe?: boolean
+  idListe?: boolean
+  idFilm?: boolean
+  position?: boolean
+  dateAjout?: boolean
   liste?: boolean | Prisma.ListeDefaultArgs<ExtArgs>
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["contenir"]>
 
 export type ContenirSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  listeId?: boolean
-  filmId?: boolean
-  positionFilmListe?: boolean
-  dateAjoutListe?: boolean
+  idListe?: boolean
+  idFilm?: boolean
+  position?: boolean
+  dateAjout?: boolean
   liste?: boolean | Prisma.ListeDefaultArgs<ExtArgs>
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["contenir"]>
 
 export type ContenirSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  listeId?: boolean
-  filmId?: boolean
-  positionFilmListe?: boolean
-  dateAjoutListe?: boolean
+  idListe?: boolean
+  idFilm?: boolean
+  position?: boolean
+  dateAjout?: boolean
   liste?: boolean | Prisma.ListeDefaultArgs<ExtArgs>
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["contenir"]>
 
 export type ContenirSelectScalar = {
-  listeId?: boolean
-  filmId?: boolean
-  positionFilmListe?: boolean
-  dateAjoutListe?: boolean
+  idListe?: boolean
+  idFilm?: boolean
+  position?: boolean
+  dateAjout?: boolean
 }
 
-export type ContenirOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"listeId" | "filmId" | "positionFilmListe" | "dateAjoutListe", ExtArgs["result"]["contenir"]>
+export type ContenirOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"idListe" | "idFilm" | "position" | "dateAjout", ExtArgs["result"]["contenir"]>
 export type ContenirInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   liste?: boolean | Prisma.ListeDefaultArgs<ExtArgs>
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
@@ -640,10 +640,13 @@ export type $ContenirPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     film: Prisma.$FilmPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    listeId: number
-    filmId: number
-    positionFilmListe: number
-    dateAjoutListe: Date
+    idListe: number
+    idFilm: number
+    /**
+     * Entier ≥ 1 (CHECK dans la migration).
+     */
+    position: number
+    dateAjout: Date
   }, ExtArgs["result"]["contenir"]>
   composites: {}
 }
@@ -727,8 +730,8 @@ export interface ContenirDelegate<ExtArgs extends runtime.Types.Extensions.Inter
    * // Get first 10 Contenirs
    * const contenirs = await prisma.contenir.findMany({ take: 10 })
    * 
-   * // Only select the `listeId`
-   * const contenirWithListeIdOnly = await prisma.contenir.findMany({ select: { listeId: true } })
+   * // Only select the `idListe`
+   * const contenirWithIdListeOnly = await prisma.contenir.findMany({ select: { idListe: true } })
    * 
    */
   findMany<T extends ContenirFindManyArgs>(args?: Prisma.SelectSubset<T, ContenirFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ContenirPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -772,9 +775,9 @@ export interface ContenirDelegate<ExtArgs extends runtime.Types.Extensions.Inter
    *   ]
    * })
    * 
-   * // Create many Contenirs and only return the `listeId`
-   * const contenirWithListeIdOnly = await prisma.contenir.createManyAndReturn({
-   *   select: { listeId: true },
+   * // Create many Contenirs and only return the `idListe`
+   * const contenirWithIdListeOnly = await prisma.contenir.createManyAndReturn({
+   *   select: { idListe: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -863,9 +866,9 @@ export interface ContenirDelegate<ExtArgs extends runtime.Types.Extensions.Inter
    *   ]
    * })
    * 
-   * // Update zero or more Contenirs and only return the `listeId`
-   * const contenirWithListeIdOnly = await prisma.contenir.updateManyAndReturn({
-   *   select: { listeId: true },
+   * // Update zero or more Contenirs and only return the `idListe`
+   * const contenirWithIdListeOnly = await prisma.contenir.updateManyAndReturn({
+   *   select: { idListe: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -1069,10 +1072,10 @@ export interface Prisma__ContenirClient<T, Null = never, ExtArgs extends runtime
  * Fields of the Contenir model
  */
 export interface ContenirFieldRefs {
-  readonly listeId: Prisma.FieldRef<"Contenir", 'Int'>
-  readonly filmId: Prisma.FieldRef<"Contenir", 'Int'>
-  readonly positionFilmListe: Prisma.FieldRef<"Contenir", 'Int'>
-  readonly dateAjoutListe: Prisma.FieldRef<"Contenir", 'DateTime'>
+  readonly idListe: Prisma.FieldRef<"Contenir", 'Int'>
+  readonly idFilm: Prisma.FieldRef<"Contenir", 'Int'>
+  readonly position: Prisma.FieldRef<"Contenir", 'Int'>
+  readonly dateAjout: Prisma.FieldRef<"Contenir", 'DateTime'>
 }
     
 

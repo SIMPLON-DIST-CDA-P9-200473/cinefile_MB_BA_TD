@@ -28,12 +28,12 @@ export type AggregateMembre = {
 
 export type MembreAvgAggregateOutputType = {
   id: number | null
-  roleId: number | null
+  idRole: number | null
 }
 
 export type MembreSumAggregateOutputType = {
   id: number | null
-  roleId: number | null
+  idRole: number | null
 }
 
 export type MembreMinAggregateOutputType = {
@@ -46,7 +46,7 @@ export type MembreMinAggregateOutputType = {
   avatar: string | null
   dateInscription: Date | null
   biographie: string | null
-  roleId: number | null
+  idRole: number | null
 }
 
 export type MembreMaxAggregateOutputType = {
@@ -59,7 +59,7 @@ export type MembreMaxAggregateOutputType = {
   avatar: string | null
   dateInscription: Date | null
   biographie: string | null
-  roleId: number | null
+  idRole: number | null
 }
 
 export type MembreCountAggregateOutputType = {
@@ -72,19 +72,19 @@ export type MembreCountAggregateOutputType = {
   avatar: number
   dateInscription: number
   biographie: number
-  roleId: number
+  idRole: number
   _all: number
 }
 
 
 export type MembreAvgAggregateInputType = {
   id?: true
-  roleId?: true
+  idRole?: true
 }
 
 export type MembreSumAggregateInputType = {
   id?: true
-  roleId?: true
+  idRole?: true
 }
 
 export type MembreMinAggregateInputType = {
@@ -97,7 +97,7 @@ export type MembreMinAggregateInputType = {
   avatar?: true
   dateInscription?: true
   biographie?: true
-  roleId?: true
+  idRole?: true
 }
 
 export type MembreMaxAggregateInputType = {
@@ -110,7 +110,7 @@ export type MembreMaxAggregateInputType = {
   avatar?: true
   dateInscription?: true
   biographie?: true
-  roleId?: true
+  idRole?: true
 }
 
 export type MembreCountAggregateInputType = {
@@ -123,7 +123,7 @@ export type MembreCountAggregateInputType = {
   avatar?: true
   dateInscription?: true
   biographie?: true
-  roleId?: true
+  idRole?: true
   _all?: true
 }
 
@@ -223,7 +223,7 @@ export type MembreGroupByOutputType = {
   avatar: string | null
   dateInscription: Date
   biographie: string | null
-  roleId: number
+  idRole: number
   _count: MembreCountAggregateOutputType | null
   _avg: MembreAvgAggregateOutputType | null
   _sum: MembreSumAggregateOutputType | null
@@ -259,16 +259,16 @@ export type MembreWhereInput = {
   avatar?: Prisma.StringNullableFilter<"Membre"> | string | null
   dateInscription?: Prisma.DateTimeFilter<"Membre"> | Date | string
   biographie?: Prisma.StringNullableFilter<"Membre"> | string | null
-  roleId?: Prisma.IntFilter<"Membre"> | number
+  idRole?: Prisma.IntFilter<"Membre"> | number
   role?: Prisma.XOR<Prisma.RoleScalarRelationFilter, Prisma.RoleWhereInput>
   avis?: Prisma.AvisListRelationFilter
   listes?: Prisma.ListeListRelationFilter
-  signalements?: Prisma.SignalementListRelationFilter
-  historiques?: Prisma.HistoriqueListRelationFilter
   abonnements?: Prisma.SuivreListRelationFilter
   abonnes?: Prisma.SuivreListRelationFilter
-  favoris?: Prisma.FavoriListRelationFilter
-  podiums?: Prisma.PodiumListRelationFilter
+  signalements?: Prisma.SignalementListRelationFilter
+  favoris?: Prisma.MettreEnFavoriListRelationFilter
+  podium?: Prisma.PodiumListRelationFilter
+  historiques?: Prisma.HistoriqueListRelationFilter
 }
 
 export type MembreOrderByWithRelationInput = {
@@ -281,16 +281,16 @@ export type MembreOrderByWithRelationInput = {
   avatar?: Prisma.SortOrderInput | Prisma.SortOrder
   dateInscription?: Prisma.SortOrder
   biographie?: Prisma.SortOrderInput | Prisma.SortOrder
-  roleId?: Prisma.SortOrder
+  idRole?: Prisma.SortOrder
   role?: Prisma.RoleOrderByWithRelationInput
   avis?: Prisma.AvisOrderByRelationAggregateInput
   listes?: Prisma.ListeOrderByRelationAggregateInput
-  signalements?: Prisma.SignalementOrderByRelationAggregateInput
-  historiques?: Prisma.HistoriqueOrderByRelationAggregateInput
   abonnements?: Prisma.SuivreOrderByRelationAggregateInput
   abonnes?: Prisma.SuivreOrderByRelationAggregateInput
-  favoris?: Prisma.FavoriOrderByRelationAggregateInput
-  podiums?: Prisma.PodiumOrderByRelationAggregateInput
+  signalements?: Prisma.SignalementOrderByRelationAggregateInput
+  favoris?: Prisma.MettreEnFavoriOrderByRelationAggregateInput
+  podium?: Prisma.PodiumOrderByRelationAggregateInput
+  historiques?: Prisma.HistoriqueOrderByRelationAggregateInput
 }
 
 export type MembreWhereUniqueInput = Prisma.AtLeast<{
@@ -306,16 +306,16 @@ export type MembreWhereUniqueInput = Prisma.AtLeast<{
   avatar?: Prisma.StringNullableFilter<"Membre"> | string | null
   dateInscription?: Prisma.DateTimeFilter<"Membre"> | Date | string
   biographie?: Prisma.StringNullableFilter<"Membre"> | string | null
-  roleId?: Prisma.IntFilter<"Membre"> | number
+  idRole?: Prisma.IntFilter<"Membre"> | number
   role?: Prisma.XOR<Prisma.RoleScalarRelationFilter, Prisma.RoleWhereInput>
   avis?: Prisma.AvisListRelationFilter
   listes?: Prisma.ListeListRelationFilter
-  signalements?: Prisma.SignalementListRelationFilter
-  historiques?: Prisma.HistoriqueListRelationFilter
   abonnements?: Prisma.SuivreListRelationFilter
   abonnes?: Prisma.SuivreListRelationFilter
-  favoris?: Prisma.FavoriListRelationFilter
-  podiums?: Prisma.PodiumListRelationFilter
+  signalements?: Prisma.SignalementListRelationFilter
+  favoris?: Prisma.MettreEnFavoriListRelationFilter
+  podium?: Prisma.PodiumListRelationFilter
+  historiques?: Prisma.HistoriqueListRelationFilter
 }, "id" | "pseudo" | "email">
 
 export type MembreOrderByWithAggregationInput = {
@@ -328,7 +328,7 @@ export type MembreOrderByWithAggregationInput = {
   avatar?: Prisma.SortOrderInput | Prisma.SortOrder
   dateInscription?: Prisma.SortOrder
   biographie?: Prisma.SortOrderInput | Prisma.SortOrder
-  roleId?: Prisma.SortOrder
+  idRole?: Prisma.SortOrder
   _count?: Prisma.MembreCountOrderByAggregateInput
   _avg?: Prisma.MembreAvgOrderByAggregateInput
   _max?: Prisma.MembreMaxOrderByAggregateInput
@@ -349,7 +349,7 @@ export type MembreScalarWhereWithAggregatesInput = {
   avatar?: Prisma.StringNullableWithAggregatesFilter<"Membre"> | string | null
   dateInscription?: Prisma.DateTimeWithAggregatesFilter<"Membre"> | Date | string
   biographie?: Prisma.StringNullableWithAggregatesFilter<"Membre"> | string | null
-  roleId?: Prisma.IntWithAggregatesFilter<"Membre"> | number
+  idRole?: Prisma.IntWithAggregatesFilter<"Membre"> | number
 }
 
 export type MembreCreateInput = {
@@ -361,15 +361,15 @@ export type MembreCreateInput = {
   avatar?: string | null
   dateInscription?: Date | string
   biographie?: string | null
-  role: Prisma.RoleCreateNestedOneWithoutMembresInput
+  role?: Prisma.RoleCreateNestedOneWithoutMembresInput
   avis?: Prisma.AvisCreateNestedManyWithoutMembreInput
   listes?: Prisma.ListeCreateNestedManyWithoutMembreInput
-  signalements?: Prisma.SignalementCreateNestedManyWithoutMembreInput
-  historiques?: Prisma.HistoriqueCreateNestedManyWithoutMembreInput
   abonnements?: Prisma.SuivreCreateNestedManyWithoutSuiveurInput
   abonnes?: Prisma.SuivreCreateNestedManyWithoutSuiviInput
-  favoris?: Prisma.FavoriCreateNestedManyWithoutMembreInput
-  podiums?: Prisma.PodiumCreateNestedManyWithoutMembreInput
+  signalements?: Prisma.SignalementCreateNestedManyWithoutMembreInput
+  favoris?: Prisma.MettreEnFavoriCreateNestedManyWithoutMembreInput
+  podium?: Prisma.PodiumCreateNestedManyWithoutMembreInput
+  historiques?: Prisma.HistoriqueCreateNestedManyWithoutMembreInput
 }
 
 export type MembreUncheckedCreateInput = {
@@ -382,15 +382,15 @@ export type MembreUncheckedCreateInput = {
   avatar?: string | null
   dateInscription?: Date | string
   biographie?: string | null
-  roleId: number
+  idRole?: number
   avis?: Prisma.AvisUncheckedCreateNestedManyWithoutMembreInput
   listes?: Prisma.ListeUncheckedCreateNestedManyWithoutMembreInput
-  signalements?: Prisma.SignalementUncheckedCreateNestedManyWithoutMembreInput
-  historiques?: Prisma.HistoriqueUncheckedCreateNestedManyWithoutMembreInput
   abonnements?: Prisma.SuivreUncheckedCreateNestedManyWithoutSuiveurInput
   abonnes?: Prisma.SuivreUncheckedCreateNestedManyWithoutSuiviInput
-  favoris?: Prisma.FavoriUncheckedCreateNestedManyWithoutMembreInput
-  podiums?: Prisma.PodiumUncheckedCreateNestedManyWithoutMembreInput
+  signalements?: Prisma.SignalementUncheckedCreateNestedManyWithoutMembreInput
+  favoris?: Prisma.MettreEnFavoriUncheckedCreateNestedManyWithoutMembreInput
+  podium?: Prisma.PodiumUncheckedCreateNestedManyWithoutMembreInput
+  historiques?: Prisma.HistoriqueUncheckedCreateNestedManyWithoutMembreInput
 }
 
 export type MembreUpdateInput = {
@@ -405,12 +405,12 @@ export type MembreUpdateInput = {
   role?: Prisma.RoleUpdateOneRequiredWithoutMembresNestedInput
   avis?: Prisma.AvisUpdateManyWithoutMembreNestedInput
   listes?: Prisma.ListeUpdateManyWithoutMembreNestedInput
-  signalements?: Prisma.SignalementUpdateManyWithoutMembreNestedInput
-  historiques?: Prisma.HistoriqueUpdateManyWithoutMembreNestedInput
   abonnements?: Prisma.SuivreUpdateManyWithoutSuiveurNestedInput
   abonnes?: Prisma.SuivreUpdateManyWithoutSuiviNestedInput
-  favoris?: Prisma.FavoriUpdateManyWithoutMembreNestedInput
-  podiums?: Prisma.PodiumUpdateManyWithoutMembreNestedInput
+  signalements?: Prisma.SignalementUpdateManyWithoutMembreNestedInput
+  favoris?: Prisma.MettreEnFavoriUpdateManyWithoutMembreNestedInput
+  podium?: Prisma.PodiumUpdateManyWithoutMembreNestedInput
+  historiques?: Prisma.HistoriqueUpdateManyWithoutMembreNestedInput
 }
 
 export type MembreUncheckedUpdateInput = {
@@ -423,15 +423,15 @@ export type MembreUncheckedUpdateInput = {
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateInscription?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   biographie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  idRole?: Prisma.IntFieldUpdateOperationsInput | number
   avis?: Prisma.AvisUncheckedUpdateManyWithoutMembreNestedInput
   listes?: Prisma.ListeUncheckedUpdateManyWithoutMembreNestedInput
-  signalements?: Prisma.SignalementUncheckedUpdateManyWithoutMembreNestedInput
-  historiques?: Prisma.HistoriqueUncheckedUpdateManyWithoutMembreNestedInput
   abonnements?: Prisma.SuivreUncheckedUpdateManyWithoutSuiveurNestedInput
   abonnes?: Prisma.SuivreUncheckedUpdateManyWithoutSuiviNestedInput
-  favoris?: Prisma.FavoriUncheckedUpdateManyWithoutMembreNestedInput
-  podiums?: Prisma.PodiumUncheckedUpdateManyWithoutMembreNestedInput
+  signalements?: Prisma.SignalementUncheckedUpdateManyWithoutMembreNestedInput
+  favoris?: Prisma.MettreEnFavoriUncheckedUpdateManyWithoutMembreNestedInput
+  podium?: Prisma.PodiumUncheckedUpdateManyWithoutMembreNestedInput
+  historiques?: Prisma.HistoriqueUncheckedUpdateManyWithoutMembreNestedInput
 }
 
 export type MembreCreateManyInput = {
@@ -444,7 +444,7 @@ export type MembreCreateManyInput = {
   avatar?: string | null
   dateInscription?: Date | string
   biographie?: string | null
-  roleId: number
+  idRole?: number
 }
 
 export type MembreUpdateManyMutationInput = {
@@ -468,7 +468,7 @@ export type MembreUncheckedUpdateManyInput = {
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateInscription?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   biographie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  idRole?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type MembreListRelationFilter = {
@@ -491,12 +491,12 @@ export type MembreCountOrderByAggregateInput = {
   avatar?: Prisma.SortOrder
   dateInscription?: Prisma.SortOrder
   biographie?: Prisma.SortOrder
-  roleId?: Prisma.SortOrder
+  idRole?: Prisma.SortOrder
 }
 
 export type MembreAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  roleId?: Prisma.SortOrder
+  idRole?: Prisma.SortOrder
 }
 
 export type MembreMaxOrderByAggregateInput = {
@@ -509,7 +509,7 @@ export type MembreMaxOrderByAggregateInput = {
   avatar?: Prisma.SortOrder
   dateInscription?: Prisma.SortOrder
   biographie?: Prisma.SortOrder
-  roleId?: Prisma.SortOrder
+  idRole?: Prisma.SortOrder
 }
 
 export type MembreMinOrderByAggregateInput = {
@@ -522,12 +522,12 @@ export type MembreMinOrderByAggregateInput = {
   avatar?: Prisma.SortOrder
   dateInscription?: Prisma.SortOrder
   biographie?: Prisma.SortOrder
-  roleId?: Prisma.SortOrder
+  idRole?: Prisma.SortOrder
 }
 
 export type MembreSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  roleId?: Prisma.SortOrder
+  idRole?: Prisma.SortOrder
 }
 
 export type MembreScalarRelationFilter = {
@@ -577,12 +577,18 @@ export type MembreUncheckedUpdateManyWithoutRoleNestedInput = {
   deleteMany?: Prisma.MembreScalarWhereInput | Prisma.MembreScalarWhereInput[]
 }
 
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
+export type MembreCreateNestedOneWithoutAvisInput = {
+  create?: Prisma.XOR<Prisma.MembreCreateWithoutAvisInput, Prisma.MembreUncheckedCreateWithoutAvisInput>
+  connectOrCreate?: Prisma.MembreCreateOrConnectWithoutAvisInput
+  connect?: Prisma.MembreWhereUniqueInput
 }
 
-export type DateTimeFieldUpdateOperationsInput = {
-  set?: Date | string
+export type MembreUpdateOneRequiredWithoutAvisNestedInput = {
+  create?: Prisma.XOR<Prisma.MembreCreateWithoutAvisInput, Prisma.MembreUncheckedCreateWithoutAvisInput>
+  connectOrCreate?: Prisma.MembreCreateOrConnectWithoutAvisInput
+  upsert?: Prisma.MembreUpsertWithoutAvisInput
+  connect?: Prisma.MembreWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MembreUpdateToOneWithWhereWithoutAvisInput, Prisma.MembreUpdateWithoutAvisInput>, Prisma.MembreUncheckedUpdateWithoutAvisInput>
 }
 
 export type MembreCreateNestedOneWithoutListesInput = {
@@ -611,20 +617,6 @@ export type MembreUpdateOneRequiredWithoutSignalementsNestedInput = {
   upsert?: Prisma.MembreUpsertWithoutSignalementsInput
   connect?: Prisma.MembreWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.MembreUpdateToOneWithWhereWithoutSignalementsInput, Prisma.MembreUpdateWithoutSignalementsInput>, Prisma.MembreUncheckedUpdateWithoutSignalementsInput>
-}
-
-export type MembreCreateNestedOneWithoutAvisInput = {
-  create?: Prisma.XOR<Prisma.MembreCreateWithoutAvisInput, Prisma.MembreUncheckedCreateWithoutAvisInput>
-  connectOrCreate?: Prisma.MembreCreateOrConnectWithoutAvisInput
-  connect?: Prisma.MembreWhereUniqueInput
-}
-
-export type MembreUpdateOneRequiredWithoutAvisNestedInput = {
-  create?: Prisma.XOR<Prisma.MembreCreateWithoutAvisInput, Prisma.MembreUncheckedCreateWithoutAvisInput>
-  connectOrCreate?: Prisma.MembreCreateOrConnectWithoutAvisInput
-  upsert?: Prisma.MembreUpsertWithoutAvisInput
-  connect?: Prisma.MembreWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.MembreUpdateToOneWithWhereWithoutAvisInput, Prisma.MembreUpdateWithoutAvisInput>, Prisma.MembreUncheckedUpdateWithoutAvisInput>
 }
 
 export type MembreCreateNestedOneWithoutHistoriquesInput = {
@@ -683,18 +675,18 @@ export type MembreUpdateOneRequiredWithoutFavorisNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.MembreUpdateToOneWithWhereWithoutFavorisInput, Prisma.MembreUpdateWithoutFavorisInput>, Prisma.MembreUncheckedUpdateWithoutFavorisInput>
 }
 
-export type MembreCreateNestedOneWithoutPodiumsInput = {
-  create?: Prisma.XOR<Prisma.MembreCreateWithoutPodiumsInput, Prisma.MembreUncheckedCreateWithoutPodiumsInput>
-  connectOrCreate?: Prisma.MembreCreateOrConnectWithoutPodiumsInput
+export type MembreCreateNestedOneWithoutPodiumInput = {
+  create?: Prisma.XOR<Prisma.MembreCreateWithoutPodiumInput, Prisma.MembreUncheckedCreateWithoutPodiumInput>
+  connectOrCreate?: Prisma.MembreCreateOrConnectWithoutPodiumInput
   connect?: Prisma.MembreWhereUniqueInput
 }
 
-export type MembreUpdateOneRequiredWithoutPodiumsNestedInput = {
-  create?: Prisma.XOR<Prisma.MembreCreateWithoutPodiumsInput, Prisma.MembreUncheckedCreateWithoutPodiumsInput>
-  connectOrCreate?: Prisma.MembreCreateOrConnectWithoutPodiumsInput
-  upsert?: Prisma.MembreUpsertWithoutPodiumsInput
+export type MembreUpdateOneRequiredWithoutPodiumNestedInput = {
+  create?: Prisma.XOR<Prisma.MembreCreateWithoutPodiumInput, Prisma.MembreUncheckedCreateWithoutPodiumInput>
+  connectOrCreate?: Prisma.MembreCreateOrConnectWithoutPodiumInput
+  upsert?: Prisma.MembreUpsertWithoutPodiumInput
   connect?: Prisma.MembreWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.MembreUpdateToOneWithWhereWithoutPodiumsInput, Prisma.MembreUpdateWithoutPodiumsInput>, Prisma.MembreUncheckedUpdateWithoutPodiumsInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MembreUpdateToOneWithWhereWithoutPodiumInput, Prisma.MembreUpdateWithoutPodiumInput>, Prisma.MembreUncheckedUpdateWithoutPodiumInput>
 }
 
 export type MembreCreateWithoutRoleInput = {
@@ -708,12 +700,12 @@ export type MembreCreateWithoutRoleInput = {
   biographie?: string | null
   avis?: Prisma.AvisCreateNestedManyWithoutMembreInput
   listes?: Prisma.ListeCreateNestedManyWithoutMembreInput
-  signalements?: Prisma.SignalementCreateNestedManyWithoutMembreInput
-  historiques?: Prisma.HistoriqueCreateNestedManyWithoutMembreInput
   abonnements?: Prisma.SuivreCreateNestedManyWithoutSuiveurInput
   abonnes?: Prisma.SuivreCreateNestedManyWithoutSuiviInput
-  favoris?: Prisma.FavoriCreateNestedManyWithoutMembreInput
-  podiums?: Prisma.PodiumCreateNestedManyWithoutMembreInput
+  signalements?: Prisma.SignalementCreateNestedManyWithoutMembreInput
+  favoris?: Prisma.MettreEnFavoriCreateNestedManyWithoutMembreInput
+  podium?: Prisma.PodiumCreateNestedManyWithoutMembreInput
+  historiques?: Prisma.HistoriqueCreateNestedManyWithoutMembreInput
 }
 
 export type MembreUncheckedCreateWithoutRoleInput = {
@@ -728,12 +720,12 @@ export type MembreUncheckedCreateWithoutRoleInput = {
   biographie?: string | null
   avis?: Prisma.AvisUncheckedCreateNestedManyWithoutMembreInput
   listes?: Prisma.ListeUncheckedCreateNestedManyWithoutMembreInput
-  signalements?: Prisma.SignalementUncheckedCreateNestedManyWithoutMembreInput
-  historiques?: Prisma.HistoriqueUncheckedCreateNestedManyWithoutMembreInput
   abonnements?: Prisma.SuivreUncheckedCreateNestedManyWithoutSuiveurInput
   abonnes?: Prisma.SuivreUncheckedCreateNestedManyWithoutSuiviInput
-  favoris?: Prisma.FavoriUncheckedCreateNestedManyWithoutMembreInput
-  podiums?: Prisma.PodiumUncheckedCreateNestedManyWithoutMembreInput
+  signalements?: Prisma.SignalementUncheckedCreateNestedManyWithoutMembreInput
+  favoris?: Prisma.MettreEnFavoriUncheckedCreateNestedManyWithoutMembreInput
+  podium?: Prisma.PodiumUncheckedCreateNestedManyWithoutMembreInput
+  historiques?: Prisma.HistoriqueUncheckedCreateNestedManyWithoutMembreInput
 }
 
 export type MembreCreateOrConnectWithoutRoleInput = {
@@ -775,7 +767,101 @@ export type MembreScalarWhereInput = {
   avatar?: Prisma.StringNullableFilter<"Membre"> | string | null
   dateInscription?: Prisma.DateTimeFilter<"Membre"> | Date | string
   biographie?: Prisma.StringNullableFilter<"Membre"> | string | null
-  roleId?: Prisma.IntFilter<"Membre"> | number
+  idRole?: Prisma.IntFilter<"Membre"> | number
+}
+
+export type MembreCreateWithoutAvisInput = {
+  pseudo: string
+  nom: string
+  prenom: string
+  email: string
+  motDePasse: string
+  avatar?: string | null
+  dateInscription?: Date | string
+  biographie?: string | null
+  role?: Prisma.RoleCreateNestedOneWithoutMembresInput
+  listes?: Prisma.ListeCreateNestedManyWithoutMembreInput
+  abonnements?: Prisma.SuivreCreateNestedManyWithoutSuiveurInput
+  abonnes?: Prisma.SuivreCreateNestedManyWithoutSuiviInput
+  signalements?: Prisma.SignalementCreateNestedManyWithoutMembreInput
+  favoris?: Prisma.MettreEnFavoriCreateNestedManyWithoutMembreInput
+  podium?: Prisma.PodiumCreateNestedManyWithoutMembreInput
+  historiques?: Prisma.HistoriqueCreateNestedManyWithoutMembreInput
+}
+
+export type MembreUncheckedCreateWithoutAvisInput = {
+  id?: number
+  pseudo: string
+  nom: string
+  prenom: string
+  email: string
+  motDePasse: string
+  avatar?: string | null
+  dateInscription?: Date | string
+  biographie?: string | null
+  idRole?: number
+  listes?: Prisma.ListeUncheckedCreateNestedManyWithoutMembreInput
+  abonnements?: Prisma.SuivreUncheckedCreateNestedManyWithoutSuiveurInput
+  abonnes?: Prisma.SuivreUncheckedCreateNestedManyWithoutSuiviInput
+  signalements?: Prisma.SignalementUncheckedCreateNestedManyWithoutMembreInput
+  favoris?: Prisma.MettreEnFavoriUncheckedCreateNestedManyWithoutMembreInput
+  podium?: Prisma.PodiumUncheckedCreateNestedManyWithoutMembreInput
+  historiques?: Prisma.HistoriqueUncheckedCreateNestedManyWithoutMembreInput
+}
+
+export type MembreCreateOrConnectWithoutAvisInput = {
+  where: Prisma.MembreWhereUniqueInput
+  create: Prisma.XOR<Prisma.MembreCreateWithoutAvisInput, Prisma.MembreUncheckedCreateWithoutAvisInput>
+}
+
+export type MembreUpsertWithoutAvisInput = {
+  update: Prisma.XOR<Prisma.MembreUpdateWithoutAvisInput, Prisma.MembreUncheckedUpdateWithoutAvisInput>
+  create: Prisma.XOR<Prisma.MembreCreateWithoutAvisInput, Prisma.MembreUncheckedCreateWithoutAvisInput>
+  where?: Prisma.MembreWhereInput
+}
+
+export type MembreUpdateToOneWithWhereWithoutAvisInput = {
+  where?: Prisma.MembreWhereInput
+  data: Prisma.XOR<Prisma.MembreUpdateWithoutAvisInput, Prisma.MembreUncheckedUpdateWithoutAvisInput>
+}
+
+export type MembreUpdateWithoutAvisInput = {
+  pseudo?: Prisma.StringFieldUpdateOperationsInput | string
+  nom?: Prisma.StringFieldUpdateOperationsInput | string
+  prenom?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  motDePasse?: Prisma.StringFieldUpdateOperationsInput | string
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateInscription?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  biographie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.RoleUpdateOneRequiredWithoutMembresNestedInput
+  listes?: Prisma.ListeUpdateManyWithoutMembreNestedInput
+  abonnements?: Prisma.SuivreUpdateManyWithoutSuiveurNestedInput
+  abonnes?: Prisma.SuivreUpdateManyWithoutSuiviNestedInput
+  signalements?: Prisma.SignalementUpdateManyWithoutMembreNestedInput
+  favoris?: Prisma.MettreEnFavoriUpdateManyWithoutMembreNestedInput
+  podium?: Prisma.PodiumUpdateManyWithoutMembreNestedInput
+  historiques?: Prisma.HistoriqueUpdateManyWithoutMembreNestedInput
+}
+
+export type MembreUncheckedUpdateWithoutAvisInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  pseudo?: Prisma.StringFieldUpdateOperationsInput | string
+  nom?: Prisma.StringFieldUpdateOperationsInput | string
+  prenom?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  motDePasse?: Prisma.StringFieldUpdateOperationsInput | string
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateInscription?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  biographie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idRole?: Prisma.IntFieldUpdateOperationsInput | number
+  listes?: Prisma.ListeUncheckedUpdateManyWithoutMembreNestedInput
+  abonnements?: Prisma.SuivreUncheckedUpdateManyWithoutSuiveurNestedInput
+  abonnes?: Prisma.SuivreUncheckedUpdateManyWithoutSuiviNestedInput
+  signalements?: Prisma.SignalementUncheckedUpdateManyWithoutMembreNestedInput
+  favoris?: Prisma.MettreEnFavoriUncheckedUpdateManyWithoutMembreNestedInput
+  podium?: Prisma.PodiumUncheckedUpdateManyWithoutMembreNestedInput
+  historiques?: Prisma.HistoriqueUncheckedUpdateManyWithoutMembreNestedInput
 }
 
 export type MembreCreateWithoutListesInput = {
@@ -787,14 +873,14 @@ export type MembreCreateWithoutListesInput = {
   avatar?: string | null
   dateInscription?: Date | string
   biographie?: string | null
-  role: Prisma.RoleCreateNestedOneWithoutMembresInput
+  role?: Prisma.RoleCreateNestedOneWithoutMembresInput
   avis?: Prisma.AvisCreateNestedManyWithoutMembreInput
-  signalements?: Prisma.SignalementCreateNestedManyWithoutMembreInput
-  historiques?: Prisma.HistoriqueCreateNestedManyWithoutMembreInput
   abonnements?: Prisma.SuivreCreateNestedManyWithoutSuiveurInput
   abonnes?: Prisma.SuivreCreateNestedManyWithoutSuiviInput
-  favoris?: Prisma.FavoriCreateNestedManyWithoutMembreInput
-  podiums?: Prisma.PodiumCreateNestedManyWithoutMembreInput
+  signalements?: Prisma.SignalementCreateNestedManyWithoutMembreInput
+  favoris?: Prisma.MettreEnFavoriCreateNestedManyWithoutMembreInput
+  podium?: Prisma.PodiumCreateNestedManyWithoutMembreInput
+  historiques?: Prisma.HistoriqueCreateNestedManyWithoutMembreInput
 }
 
 export type MembreUncheckedCreateWithoutListesInput = {
@@ -807,14 +893,14 @@ export type MembreUncheckedCreateWithoutListesInput = {
   avatar?: string | null
   dateInscription?: Date | string
   biographie?: string | null
-  roleId: number
+  idRole?: number
   avis?: Prisma.AvisUncheckedCreateNestedManyWithoutMembreInput
-  signalements?: Prisma.SignalementUncheckedCreateNestedManyWithoutMembreInput
-  historiques?: Prisma.HistoriqueUncheckedCreateNestedManyWithoutMembreInput
   abonnements?: Prisma.SuivreUncheckedCreateNestedManyWithoutSuiveurInput
   abonnes?: Prisma.SuivreUncheckedCreateNestedManyWithoutSuiviInput
-  favoris?: Prisma.FavoriUncheckedCreateNestedManyWithoutMembreInput
-  podiums?: Prisma.PodiumUncheckedCreateNestedManyWithoutMembreInput
+  signalements?: Prisma.SignalementUncheckedCreateNestedManyWithoutMembreInput
+  favoris?: Prisma.MettreEnFavoriUncheckedCreateNestedManyWithoutMembreInput
+  podium?: Prisma.PodiumUncheckedCreateNestedManyWithoutMembreInput
+  historiques?: Prisma.HistoriqueUncheckedCreateNestedManyWithoutMembreInput
 }
 
 export type MembreCreateOrConnectWithoutListesInput = {
@@ -844,12 +930,12 @@ export type MembreUpdateWithoutListesInput = {
   biographie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.RoleUpdateOneRequiredWithoutMembresNestedInput
   avis?: Prisma.AvisUpdateManyWithoutMembreNestedInput
-  signalements?: Prisma.SignalementUpdateManyWithoutMembreNestedInput
-  historiques?: Prisma.HistoriqueUpdateManyWithoutMembreNestedInput
   abonnements?: Prisma.SuivreUpdateManyWithoutSuiveurNestedInput
   abonnes?: Prisma.SuivreUpdateManyWithoutSuiviNestedInput
-  favoris?: Prisma.FavoriUpdateManyWithoutMembreNestedInput
-  podiums?: Prisma.PodiumUpdateManyWithoutMembreNestedInput
+  signalements?: Prisma.SignalementUpdateManyWithoutMembreNestedInput
+  favoris?: Prisma.MettreEnFavoriUpdateManyWithoutMembreNestedInput
+  podium?: Prisma.PodiumUpdateManyWithoutMembreNestedInput
+  historiques?: Prisma.HistoriqueUpdateManyWithoutMembreNestedInput
 }
 
 export type MembreUncheckedUpdateWithoutListesInput = {
@@ -862,14 +948,14 @@ export type MembreUncheckedUpdateWithoutListesInput = {
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateInscription?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   biographie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  idRole?: Prisma.IntFieldUpdateOperationsInput | number
   avis?: Prisma.AvisUncheckedUpdateManyWithoutMembreNestedInput
-  signalements?: Prisma.SignalementUncheckedUpdateManyWithoutMembreNestedInput
-  historiques?: Prisma.HistoriqueUncheckedUpdateManyWithoutMembreNestedInput
   abonnements?: Prisma.SuivreUncheckedUpdateManyWithoutSuiveurNestedInput
   abonnes?: Prisma.SuivreUncheckedUpdateManyWithoutSuiviNestedInput
-  favoris?: Prisma.FavoriUncheckedUpdateManyWithoutMembreNestedInput
-  podiums?: Prisma.PodiumUncheckedUpdateManyWithoutMembreNestedInput
+  signalements?: Prisma.SignalementUncheckedUpdateManyWithoutMembreNestedInput
+  favoris?: Prisma.MettreEnFavoriUncheckedUpdateManyWithoutMembreNestedInput
+  podium?: Prisma.PodiumUncheckedUpdateManyWithoutMembreNestedInput
+  historiques?: Prisma.HistoriqueUncheckedUpdateManyWithoutMembreNestedInput
 }
 
 export type MembreCreateWithoutSignalementsInput = {
@@ -881,14 +967,14 @@ export type MembreCreateWithoutSignalementsInput = {
   avatar?: string | null
   dateInscription?: Date | string
   biographie?: string | null
-  role: Prisma.RoleCreateNestedOneWithoutMembresInput
+  role?: Prisma.RoleCreateNestedOneWithoutMembresInput
   avis?: Prisma.AvisCreateNestedManyWithoutMembreInput
   listes?: Prisma.ListeCreateNestedManyWithoutMembreInput
-  historiques?: Prisma.HistoriqueCreateNestedManyWithoutMembreInput
   abonnements?: Prisma.SuivreCreateNestedManyWithoutSuiveurInput
   abonnes?: Prisma.SuivreCreateNestedManyWithoutSuiviInput
-  favoris?: Prisma.FavoriCreateNestedManyWithoutMembreInput
-  podiums?: Prisma.PodiumCreateNestedManyWithoutMembreInput
+  favoris?: Prisma.MettreEnFavoriCreateNestedManyWithoutMembreInput
+  podium?: Prisma.PodiumCreateNestedManyWithoutMembreInput
+  historiques?: Prisma.HistoriqueCreateNestedManyWithoutMembreInput
 }
 
 export type MembreUncheckedCreateWithoutSignalementsInput = {
@@ -901,14 +987,14 @@ export type MembreUncheckedCreateWithoutSignalementsInput = {
   avatar?: string | null
   dateInscription?: Date | string
   biographie?: string | null
-  roleId: number
+  idRole?: number
   avis?: Prisma.AvisUncheckedCreateNestedManyWithoutMembreInput
   listes?: Prisma.ListeUncheckedCreateNestedManyWithoutMembreInput
-  historiques?: Prisma.HistoriqueUncheckedCreateNestedManyWithoutMembreInput
   abonnements?: Prisma.SuivreUncheckedCreateNestedManyWithoutSuiveurInput
   abonnes?: Prisma.SuivreUncheckedCreateNestedManyWithoutSuiviInput
-  favoris?: Prisma.FavoriUncheckedCreateNestedManyWithoutMembreInput
-  podiums?: Prisma.PodiumUncheckedCreateNestedManyWithoutMembreInput
+  favoris?: Prisma.MettreEnFavoriUncheckedCreateNestedManyWithoutMembreInput
+  podium?: Prisma.PodiumUncheckedCreateNestedManyWithoutMembreInput
+  historiques?: Prisma.HistoriqueUncheckedCreateNestedManyWithoutMembreInput
 }
 
 export type MembreCreateOrConnectWithoutSignalementsInput = {
@@ -939,11 +1025,11 @@ export type MembreUpdateWithoutSignalementsInput = {
   role?: Prisma.RoleUpdateOneRequiredWithoutMembresNestedInput
   avis?: Prisma.AvisUpdateManyWithoutMembreNestedInput
   listes?: Prisma.ListeUpdateManyWithoutMembreNestedInput
-  historiques?: Prisma.HistoriqueUpdateManyWithoutMembreNestedInput
   abonnements?: Prisma.SuivreUpdateManyWithoutSuiveurNestedInput
   abonnes?: Prisma.SuivreUpdateManyWithoutSuiviNestedInput
-  favoris?: Prisma.FavoriUpdateManyWithoutMembreNestedInput
-  podiums?: Prisma.PodiumUpdateManyWithoutMembreNestedInput
+  favoris?: Prisma.MettreEnFavoriUpdateManyWithoutMembreNestedInput
+  podium?: Prisma.PodiumUpdateManyWithoutMembreNestedInput
+  historiques?: Prisma.HistoriqueUpdateManyWithoutMembreNestedInput
 }
 
 export type MembreUncheckedUpdateWithoutSignalementsInput = {
@@ -956,108 +1042,14 @@ export type MembreUncheckedUpdateWithoutSignalementsInput = {
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateInscription?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   biographie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  idRole?: Prisma.IntFieldUpdateOperationsInput | number
   avis?: Prisma.AvisUncheckedUpdateManyWithoutMembreNestedInput
   listes?: Prisma.ListeUncheckedUpdateManyWithoutMembreNestedInput
-  historiques?: Prisma.HistoriqueUncheckedUpdateManyWithoutMembreNestedInput
   abonnements?: Prisma.SuivreUncheckedUpdateManyWithoutSuiveurNestedInput
   abonnes?: Prisma.SuivreUncheckedUpdateManyWithoutSuiviNestedInput
-  favoris?: Prisma.FavoriUncheckedUpdateManyWithoutMembreNestedInput
-  podiums?: Prisma.PodiumUncheckedUpdateManyWithoutMembreNestedInput
-}
-
-export type MembreCreateWithoutAvisInput = {
-  pseudo: string
-  nom: string
-  prenom: string
-  email: string
-  motDePasse: string
-  avatar?: string | null
-  dateInscription?: Date | string
-  biographie?: string | null
-  role: Prisma.RoleCreateNestedOneWithoutMembresInput
-  listes?: Prisma.ListeCreateNestedManyWithoutMembreInput
-  signalements?: Prisma.SignalementCreateNestedManyWithoutMembreInput
-  historiques?: Prisma.HistoriqueCreateNestedManyWithoutMembreInput
-  abonnements?: Prisma.SuivreCreateNestedManyWithoutSuiveurInput
-  abonnes?: Prisma.SuivreCreateNestedManyWithoutSuiviInput
-  favoris?: Prisma.FavoriCreateNestedManyWithoutMembreInput
-  podiums?: Prisma.PodiumCreateNestedManyWithoutMembreInput
-}
-
-export type MembreUncheckedCreateWithoutAvisInput = {
-  id?: number
-  pseudo: string
-  nom: string
-  prenom: string
-  email: string
-  motDePasse: string
-  avatar?: string | null
-  dateInscription?: Date | string
-  biographie?: string | null
-  roleId: number
-  listes?: Prisma.ListeUncheckedCreateNestedManyWithoutMembreInput
-  signalements?: Prisma.SignalementUncheckedCreateNestedManyWithoutMembreInput
-  historiques?: Prisma.HistoriqueUncheckedCreateNestedManyWithoutMembreInput
-  abonnements?: Prisma.SuivreUncheckedCreateNestedManyWithoutSuiveurInput
-  abonnes?: Prisma.SuivreUncheckedCreateNestedManyWithoutSuiviInput
-  favoris?: Prisma.FavoriUncheckedCreateNestedManyWithoutMembreInput
-  podiums?: Prisma.PodiumUncheckedCreateNestedManyWithoutMembreInput
-}
-
-export type MembreCreateOrConnectWithoutAvisInput = {
-  where: Prisma.MembreWhereUniqueInput
-  create: Prisma.XOR<Prisma.MembreCreateWithoutAvisInput, Prisma.MembreUncheckedCreateWithoutAvisInput>
-}
-
-export type MembreUpsertWithoutAvisInput = {
-  update: Prisma.XOR<Prisma.MembreUpdateWithoutAvisInput, Prisma.MembreUncheckedUpdateWithoutAvisInput>
-  create: Prisma.XOR<Prisma.MembreCreateWithoutAvisInput, Prisma.MembreUncheckedCreateWithoutAvisInput>
-  where?: Prisma.MembreWhereInput
-}
-
-export type MembreUpdateToOneWithWhereWithoutAvisInput = {
-  where?: Prisma.MembreWhereInput
-  data: Prisma.XOR<Prisma.MembreUpdateWithoutAvisInput, Prisma.MembreUncheckedUpdateWithoutAvisInput>
-}
-
-export type MembreUpdateWithoutAvisInput = {
-  pseudo?: Prisma.StringFieldUpdateOperationsInput | string
-  nom?: Prisma.StringFieldUpdateOperationsInput | string
-  prenom?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  motDePasse?: Prisma.StringFieldUpdateOperationsInput | string
-  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateInscription?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  biographie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  role?: Prisma.RoleUpdateOneRequiredWithoutMembresNestedInput
-  listes?: Prisma.ListeUpdateManyWithoutMembreNestedInput
-  signalements?: Prisma.SignalementUpdateManyWithoutMembreNestedInput
-  historiques?: Prisma.HistoriqueUpdateManyWithoutMembreNestedInput
-  abonnements?: Prisma.SuivreUpdateManyWithoutSuiveurNestedInput
-  abonnes?: Prisma.SuivreUpdateManyWithoutSuiviNestedInput
-  favoris?: Prisma.FavoriUpdateManyWithoutMembreNestedInput
-  podiums?: Prisma.PodiumUpdateManyWithoutMembreNestedInput
-}
-
-export type MembreUncheckedUpdateWithoutAvisInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  pseudo?: Prisma.StringFieldUpdateOperationsInput | string
-  nom?: Prisma.StringFieldUpdateOperationsInput | string
-  prenom?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  motDePasse?: Prisma.StringFieldUpdateOperationsInput | string
-  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateInscription?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  biographie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  roleId?: Prisma.IntFieldUpdateOperationsInput | number
-  listes?: Prisma.ListeUncheckedUpdateManyWithoutMembreNestedInput
-  signalements?: Prisma.SignalementUncheckedUpdateManyWithoutMembreNestedInput
+  favoris?: Prisma.MettreEnFavoriUncheckedUpdateManyWithoutMembreNestedInput
+  podium?: Prisma.PodiumUncheckedUpdateManyWithoutMembreNestedInput
   historiques?: Prisma.HistoriqueUncheckedUpdateManyWithoutMembreNestedInput
-  abonnements?: Prisma.SuivreUncheckedUpdateManyWithoutSuiveurNestedInput
-  abonnes?: Prisma.SuivreUncheckedUpdateManyWithoutSuiviNestedInput
-  favoris?: Prisma.FavoriUncheckedUpdateManyWithoutMembreNestedInput
-  podiums?: Prisma.PodiumUncheckedUpdateManyWithoutMembreNestedInput
 }
 
 export type MembreCreateWithoutHistoriquesInput = {
@@ -1069,14 +1061,14 @@ export type MembreCreateWithoutHistoriquesInput = {
   avatar?: string | null
   dateInscription?: Date | string
   biographie?: string | null
-  role: Prisma.RoleCreateNestedOneWithoutMembresInput
+  role?: Prisma.RoleCreateNestedOneWithoutMembresInput
   avis?: Prisma.AvisCreateNestedManyWithoutMembreInput
   listes?: Prisma.ListeCreateNestedManyWithoutMembreInput
-  signalements?: Prisma.SignalementCreateNestedManyWithoutMembreInput
   abonnements?: Prisma.SuivreCreateNestedManyWithoutSuiveurInput
   abonnes?: Prisma.SuivreCreateNestedManyWithoutSuiviInput
-  favoris?: Prisma.FavoriCreateNestedManyWithoutMembreInput
-  podiums?: Prisma.PodiumCreateNestedManyWithoutMembreInput
+  signalements?: Prisma.SignalementCreateNestedManyWithoutMembreInput
+  favoris?: Prisma.MettreEnFavoriCreateNestedManyWithoutMembreInput
+  podium?: Prisma.PodiumCreateNestedManyWithoutMembreInput
 }
 
 export type MembreUncheckedCreateWithoutHistoriquesInput = {
@@ -1089,14 +1081,14 @@ export type MembreUncheckedCreateWithoutHistoriquesInput = {
   avatar?: string | null
   dateInscription?: Date | string
   biographie?: string | null
-  roleId: number
+  idRole?: number
   avis?: Prisma.AvisUncheckedCreateNestedManyWithoutMembreInput
   listes?: Prisma.ListeUncheckedCreateNestedManyWithoutMembreInput
-  signalements?: Prisma.SignalementUncheckedCreateNestedManyWithoutMembreInput
   abonnements?: Prisma.SuivreUncheckedCreateNestedManyWithoutSuiveurInput
   abonnes?: Prisma.SuivreUncheckedCreateNestedManyWithoutSuiviInput
-  favoris?: Prisma.FavoriUncheckedCreateNestedManyWithoutMembreInput
-  podiums?: Prisma.PodiumUncheckedCreateNestedManyWithoutMembreInput
+  signalements?: Prisma.SignalementUncheckedCreateNestedManyWithoutMembreInput
+  favoris?: Prisma.MettreEnFavoriUncheckedCreateNestedManyWithoutMembreInput
+  podium?: Prisma.PodiumUncheckedCreateNestedManyWithoutMembreInput
 }
 
 export type MembreCreateOrConnectWithoutHistoriquesInput = {
@@ -1127,11 +1119,11 @@ export type MembreUpdateWithoutHistoriquesInput = {
   role?: Prisma.RoleUpdateOneRequiredWithoutMembresNestedInput
   avis?: Prisma.AvisUpdateManyWithoutMembreNestedInput
   listes?: Prisma.ListeUpdateManyWithoutMembreNestedInput
-  signalements?: Prisma.SignalementUpdateManyWithoutMembreNestedInput
   abonnements?: Prisma.SuivreUpdateManyWithoutSuiveurNestedInput
   abonnes?: Prisma.SuivreUpdateManyWithoutSuiviNestedInput
-  favoris?: Prisma.FavoriUpdateManyWithoutMembreNestedInput
-  podiums?: Prisma.PodiumUpdateManyWithoutMembreNestedInput
+  signalements?: Prisma.SignalementUpdateManyWithoutMembreNestedInput
+  favoris?: Prisma.MettreEnFavoriUpdateManyWithoutMembreNestedInput
+  podium?: Prisma.PodiumUpdateManyWithoutMembreNestedInput
 }
 
 export type MembreUncheckedUpdateWithoutHistoriquesInput = {
@@ -1144,14 +1136,14 @@ export type MembreUncheckedUpdateWithoutHistoriquesInput = {
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateInscription?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   biographie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  idRole?: Prisma.IntFieldUpdateOperationsInput | number
   avis?: Prisma.AvisUncheckedUpdateManyWithoutMembreNestedInput
   listes?: Prisma.ListeUncheckedUpdateManyWithoutMembreNestedInput
-  signalements?: Prisma.SignalementUncheckedUpdateManyWithoutMembreNestedInput
   abonnements?: Prisma.SuivreUncheckedUpdateManyWithoutSuiveurNestedInput
   abonnes?: Prisma.SuivreUncheckedUpdateManyWithoutSuiviNestedInput
-  favoris?: Prisma.FavoriUncheckedUpdateManyWithoutMembreNestedInput
-  podiums?: Prisma.PodiumUncheckedUpdateManyWithoutMembreNestedInput
+  signalements?: Prisma.SignalementUncheckedUpdateManyWithoutMembreNestedInput
+  favoris?: Prisma.MettreEnFavoriUncheckedUpdateManyWithoutMembreNestedInput
+  podium?: Prisma.PodiumUncheckedUpdateManyWithoutMembreNestedInput
 }
 
 export type MembreCreateWithoutAbonnementsInput = {
@@ -1163,14 +1155,14 @@ export type MembreCreateWithoutAbonnementsInput = {
   avatar?: string | null
   dateInscription?: Date | string
   biographie?: string | null
-  role: Prisma.RoleCreateNestedOneWithoutMembresInput
+  role?: Prisma.RoleCreateNestedOneWithoutMembresInput
   avis?: Prisma.AvisCreateNestedManyWithoutMembreInput
   listes?: Prisma.ListeCreateNestedManyWithoutMembreInput
-  signalements?: Prisma.SignalementCreateNestedManyWithoutMembreInput
-  historiques?: Prisma.HistoriqueCreateNestedManyWithoutMembreInput
   abonnes?: Prisma.SuivreCreateNestedManyWithoutSuiviInput
-  favoris?: Prisma.FavoriCreateNestedManyWithoutMembreInput
-  podiums?: Prisma.PodiumCreateNestedManyWithoutMembreInput
+  signalements?: Prisma.SignalementCreateNestedManyWithoutMembreInput
+  favoris?: Prisma.MettreEnFavoriCreateNestedManyWithoutMembreInput
+  podium?: Prisma.PodiumCreateNestedManyWithoutMembreInput
+  historiques?: Prisma.HistoriqueCreateNestedManyWithoutMembreInput
 }
 
 export type MembreUncheckedCreateWithoutAbonnementsInput = {
@@ -1183,14 +1175,14 @@ export type MembreUncheckedCreateWithoutAbonnementsInput = {
   avatar?: string | null
   dateInscription?: Date | string
   biographie?: string | null
-  roleId: number
+  idRole?: number
   avis?: Prisma.AvisUncheckedCreateNestedManyWithoutMembreInput
   listes?: Prisma.ListeUncheckedCreateNestedManyWithoutMembreInput
-  signalements?: Prisma.SignalementUncheckedCreateNestedManyWithoutMembreInput
-  historiques?: Prisma.HistoriqueUncheckedCreateNestedManyWithoutMembreInput
   abonnes?: Prisma.SuivreUncheckedCreateNestedManyWithoutSuiviInput
-  favoris?: Prisma.FavoriUncheckedCreateNestedManyWithoutMembreInput
-  podiums?: Prisma.PodiumUncheckedCreateNestedManyWithoutMembreInput
+  signalements?: Prisma.SignalementUncheckedCreateNestedManyWithoutMembreInput
+  favoris?: Prisma.MettreEnFavoriUncheckedCreateNestedManyWithoutMembreInput
+  podium?: Prisma.PodiumUncheckedCreateNestedManyWithoutMembreInput
+  historiques?: Prisma.HistoriqueUncheckedCreateNestedManyWithoutMembreInput
 }
 
 export type MembreCreateOrConnectWithoutAbonnementsInput = {
@@ -1207,14 +1199,14 @@ export type MembreCreateWithoutAbonnesInput = {
   avatar?: string | null
   dateInscription?: Date | string
   biographie?: string | null
-  role: Prisma.RoleCreateNestedOneWithoutMembresInput
+  role?: Prisma.RoleCreateNestedOneWithoutMembresInput
   avis?: Prisma.AvisCreateNestedManyWithoutMembreInput
   listes?: Prisma.ListeCreateNestedManyWithoutMembreInput
-  signalements?: Prisma.SignalementCreateNestedManyWithoutMembreInput
-  historiques?: Prisma.HistoriqueCreateNestedManyWithoutMembreInput
   abonnements?: Prisma.SuivreCreateNestedManyWithoutSuiveurInput
-  favoris?: Prisma.FavoriCreateNestedManyWithoutMembreInput
-  podiums?: Prisma.PodiumCreateNestedManyWithoutMembreInput
+  signalements?: Prisma.SignalementCreateNestedManyWithoutMembreInput
+  favoris?: Prisma.MettreEnFavoriCreateNestedManyWithoutMembreInput
+  podium?: Prisma.PodiumCreateNestedManyWithoutMembreInput
+  historiques?: Prisma.HistoriqueCreateNestedManyWithoutMembreInput
 }
 
 export type MembreUncheckedCreateWithoutAbonnesInput = {
@@ -1227,14 +1219,14 @@ export type MembreUncheckedCreateWithoutAbonnesInput = {
   avatar?: string | null
   dateInscription?: Date | string
   biographie?: string | null
-  roleId: number
+  idRole?: number
   avis?: Prisma.AvisUncheckedCreateNestedManyWithoutMembreInput
   listes?: Prisma.ListeUncheckedCreateNestedManyWithoutMembreInput
-  signalements?: Prisma.SignalementUncheckedCreateNestedManyWithoutMembreInput
-  historiques?: Prisma.HistoriqueUncheckedCreateNestedManyWithoutMembreInput
   abonnements?: Prisma.SuivreUncheckedCreateNestedManyWithoutSuiveurInput
-  favoris?: Prisma.FavoriUncheckedCreateNestedManyWithoutMembreInput
-  podiums?: Prisma.PodiumUncheckedCreateNestedManyWithoutMembreInput
+  signalements?: Prisma.SignalementUncheckedCreateNestedManyWithoutMembreInput
+  favoris?: Prisma.MettreEnFavoriUncheckedCreateNestedManyWithoutMembreInput
+  podium?: Prisma.PodiumUncheckedCreateNestedManyWithoutMembreInput
+  historiques?: Prisma.HistoriqueUncheckedCreateNestedManyWithoutMembreInput
 }
 
 export type MembreCreateOrConnectWithoutAbonnesInput = {
@@ -1265,11 +1257,11 @@ export type MembreUpdateWithoutAbonnementsInput = {
   role?: Prisma.RoleUpdateOneRequiredWithoutMembresNestedInput
   avis?: Prisma.AvisUpdateManyWithoutMembreNestedInput
   listes?: Prisma.ListeUpdateManyWithoutMembreNestedInput
-  signalements?: Prisma.SignalementUpdateManyWithoutMembreNestedInput
-  historiques?: Prisma.HistoriqueUpdateManyWithoutMembreNestedInput
   abonnes?: Prisma.SuivreUpdateManyWithoutSuiviNestedInput
-  favoris?: Prisma.FavoriUpdateManyWithoutMembreNestedInput
-  podiums?: Prisma.PodiumUpdateManyWithoutMembreNestedInput
+  signalements?: Prisma.SignalementUpdateManyWithoutMembreNestedInput
+  favoris?: Prisma.MettreEnFavoriUpdateManyWithoutMembreNestedInput
+  podium?: Prisma.PodiumUpdateManyWithoutMembreNestedInput
+  historiques?: Prisma.HistoriqueUpdateManyWithoutMembreNestedInput
 }
 
 export type MembreUncheckedUpdateWithoutAbonnementsInput = {
@@ -1282,14 +1274,14 @@ export type MembreUncheckedUpdateWithoutAbonnementsInput = {
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateInscription?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   biographie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  idRole?: Prisma.IntFieldUpdateOperationsInput | number
   avis?: Prisma.AvisUncheckedUpdateManyWithoutMembreNestedInput
   listes?: Prisma.ListeUncheckedUpdateManyWithoutMembreNestedInput
-  signalements?: Prisma.SignalementUncheckedUpdateManyWithoutMembreNestedInput
-  historiques?: Prisma.HistoriqueUncheckedUpdateManyWithoutMembreNestedInput
   abonnes?: Prisma.SuivreUncheckedUpdateManyWithoutSuiviNestedInput
-  favoris?: Prisma.FavoriUncheckedUpdateManyWithoutMembreNestedInput
-  podiums?: Prisma.PodiumUncheckedUpdateManyWithoutMembreNestedInput
+  signalements?: Prisma.SignalementUncheckedUpdateManyWithoutMembreNestedInput
+  favoris?: Prisma.MettreEnFavoriUncheckedUpdateManyWithoutMembreNestedInput
+  podium?: Prisma.PodiumUncheckedUpdateManyWithoutMembreNestedInput
+  historiques?: Prisma.HistoriqueUncheckedUpdateManyWithoutMembreNestedInput
 }
 
 export type MembreUpsertWithoutAbonnesInput = {
@@ -1315,11 +1307,11 @@ export type MembreUpdateWithoutAbonnesInput = {
   role?: Prisma.RoleUpdateOneRequiredWithoutMembresNestedInput
   avis?: Prisma.AvisUpdateManyWithoutMembreNestedInput
   listes?: Prisma.ListeUpdateManyWithoutMembreNestedInput
-  signalements?: Prisma.SignalementUpdateManyWithoutMembreNestedInput
-  historiques?: Prisma.HistoriqueUpdateManyWithoutMembreNestedInput
   abonnements?: Prisma.SuivreUpdateManyWithoutSuiveurNestedInput
-  favoris?: Prisma.FavoriUpdateManyWithoutMembreNestedInput
-  podiums?: Prisma.PodiumUpdateManyWithoutMembreNestedInput
+  signalements?: Prisma.SignalementUpdateManyWithoutMembreNestedInput
+  favoris?: Prisma.MettreEnFavoriUpdateManyWithoutMembreNestedInput
+  podium?: Prisma.PodiumUpdateManyWithoutMembreNestedInput
+  historiques?: Prisma.HistoriqueUpdateManyWithoutMembreNestedInput
 }
 
 export type MembreUncheckedUpdateWithoutAbonnesInput = {
@@ -1332,14 +1324,14 @@ export type MembreUncheckedUpdateWithoutAbonnesInput = {
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateInscription?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   biographie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  idRole?: Prisma.IntFieldUpdateOperationsInput | number
   avis?: Prisma.AvisUncheckedUpdateManyWithoutMembreNestedInput
   listes?: Prisma.ListeUncheckedUpdateManyWithoutMembreNestedInput
-  signalements?: Prisma.SignalementUncheckedUpdateManyWithoutMembreNestedInput
-  historiques?: Prisma.HistoriqueUncheckedUpdateManyWithoutMembreNestedInput
   abonnements?: Prisma.SuivreUncheckedUpdateManyWithoutSuiveurNestedInput
-  favoris?: Prisma.FavoriUncheckedUpdateManyWithoutMembreNestedInput
-  podiums?: Prisma.PodiumUncheckedUpdateManyWithoutMembreNestedInput
+  signalements?: Prisma.SignalementUncheckedUpdateManyWithoutMembreNestedInput
+  favoris?: Prisma.MettreEnFavoriUncheckedUpdateManyWithoutMembreNestedInput
+  podium?: Prisma.PodiumUncheckedUpdateManyWithoutMembreNestedInput
+  historiques?: Prisma.HistoriqueUncheckedUpdateManyWithoutMembreNestedInput
 }
 
 export type MembreCreateWithoutFavorisInput = {
@@ -1351,14 +1343,14 @@ export type MembreCreateWithoutFavorisInput = {
   avatar?: string | null
   dateInscription?: Date | string
   biographie?: string | null
-  role: Prisma.RoleCreateNestedOneWithoutMembresInput
+  role?: Prisma.RoleCreateNestedOneWithoutMembresInput
   avis?: Prisma.AvisCreateNestedManyWithoutMembreInput
   listes?: Prisma.ListeCreateNestedManyWithoutMembreInput
-  signalements?: Prisma.SignalementCreateNestedManyWithoutMembreInput
-  historiques?: Prisma.HistoriqueCreateNestedManyWithoutMembreInput
   abonnements?: Prisma.SuivreCreateNestedManyWithoutSuiveurInput
   abonnes?: Prisma.SuivreCreateNestedManyWithoutSuiviInput
-  podiums?: Prisma.PodiumCreateNestedManyWithoutMembreInput
+  signalements?: Prisma.SignalementCreateNestedManyWithoutMembreInput
+  podium?: Prisma.PodiumCreateNestedManyWithoutMembreInput
+  historiques?: Prisma.HistoriqueCreateNestedManyWithoutMembreInput
 }
 
 export type MembreUncheckedCreateWithoutFavorisInput = {
@@ -1371,14 +1363,14 @@ export type MembreUncheckedCreateWithoutFavorisInput = {
   avatar?: string | null
   dateInscription?: Date | string
   biographie?: string | null
-  roleId: number
+  idRole?: number
   avis?: Prisma.AvisUncheckedCreateNestedManyWithoutMembreInput
   listes?: Prisma.ListeUncheckedCreateNestedManyWithoutMembreInput
-  signalements?: Prisma.SignalementUncheckedCreateNestedManyWithoutMembreInput
-  historiques?: Prisma.HistoriqueUncheckedCreateNestedManyWithoutMembreInput
   abonnements?: Prisma.SuivreUncheckedCreateNestedManyWithoutSuiveurInput
   abonnes?: Prisma.SuivreUncheckedCreateNestedManyWithoutSuiviInput
-  podiums?: Prisma.PodiumUncheckedCreateNestedManyWithoutMembreInput
+  signalements?: Prisma.SignalementUncheckedCreateNestedManyWithoutMembreInput
+  podium?: Prisma.PodiumUncheckedCreateNestedManyWithoutMembreInput
+  historiques?: Prisma.HistoriqueUncheckedCreateNestedManyWithoutMembreInput
 }
 
 export type MembreCreateOrConnectWithoutFavorisInput = {
@@ -1409,11 +1401,11 @@ export type MembreUpdateWithoutFavorisInput = {
   role?: Prisma.RoleUpdateOneRequiredWithoutMembresNestedInput
   avis?: Prisma.AvisUpdateManyWithoutMembreNestedInput
   listes?: Prisma.ListeUpdateManyWithoutMembreNestedInput
-  signalements?: Prisma.SignalementUpdateManyWithoutMembreNestedInput
-  historiques?: Prisma.HistoriqueUpdateManyWithoutMembreNestedInput
   abonnements?: Prisma.SuivreUpdateManyWithoutSuiveurNestedInput
   abonnes?: Prisma.SuivreUpdateManyWithoutSuiviNestedInput
-  podiums?: Prisma.PodiumUpdateManyWithoutMembreNestedInput
+  signalements?: Prisma.SignalementUpdateManyWithoutMembreNestedInput
+  podium?: Prisma.PodiumUpdateManyWithoutMembreNestedInput
+  historiques?: Prisma.HistoriqueUpdateManyWithoutMembreNestedInput
 }
 
 export type MembreUncheckedUpdateWithoutFavorisInput = {
@@ -1426,17 +1418,17 @@ export type MembreUncheckedUpdateWithoutFavorisInput = {
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateInscription?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   biographie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  idRole?: Prisma.IntFieldUpdateOperationsInput | number
   avis?: Prisma.AvisUncheckedUpdateManyWithoutMembreNestedInput
   listes?: Prisma.ListeUncheckedUpdateManyWithoutMembreNestedInput
-  signalements?: Prisma.SignalementUncheckedUpdateManyWithoutMembreNestedInput
-  historiques?: Prisma.HistoriqueUncheckedUpdateManyWithoutMembreNestedInput
   abonnements?: Prisma.SuivreUncheckedUpdateManyWithoutSuiveurNestedInput
   abonnes?: Prisma.SuivreUncheckedUpdateManyWithoutSuiviNestedInput
-  podiums?: Prisma.PodiumUncheckedUpdateManyWithoutMembreNestedInput
+  signalements?: Prisma.SignalementUncheckedUpdateManyWithoutMembreNestedInput
+  podium?: Prisma.PodiumUncheckedUpdateManyWithoutMembreNestedInput
+  historiques?: Prisma.HistoriqueUncheckedUpdateManyWithoutMembreNestedInput
 }
 
-export type MembreCreateWithoutPodiumsInput = {
+export type MembreCreateWithoutPodiumInput = {
   pseudo: string
   nom: string
   prenom: string
@@ -1445,17 +1437,17 @@ export type MembreCreateWithoutPodiumsInput = {
   avatar?: string | null
   dateInscription?: Date | string
   biographie?: string | null
-  role: Prisma.RoleCreateNestedOneWithoutMembresInput
+  role?: Prisma.RoleCreateNestedOneWithoutMembresInput
   avis?: Prisma.AvisCreateNestedManyWithoutMembreInput
   listes?: Prisma.ListeCreateNestedManyWithoutMembreInput
-  signalements?: Prisma.SignalementCreateNestedManyWithoutMembreInput
-  historiques?: Prisma.HistoriqueCreateNestedManyWithoutMembreInput
   abonnements?: Prisma.SuivreCreateNestedManyWithoutSuiveurInput
   abonnes?: Prisma.SuivreCreateNestedManyWithoutSuiviInput
-  favoris?: Prisma.FavoriCreateNestedManyWithoutMembreInput
+  signalements?: Prisma.SignalementCreateNestedManyWithoutMembreInput
+  favoris?: Prisma.MettreEnFavoriCreateNestedManyWithoutMembreInput
+  historiques?: Prisma.HistoriqueCreateNestedManyWithoutMembreInput
 }
 
-export type MembreUncheckedCreateWithoutPodiumsInput = {
+export type MembreUncheckedCreateWithoutPodiumInput = {
   id?: number
   pseudo: string
   nom: string
@@ -1465,33 +1457,33 @@ export type MembreUncheckedCreateWithoutPodiumsInput = {
   avatar?: string | null
   dateInscription?: Date | string
   biographie?: string | null
-  roleId: number
+  idRole?: number
   avis?: Prisma.AvisUncheckedCreateNestedManyWithoutMembreInput
   listes?: Prisma.ListeUncheckedCreateNestedManyWithoutMembreInput
-  signalements?: Prisma.SignalementUncheckedCreateNestedManyWithoutMembreInput
-  historiques?: Prisma.HistoriqueUncheckedCreateNestedManyWithoutMembreInput
   abonnements?: Prisma.SuivreUncheckedCreateNestedManyWithoutSuiveurInput
   abonnes?: Prisma.SuivreUncheckedCreateNestedManyWithoutSuiviInput
-  favoris?: Prisma.FavoriUncheckedCreateNestedManyWithoutMembreInput
+  signalements?: Prisma.SignalementUncheckedCreateNestedManyWithoutMembreInput
+  favoris?: Prisma.MettreEnFavoriUncheckedCreateNestedManyWithoutMembreInput
+  historiques?: Prisma.HistoriqueUncheckedCreateNestedManyWithoutMembreInput
 }
 
-export type MembreCreateOrConnectWithoutPodiumsInput = {
+export type MembreCreateOrConnectWithoutPodiumInput = {
   where: Prisma.MembreWhereUniqueInput
-  create: Prisma.XOR<Prisma.MembreCreateWithoutPodiumsInput, Prisma.MembreUncheckedCreateWithoutPodiumsInput>
+  create: Prisma.XOR<Prisma.MembreCreateWithoutPodiumInput, Prisma.MembreUncheckedCreateWithoutPodiumInput>
 }
 
-export type MembreUpsertWithoutPodiumsInput = {
-  update: Prisma.XOR<Prisma.MembreUpdateWithoutPodiumsInput, Prisma.MembreUncheckedUpdateWithoutPodiumsInput>
-  create: Prisma.XOR<Prisma.MembreCreateWithoutPodiumsInput, Prisma.MembreUncheckedCreateWithoutPodiumsInput>
+export type MembreUpsertWithoutPodiumInput = {
+  update: Prisma.XOR<Prisma.MembreUpdateWithoutPodiumInput, Prisma.MembreUncheckedUpdateWithoutPodiumInput>
+  create: Prisma.XOR<Prisma.MembreCreateWithoutPodiumInput, Prisma.MembreUncheckedCreateWithoutPodiumInput>
   where?: Prisma.MembreWhereInput
 }
 
-export type MembreUpdateToOneWithWhereWithoutPodiumsInput = {
+export type MembreUpdateToOneWithWhereWithoutPodiumInput = {
   where?: Prisma.MembreWhereInput
-  data: Prisma.XOR<Prisma.MembreUpdateWithoutPodiumsInput, Prisma.MembreUncheckedUpdateWithoutPodiumsInput>
+  data: Prisma.XOR<Prisma.MembreUpdateWithoutPodiumInput, Prisma.MembreUncheckedUpdateWithoutPodiumInput>
 }
 
-export type MembreUpdateWithoutPodiumsInput = {
+export type MembreUpdateWithoutPodiumInput = {
   pseudo?: Prisma.StringFieldUpdateOperationsInput | string
   nom?: Prisma.StringFieldUpdateOperationsInput | string
   prenom?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1503,14 +1495,14 @@ export type MembreUpdateWithoutPodiumsInput = {
   role?: Prisma.RoleUpdateOneRequiredWithoutMembresNestedInput
   avis?: Prisma.AvisUpdateManyWithoutMembreNestedInput
   listes?: Prisma.ListeUpdateManyWithoutMembreNestedInput
-  signalements?: Prisma.SignalementUpdateManyWithoutMembreNestedInput
-  historiques?: Prisma.HistoriqueUpdateManyWithoutMembreNestedInput
   abonnements?: Prisma.SuivreUpdateManyWithoutSuiveurNestedInput
   abonnes?: Prisma.SuivreUpdateManyWithoutSuiviNestedInput
-  favoris?: Prisma.FavoriUpdateManyWithoutMembreNestedInput
+  signalements?: Prisma.SignalementUpdateManyWithoutMembreNestedInput
+  favoris?: Prisma.MettreEnFavoriUpdateManyWithoutMembreNestedInput
+  historiques?: Prisma.HistoriqueUpdateManyWithoutMembreNestedInput
 }
 
-export type MembreUncheckedUpdateWithoutPodiumsInput = {
+export type MembreUncheckedUpdateWithoutPodiumInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   pseudo?: Prisma.StringFieldUpdateOperationsInput | string
   nom?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1520,14 +1512,14 @@ export type MembreUncheckedUpdateWithoutPodiumsInput = {
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateInscription?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   biographie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  idRole?: Prisma.IntFieldUpdateOperationsInput | number
   avis?: Prisma.AvisUncheckedUpdateManyWithoutMembreNestedInput
   listes?: Prisma.ListeUncheckedUpdateManyWithoutMembreNestedInput
-  signalements?: Prisma.SignalementUncheckedUpdateManyWithoutMembreNestedInput
-  historiques?: Prisma.HistoriqueUncheckedUpdateManyWithoutMembreNestedInput
   abonnements?: Prisma.SuivreUncheckedUpdateManyWithoutSuiveurNestedInput
   abonnes?: Prisma.SuivreUncheckedUpdateManyWithoutSuiviNestedInput
-  favoris?: Prisma.FavoriUncheckedUpdateManyWithoutMembreNestedInput
+  signalements?: Prisma.SignalementUncheckedUpdateManyWithoutMembreNestedInput
+  favoris?: Prisma.MettreEnFavoriUncheckedUpdateManyWithoutMembreNestedInput
+  historiques?: Prisma.HistoriqueUncheckedUpdateManyWithoutMembreNestedInput
 }
 
 export type MembreCreateManyRoleInput = {
@@ -1553,12 +1545,12 @@ export type MembreUpdateWithoutRoleInput = {
   biographie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avis?: Prisma.AvisUpdateManyWithoutMembreNestedInput
   listes?: Prisma.ListeUpdateManyWithoutMembreNestedInput
-  signalements?: Prisma.SignalementUpdateManyWithoutMembreNestedInput
-  historiques?: Prisma.HistoriqueUpdateManyWithoutMembreNestedInput
   abonnements?: Prisma.SuivreUpdateManyWithoutSuiveurNestedInput
   abonnes?: Prisma.SuivreUpdateManyWithoutSuiviNestedInput
-  favoris?: Prisma.FavoriUpdateManyWithoutMembreNestedInput
-  podiums?: Prisma.PodiumUpdateManyWithoutMembreNestedInput
+  signalements?: Prisma.SignalementUpdateManyWithoutMembreNestedInput
+  favoris?: Prisma.MettreEnFavoriUpdateManyWithoutMembreNestedInput
+  podium?: Prisma.PodiumUpdateManyWithoutMembreNestedInput
+  historiques?: Prisma.HistoriqueUpdateManyWithoutMembreNestedInput
 }
 
 export type MembreUncheckedUpdateWithoutRoleInput = {
@@ -1573,12 +1565,12 @@ export type MembreUncheckedUpdateWithoutRoleInput = {
   biographie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avis?: Prisma.AvisUncheckedUpdateManyWithoutMembreNestedInput
   listes?: Prisma.ListeUncheckedUpdateManyWithoutMembreNestedInput
-  signalements?: Prisma.SignalementUncheckedUpdateManyWithoutMembreNestedInput
-  historiques?: Prisma.HistoriqueUncheckedUpdateManyWithoutMembreNestedInput
   abonnements?: Prisma.SuivreUncheckedUpdateManyWithoutSuiveurNestedInput
   abonnes?: Prisma.SuivreUncheckedUpdateManyWithoutSuiviNestedInput
-  favoris?: Prisma.FavoriUncheckedUpdateManyWithoutMembreNestedInput
-  podiums?: Prisma.PodiumUncheckedUpdateManyWithoutMembreNestedInput
+  signalements?: Prisma.SignalementUncheckedUpdateManyWithoutMembreNestedInput
+  favoris?: Prisma.MettreEnFavoriUncheckedUpdateManyWithoutMembreNestedInput
+  podium?: Prisma.PodiumUncheckedUpdateManyWithoutMembreNestedInput
+  historiques?: Prisma.HistoriqueUncheckedUpdateManyWithoutMembreNestedInput
 }
 
 export type MembreUncheckedUpdateManyWithoutRoleInput = {
@@ -1601,23 +1593,23 @@ export type MembreUncheckedUpdateManyWithoutRoleInput = {
 export type MembreCountOutputType = {
   avis: number
   listes: number
-  signalements: number
-  historiques: number
   abonnements: number
   abonnes: number
+  signalements: number
   favoris: number
-  podiums: number
+  podium: number
+  historiques: number
 }
 
 export type MembreCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   avis?: boolean | MembreCountOutputTypeCountAvisArgs
   listes?: boolean | MembreCountOutputTypeCountListesArgs
-  signalements?: boolean | MembreCountOutputTypeCountSignalementsArgs
-  historiques?: boolean | MembreCountOutputTypeCountHistoriquesArgs
   abonnements?: boolean | MembreCountOutputTypeCountAbonnementsArgs
   abonnes?: boolean | MembreCountOutputTypeCountAbonnesArgs
+  signalements?: boolean | MembreCountOutputTypeCountSignalementsArgs
   favoris?: boolean | MembreCountOutputTypeCountFavorisArgs
-  podiums?: boolean | MembreCountOutputTypeCountPodiumsArgs
+  podium?: boolean | MembreCountOutputTypeCountPodiumArgs
+  historiques?: boolean | MembreCountOutputTypeCountHistoriquesArgs
 }
 
 /**
@@ -1647,20 +1639,6 @@ export type MembreCountOutputTypeCountListesArgs<ExtArgs extends runtime.Types.E
 /**
  * MembreCountOutputType without action
  */
-export type MembreCountOutputTypeCountSignalementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.SignalementWhereInput
-}
-
-/**
- * MembreCountOutputType without action
- */
-export type MembreCountOutputTypeCountHistoriquesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.HistoriqueWhereInput
-}
-
-/**
- * MembreCountOutputType without action
- */
 export type MembreCountOutputTypeCountAbonnementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.SuivreWhereInput
 }
@@ -1675,15 +1653,29 @@ export type MembreCountOutputTypeCountAbonnesArgs<ExtArgs extends runtime.Types.
 /**
  * MembreCountOutputType without action
  */
-export type MembreCountOutputTypeCountFavorisArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.FavoriWhereInput
+export type MembreCountOutputTypeCountSignalementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SignalementWhereInput
 }
 
 /**
  * MembreCountOutputType without action
  */
-export type MembreCountOutputTypeCountPodiumsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type MembreCountOutputTypeCountFavorisArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MettreEnFavoriWhereInput
+}
+
+/**
+ * MembreCountOutputType without action
+ */
+export type MembreCountOutputTypeCountPodiumArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.PodiumWhereInput
+}
+
+/**
+ * MembreCountOutputType without action
+ */
+export type MembreCountOutputTypeCountHistoriquesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.HistoriqueWhereInput
 }
 
 
@@ -1697,16 +1689,16 @@ export type MembreSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   avatar?: boolean
   dateInscription?: boolean
   biographie?: boolean
-  roleId?: boolean
+  idRole?: boolean
   role?: boolean | Prisma.RoleDefaultArgs<ExtArgs>
   avis?: boolean | Prisma.Membre$avisArgs<ExtArgs>
   listes?: boolean | Prisma.Membre$listesArgs<ExtArgs>
-  signalements?: boolean | Prisma.Membre$signalementsArgs<ExtArgs>
-  historiques?: boolean | Prisma.Membre$historiquesArgs<ExtArgs>
   abonnements?: boolean | Prisma.Membre$abonnementsArgs<ExtArgs>
   abonnes?: boolean | Prisma.Membre$abonnesArgs<ExtArgs>
+  signalements?: boolean | Prisma.Membre$signalementsArgs<ExtArgs>
   favoris?: boolean | Prisma.Membre$favorisArgs<ExtArgs>
-  podiums?: boolean | Prisma.Membre$podiumsArgs<ExtArgs>
+  podium?: boolean | Prisma.Membre$podiumArgs<ExtArgs>
+  historiques?: boolean | Prisma.Membre$historiquesArgs<ExtArgs>
   _count?: boolean | Prisma.MembreCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["membre"]>
 
@@ -1720,7 +1712,7 @@ export type MembreSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   avatar?: boolean
   dateInscription?: boolean
   biographie?: boolean
-  roleId?: boolean
+  idRole?: boolean
   role?: boolean | Prisma.RoleDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["membre"]>
 
@@ -1734,7 +1726,7 @@ export type MembreSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   avatar?: boolean
   dateInscription?: boolean
   biographie?: boolean
-  roleId?: boolean
+  idRole?: boolean
   role?: boolean | Prisma.RoleDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["membre"]>
 
@@ -1748,20 +1740,20 @@ export type MembreSelectScalar = {
   avatar?: boolean
   dateInscription?: boolean
   biographie?: boolean
-  roleId?: boolean
+  idRole?: boolean
 }
 
-export type MembreOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "pseudo" | "nom" | "prenom" | "email" | "motDePasse" | "avatar" | "dateInscription" | "biographie" | "roleId", ExtArgs["result"]["membre"]>
+export type MembreOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "pseudo" | "nom" | "prenom" | "email" | "motDePasse" | "avatar" | "dateInscription" | "biographie" | "idRole", ExtArgs["result"]["membre"]>
 export type MembreInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   role?: boolean | Prisma.RoleDefaultArgs<ExtArgs>
   avis?: boolean | Prisma.Membre$avisArgs<ExtArgs>
   listes?: boolean | Prisma.Membre$listesArgs<ExtArgs>
-  signalements?: boolean | Prisma.Membre$signalementsArgs<ExtArgs>
-  historiques?: boolean | Prisma.Membre$historiquesArgs<ExtArgs>
   abonnements?: boolean | Prisma.Membre$abonnementsArgs<ExtArgs>
   abonnes?: boolean | Prisma.Membre$abonnesArgs<ExtArgs>
+  signalements?: boolean | Prisma.Membre$signalementsArgs<ExtArgs>
   favoris?: boolean | Prisma.Membre$favorisArgs<ExtArgs>
-  podiums?: boolean | Prisma.Membre$podiumsArgs<ExtArgs>
+  podium?: boolean | Prisma.Membre$podiumArgs<ExtArgs>
+  historiques?: boolean | Prisma.Membre$historiquesArgs<ExtArgs>
   _count?: boolean | Prisma.MembreCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type MembreIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1777,12 +1769,12 @@ export type $MembrePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     role: Prisma.$RolePayload<ExtArgs>
     avis: Prisma.$AvisPayload<ExtArgs>[]
     listes: Prisma.$ListePayload<ExtArgs>[]
-    signalements: Prisma.$SignalementPayload<ExtArgs>[]
-    historiques: Prisma.$HistoriquePayload<ExtArgs>[]
     abonnements: Prisma.$SuivrePayload<ExtArgs>[]
     abonnes: Prisma.$SuivrePayload<ExtArgs>[]
-    favoris: Prisma.$FavoriPayload<ExtArgs>[]
-    podiums: Prisma.$PodiumPayload<ExtArgs>[]
+    signalements: Prisma.$SignalementPayload<ExtArgs>[]
+    favoris: Prisma.$MettreEnFavoriPayload<ExtArgs>[]
+    podium: Prisma.$PodiumPayload<ExtArgs>[]
+    historiques: Prisma.$HistoriquePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1790,11 +1782,20 @@ export type $MembrePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     nom: string
     prenom: string
     email: string
+    /**
+     * Hash bcrypt : jamais renvoyé par l'API.
+     */
     motDePasse: string
     avatar: string | null
     dateInscription: Date
+    /**
+     * V2 (profils enrichis).
+     */
     biographie: string | null
-    roleId: number
+    /**
+     * 1 = rôle « membre » (voir le seed).
+     */
+    idRole: number
   }, ExtArgs["result"]["membre"]>
   composites: {}
 }
@@ -2192,12 +2193,12 @@ export interface Prisma__MembreClient<T, Null = never, ExtArgs extends runtime.T
   role<T extends Prisma.RoleDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.RoleDefaultArgs<ExtArgs>>): Prisma.Prisma__RoleClient<runtime.Types.Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   avis<T extends Prisma.Membre$avisArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Membre$avisArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AvisPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   listes<T extends Prisma.Membre$listesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Membre$listesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ListePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  signalements<T extends Prisma.Membre$signalementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Membre$signalementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SignalementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  historiques<T extends Prisma.Membre$historiquesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Membre$historiquesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$HistoriquePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   abonnements<T extends Prisma.Membre$abonnementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Membre$abonnementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SuivrePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   abonnes<T extends Prisma.Membre$abonnesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Membre$abonnesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SuivrePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  favoris<T extends Prisma.Membre$favorisArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Membre$favorisArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FavoriPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  podiums<T extends Prisma.Membre$podiumsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Membre$podiumsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PodiumPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  signalements<T extends Prisma.Membre$signalementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Membre$signalementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SignalementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  favoris<T extends Prisma.Membre$favorisArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Membre$favorisArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MettreEnFavoriPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  podium<T extends Prisma.Membre$podiumArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Membre$podiumArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PodiumPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  historiques<T extends Prisma.Membre$historiquesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Membre$historiquesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$HistoriquePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2236,7 +2237,7 @@ export interface MembreFieldRefs {
   readonly avatar: Prisma.FieldRef<"Membre", 'String'>
   readonly dateInscription: Prisma.FieldRef<"Membre", 'DateTime'>
   readonly biographie: Prisma.FieldRef<"Membre", 'String'>
-  readonly roleId: Prisma.FieldRef<"Membre", 'Int'>
+  readonly idRole: Prisma.FieldRef<"Membre", 'Int'>
 }
     
 
@@ -2686,54 +2687,6 @@ export type Membre$listesArgs<ExtArgs extends runtime.Types.Extensions.InternalA
 }
 
 /**
- * Membre.signalements
- */
-export type Membre$signalementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Signalement
-   */
-  select?: Prisma.SignalementSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Signalement
-   */
-  omit?: Prisma.SignalementOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.SignalementInclude<ExtArgs> | null
-  where?: Prisma.SignalementWhereInput
-  orderBy?: Prisma.SignalementOrderByWithRelationInput | Prisma.SignalementOrderByWithRelationInput[]
-  cursor?: Prisma.SignalementWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.SignalementScalarFieldEnum | Prisma.SignalementScalarFieldEnum[]
-}
-
-/**
- * Membre.historiques
- */
-export type Membre$historiquesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Historique
-   */
-  select?: Prisma.HistoriqueSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Historique
-   */
-  omit?: Prisma.HistoriqueOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.HistoriqueInclude<ExtArgs> | null
-  where?: Prisma.HistoriqueWhereInput
-  orderBy?: Prisma.HistoriqueOrderByWithRelationInput | Prisma.HistoriqueOrderByWithRelationInput[]
-  cursor?: Prisma.HistoriqueWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.HistoriqueScalarFieldEnum | Prisma.HistoriqueScalarFieldEnum[]
-}
-
-/**
  * Membre.abonnements
  */
 export type Membre$abonnementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2782,33 +2735,57 @@ export type Membre$abonnesArgs<ExtArgs extends runtime.Types.Extensions.Internal
 }
 
 /**
+ * Membre.signalements
+ */
+export type Membre$signalementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Signalement
+   */
+  select?: Prisma.SignalementSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Signalement
+   */
+  omit?: Prisma.SignalementOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SignalementInclude<ExtArgs> | null
+  where?: Prisma.SignalementWhereInput
+  orderBy?: Prisma.SignalementOrderByWithRelationInput | Prisma.SignalementOrderByWithRelationInput[]
+  cursor?: Prisma.SignalementWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SignalementScalarFieldEnum | Prisma.SignalementScalarFieldEnum[]
+}
+
+/**
  * Membre.favoris
  */
 export type Membre$favorisArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Favori
+   * Select specific fields to fetch from the MettreEnFavori
    */
-  select?: Prisma.FavoriSelect<ExtArgs> | null
+  select?: Prisma.MettreEnFavoriSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Favori
+   * Omit specific fields from the MettreEnFavori
    */
-  omit?: Prisma.FavoriOmit<ExtArgs> | null
+  omit?: Prisma.MettreEnFavoriOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.FavoriInclude<ExtArgs> | null
-  where?: Prisma.FavoriWhereInput
-  orderBy?: Prisma.FavoriOrderByWithRelationInput | Prisma.FavoriOrderByWithRelationInput[]
-  cursor?: Prisma.FavoriWhereUniqueInput
+  include?: Prisma.MettreEnFavoriInclude<ExtArgs> | null
+  where?: Prisma.MettreEnFavoriWhereInput
+  orderBy?: Prisma.MettreEnFavoriOrderByWithRelationInput | Prisma.MettreEnFavoriOrderByWithRelationInput[]
+  cursor?: Prisma.MettreEnFavoriWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.FavoriScalarFieldEnum | Prisma.FavoriScalarFieldEnum[]
+  distinct?: Prisma.MettreEnFavoriScalarFieldEnum | Prisma.MettreEnFavoriScalarFieldEnum[]
 }
 
 /**
- * Membre.podiums
+ * Membre.podium
  */
-export type Membre$podiumsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Membre$podiumArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the Podium
    */
@@ -2827,6 +2804,30 @@ export type Membre$podiumsArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.PodiumScalarFieldEnum | Prisma.PodiumScalarFieldEnum[]
+}
+
+/**
+ * Membre.historiques
+ */
+export type Membre$historiquesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Historique
+   */
+  select?: Prisma.HistoriqueSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Historique
+   */
+  omit?: Prisma.HistoriqueOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.HistoriqueInclude<ExtArgs> | null
+  where?: Prisma.HistoriqueWhereInput
+  orderBy?: Prisma.HistoriqueOrderByWithRelationInput | Prisma.HistoriqueOrderByWithRelationInput[]
+  cursor?: Prisma.HistoriqueWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.HistoriqueScalarFieldEnum | Prisma.HistoriqueScalarFieldEnum[]
 }
 
 /**

@@ -27,79 +27,79 @@ export type AggregateListe = {
 }
 
 export type ListeAvgAggregateOutputType = {
-  idListe: number | null
-  membreId: number | null
+  id: number | null
+  idMembre: number | null
 }
 
 export type ListeSumAggregateOutputType = {
-  idListe: number | null
-  membreId: number | null
+  id: number | null
+  idMembre: number | null
 }
 
 export type ListeMinAggregateOutputType = {
-  idListe: number | null
-  nomListe: string | null
-  visibiliteListe: boolean | null
-  parDefautListe: boolean | null
-  dateCreationListe: Date | null
-  membreId: number | null
+  id: number | null
+  nom: string | null
+  publique: boolean | null
+  parDefaut: boolean | null
+  dateCreation: Date | null
+  idMembre: number | null
 }
 
 export type ListeMaxAggregateOutputType = {
-  idListe: number | null
-  nomListe: string | null
-  visibiliteListe: boolean | null
-  parDefautListe: boolean | null
-  dateCreationListe: Date | null
-  membreId: number | null
+  id: number | null
+  nom: string | null
+  publique: boolean | null
+  parDefaut: boolean | null
+  dateCreation: Date | null
+  idMembre: number | null
 }
 
 export type ListeCountAggregateOutputType = {
-  idListe: number
-  nomListe: number
-  visibiliteListe: number
-  parDefautListe: number
-  dateCreationListe: number
-  membreId: number
+  id: number
+  nom: number
+  publique: number
+  parDefaut: number
+  dateCreation: number
+  idMembre: number
   _all: number
 }
 
 
 export type ListeAvgAggregateInputType = {
-  idListe?: true
-  membreId?: true
+  id?: true
+  idMembre?: true
 }
 
 export type ListeSumAggregateInputType = {
-  idListe?: true
-  membreId?: true
+  id?: true
+  idMembre?: true
 }
 
 export type ListeMinAggregateInputType = {
-  idListe?: true
-  nomListe?: true
-  visibiliteListe?: true
-  parDefautListe?: true
-  dateCreationListe?: true
-  membreId?: true
+  id?: true
+  nom?: true
+  publique?: true
+  parDefaut?: true
+  dateCreation?: true
+  idMembre?: true
 }
 
 export type ListeMaxAggregateInputType = {
-  idListe?: true
-  nomListe?: true
-  visibiliteListe?: true
-  parDefautListe?: true
-  dateCreationListe?: true
-  membreId?: true
+  id?: true
+  nom?: true
+  publique?: true
+  parDefaut?: true
+  dateCreation?: true
+  idMembre?: true
 }
 
 export type ListeCountAggregateInputType = {
-  idListe?: true
-  nomListe?: true
-  visibiliteListe?: true
-  parDefautListe?: true
-  dateCreationListe?: true
-  membreId?: true
+  id?: true
+  nom?: true
+  publique?: true
+  parDefaut?: true
+  dateCreation?: true
+  idMembre?: true
   _all?: true
 }
 
@@ -190,12 +190,12 @@ export type ListeGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
 }
 
 export type ListeGroupByOutputType = {
-  idListe: number
-  nomListe: string
-  visibiliteListe: boolean
-  parDefautListe: boolean
-  dateCreationListe: Date
-  membreId: number
+  id: number
+  nom: string
+  publique: boolean
+  parDefaut: boolean
+  dateCreation: Date
+  idMembre: number
   _count: ListeCountAggregateOutputType | null
   _avg: ListeAvgAggregateOutputType | null
   _sum: ListeSumAggregateOutputType | null
@@ -222,48 +222,48 @@ export type ListeWhereInput = {
   AND?: Prisma.ListeWhereInput | Prisma.ListeWhereInput[]
   OR?: Prisma.ListeWhereInput[]
   NOT?: Prisma.ListeWhereInput | Prisma.ListeWhereInput[]
-  idListe?: Prisma.IntFilter<"Liste"> | number
-  nomListe?: Prisma.StringFilter<"Liste"> | string
-  visibiliteListe?: Prisma.BoolFilter<"Liste"> | boolean
-  parDefautListe?: Prisma.BoolFilter<"Liste"> | boolean
-  dateCreationListe?: Prisma.DateTimeFilter<"Liste"> | Date | string
-  membreId?: Prisma.IntFilter<"Liste"> | number
+  id?: Prisma.IntFilter<"Liste"> | number
+  nom?: Prisma.StringFilter<"Liste"> | string
+  publique?: Prisma.BoolFilter<"Liste"> | boolean
+  parDefaut?: Prisma.BoolFilter<"Liste"> | boolean
+  dateCreation?: Prisma.DateTimeFilter<"Liste"> | Date | string
+  idMembre?: Prisma.IntFilter<"Liste"> | number
   membre?: Prisma.XOR<Prisma.MembreScalarRelationFilter, Prisma.MembreWhereInput>
   films?: Prisma.ContenirListRelationFilter
 }
 
 export type ListeOrderByWithRelationInput = {
-  idListe?: Prisma.SortOrder
-  nomListe?: Prisma.SortOrder
-  visibiliteListe?: Prisma.SortOrder
-  parDefautListe?: Prisma.SortOrder
-  dateCreationListe?: Prisma.SortOrder
-  membreId?: Prisma.SortOrder
+  id?: Prisma.SortOrder
+  nom?: Prisma.SortOrder
+  publique?: Prisma.SortOrder
+  parDefaut?: Prisma.SortOrder
+  dateCreation?: Prisma.SortOrder
+  idMembre?: Prisma.SortOrder
   membre?: Prisma.MembreOrderByWithRelationInput
   films?: Prisma.ContenirOrderByRelationAggregateInput
 }
 
 export type ListeWhereUniqueInput = Prisma.AtLeast<{
-  idListe?: number
+  id?: number
   AND?: Prisma.ListeWhereInput | Prisma.ListeWhereInput[]
   OR?: Prisma.ListeWhereInput[]
   NOT?: Prisma.ListeWhereInput | Prisma.ListeWhereInput[]
-  nomListe?: Prisma.StringFilter<"Liste"> | string
-  visibiliteListe?: Prisma.BoolFilter<"Liste"> | boolean
-  parDefautListe?: Prisma.BoolFilter<"Liste"> | boolean
-  dateCreationListe?: Prisma.DateTimeFilter<"Liste"> | Date | string
-  membreId?: Prisma.IntFilter<"Liste"> | number
+  nom?: Prisma.StringFilter<"Liste"> | string
+  publique?: Prisma.BoolFilter<"Liste"> | boolean
+  parDefaut?: Prisma.BoolFilter<"Liste"> | boolean
+  dateCreation?: Prisma.DateTimeFilter<"Liste"> | Date | string
+  idMembre?: Prisma.IntFilter<"Liste"> | number
   membre?: Prisma.XOR<Prisma.MembreScalarRelationFilter, Prisma.MembreWhereInput>
   films?: Prisma.ContenirListRelationFilter
-}, "idListe">
+}, "id">
 
 export type ListeOrderByWithAggregationInput = {
-  idListe?: Prisma.SortOrder
-  nomListe?: Prisma.SortOrder
-  visibiliteListe?: Prisma.SortOrder
-  parDefautListe?: Prisma.SortOrder
-  dateCreationListe?: Prisma.SortOrder
-  membreId?: Prisma.SortOrder
+  id?: Prisma.SortOrder
+  nom?: Prisma.SortOrder
+  publique?: Prisma.SortOrder
+  parDefaut?: Prisma.SortOrder
+  dateCreation?: Prisma.SortOrder
+  idMembre?: Prisma.SortOrder
   _count?: Prisma.ListeCountOrderByAggregateInput
   _avg?: Prisma.ListeAvgOrderByAggregateInput
   _max?: Prisma.ListeMaxOrderByAggregateInput
@@ -275,75 +275,75 @@ export type ListeScalarWhereWithAggregatesInput = {
   AND?: Prisma.ListeScalarWhereWithAggregatesInput | Prisma.ListeScalarWhereWithAggregatesInput[]
   OR?: Prisma.ListeScalarWhereWithAggregatesInput[]
   NOT?: Prisma.ListeScalarWhereWithAggregatesInput | Prisma.ListeScalarWhereWithAggregatesInput[]
-  idListe?: Prisma.IntWithAggregatesFilter<"Liste"> | number
-  nomListe?: Prisma.StringWithAggregatesFilter<"Liste"> | string
-  visibiliteListe?: Prisma.BoolWithAggregatesFilter<"Liste"> | boolean
-  parDefautListe?: Prisma.BoolWithAggregatesFilter<"Liste"> | boolean
-  dateCreationListe?: Prisma.DateTimeWithAggregatesFilter<"Liste"> | Date | string
-  membreId?: Prisma.IntWithAggregatesFilter<"Liste"> | number
+  id?: Prisma.IntWithAggregatesFilter<"Liste"> | number
+  nom?: Prisma.StringWithAggregatesFilter<"Liste"> | string
+  publique?: Prisma.BoolWithAggregatesFilter<"Liste"> | boolean
+  parDefaut?: Prisma.BoolWithAggregatesFilter<"Liste"> | boolean
+  dateCreation?: Prisma.DateTimeWithAggregatesFilter<"Liste"> | Date | string
+  idMembre?: Prisma.IntWithAggregatesFilter<"Liste"> | number
 }
 
 export type ListeCreateInput = {
-  nomListe: string
-  visibiliteListe?: boolean
-  parDefautListe?: boolean
-  dateCreationListe?: Date | string
+  nom: string
+  publique?: boolean
+  parDefaut?: boolean
+  dateCreation?: Date | string
   membre: Prisma.MembreCreateNestedOneWithoutListesInput
   films?: Prisma.ContenirCreateNestedManyWithoutListeInput
 }
 
 export type ListeUncheckedCreateInput = {
-  idListe?: number
-  nomListe: string
-  visibiliteListe?: boolean
-  parDefautListe?: boolean
-  dateCreationListe?: Date | string
-  membreId: number
+  id?: number
+  nom: string
+  publique?: boolean
+  parDefaut?: boolean
+  dateCreation?: Date | string
+  idMembre: number
   films?: Prisma.ContenirUncheckedCreateNestedManyWithoutListeInput
 }
 
 export type ListeUpdateInput = {
-  nomListe?: Prisma.StringFieldUpdateOperationsInput | string
-  visibiliteListe?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  parDefautListe?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  dateCreationListe?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  nom?: Prisma.StringFieldUpdateOperationsInput | string
+  publique?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parDefaut?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  dateCreation?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   membre?: Prisma.MembreUpdateOneRequiredWithoutListesNestedInput
   films?: Prisma.ContenirUpdateManyWithoutListeNestedInput
 }
 
 export type ListeUncheckedUpdateInput = {
-  idListe?: Prisma.IntFieldUpdateOperationsInput | number
-  nomListe?: Prisma.StringFieldUpdateOperationsInput | string
-  visibiliteListe?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  parDefautListe?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  dateCreationListe?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  membreId?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nom?: Prisma.StringFieldUpdateOperationsInput | string
+  publique?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parDefaut?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  dateCreation?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  idMembre?: Prisma.IntFieldUpdateOperationsInput | number
   films?: Prisma.ContenirUncheckedUpdateManyWithoutListeNestedInput
 }
 
 export type ListeCreateManyInput = {
-  idListe?: number
-  nomListe: string
-  visibiliteListe?: boolean
-  parDefautListe?: boolean
-  dateCreationListe?: Date | string
-  membreId: number
+  id?: number
+  nom: string
+  publique?: boolean
+  parDefaut?: boolean
+  dateCreation?: Date | string
+  idMembre: number
 }
 
 export type ListeUpdateManyMutationInput = {
-  nomListe?: Prisma.StringFieldUpdateOperationsInput | string
-  visibiliteListe?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  parDefautListe?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  dateCreationListe?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  nom?: Prisma.StringFieldUpdateOperationsInput | string
+  publique?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parDefaut?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  dateCreation?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ListeUncheckedUpdateManyInput = {
-  idListe?: Prisma.IntFieldUpdateOperationsInput | number
-  nomListe?: Prisma.StringFieldUpdateOperationsInput | string
-  visibiliteListe?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  parDefautListe?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  dateCreationListe?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  membreId?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nom?: Prisma.StringFieldUpdateOperationsInput | string
+  publique?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parDefaut?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  dateCreation?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  idMembre?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type ListeListRelationFilter = {
@@ -357,40 +357,40 @@ export type ListeOrderByRelationAggregateInput = {
 }
 
 export type ListeCountOrderByAggregateInput = {
-  idListe?: Prisma.SortOrder
-  nomListe?: Prisma.SortOrder
-  visibiliteListe?: Prisma.SortOrder
-  parDefautListe?: Prisma.SortOrder
-  dateCreationListe?: Prisma.SortOrder
-  membreId?: Prisma.SortOrder
+  id?: Prisma.SortOrder
+  nom?: Prisma.SortOrder
+  publique?: Prisma.SortOrder
+  parDefaut?: Prisma.SortOrder
+  dateCreation?: Prisma.SortOrder
+  idMembre?: Prisma.SortOrder
 }
 
 export type ListeAvgOrderByAggregateInput = {
-  idListe?: Prisma.SortOrder
-  membreId?: Prisma.SortOrder
+  id?: Prisma.SortOrder
+  idMembre?: Prisma.SortOrder
 }
 
 export type ListeMaxOrderByAggregateInput = {
-  idListe?: Prisma.SortOrder
-  nomListe?: Prisma.SortOrder
-  visibiliteListe?: Prisma.SortOrder
-  parDefautListe?: Prisma.SortOrder
-  dateCreationListe?: Prisma.SortOrder
-  membreId?: Prisma.SortOrder
+  id?: Prisma.SortOrder
+  nom?: Prisma.SortOrder
+  publique?: Prisma.SortOrder
+  parDefaut?: Prisma.SortOrder
+  dateCreation?: Prisma.SortOrder
+  idMembre?: Prisma.SortOrder
 }
 
 export type ListeMinOrderByAggregateInput = {
-  idListe?: Prisma.SortOrder
-  nomListe?: Prisma.SortOrder
-  visibiliteListe?: Prisma.SortOrder
-  parDefautListe?: Prisma.SortOrder
-  dateCreationListe?: Prisma.SortOrder
-  membreId?: Prisma.SortOrder
+  id?: Prisma.SortOrder
+  nom?: Prisma.SortOrder
+  publique?: Prisma.SortOrder
+  parDefaut?: Prisma.SortOrder
+  dateCreation?: Prisma.SortOrder
+  idMembre?: Prisma.SortOrder
 }
 
 export type ListeSumOrderByAggregateInput = {
-  idListe?: Prisma.SortOrder
-  membreId?: Prisma.SortOrder
+  id?: Prisma.SortOrder
+  idMembre?: Prisma.SortOrder
 }
 
 export type ListeScalarRelationFilter = {
@@ -440,10 +440,6 @@ export type ListeUncheckedUpdateManyWithoutMembreNestedInput = {
   deleteMany?: Prisma.ListeScalarWhereInput | Prisma.ListeScalarWhereInput[]
 }
 
-export type BoolFieldUpdateOperationsInput = {
-  set?: boolean
-}
-
 export type ListeCreateNestedOneWithoutFilmsInput = {
   create?: Prisma.XOR<Prisma.ListeCreateWithoutFilmsInput, Prisma.ListeUncheckedCreateWithoutFilmsInput>
   connectOrCreate?: Prisma.ListeCreateOrConnectWithoutFilmsInput
@@ -459,19 +455,19 @@ export type ListeUpdateOneRequiredWithoutFilmsNestedInput = {
 }
 
 export type ListeCreateWithoutMembreInput = {
-  nomListe: string
-  visibiliteListe?: boolean
-  parDefautListe?: boolean
-  dateCreationListe?: Date | string
+  nom: string
+  publique?: boolean
+  parDefaut?: boolean
+  dateCreation?: Date | string
   films?: Prisma.ContenirCreateNestedManyWithoutListeInput
 }
 
 export type ListeUncheckedCreateWithoutMembreInput = {
-  idListe?: number
-  nomListe: string
-  visibiliteListe?: boolean
-  parDefautListe?: boolean
-  dateCreationListe?: Date | string
+  id?: number
+  nom: string
+  publique?: boolean
+  parDefaut?: boolean
+  dateCreation?: Date | string
   films?: Prisma.ContenirUncheckedCreateNestedManyWithoutListeInput
 }
 
@@ -505,29 +501,29 @@ export type ListeScalarWhereInput = {
   AND?: Prisma.ListeScalarWhereInput | Prisma.ListeScalarWhereInput[]
   OR?: Prisma.ListeScalarWhereInput[]
   NOT?: Prisma.ListeScalarWhereInput | Prisma.ListeScalarWhereInput[]
-  idListe?: Prisma.IntFilter<"Liste"> | number
-  nomListe?: Prisma.StringFilter<"Liste"> | string
-  visibiliteListe?: Prisma.BoolFilter<"Liste"> | boolean
-  parDefautListe?: Prisma.BoolFilter<"Liste"> | boolean
-  dateCreationListe?: Prisma.DateTimeFilter<"Liste"> | Date | string
-  membreId?: Prisma.IntFilter<"Liste"> | number
+  id?: Prisma.IntFilter<"Liste"> | number
+  nom?: Prisma.StringFilter<"Liste"> | string
+  publique?: Prisma.BoolFilter<"Liste"> | boolean
+  parDefaut?: Prisma.BoolFilter<"Liste"> | boolean
+  dateCreation?: Prisma.DateTimeFilter<"Liste"> | Date | string
+  idMembre?: Prisma.IntFilter<"Liste"> | number
 }
 
 export type ListeCreateWithoutFilmsInput = {
-  nomListe: string
-  visibiliteListe?: boolean
-  parDefautListe?: boolean
-  dateCreationListe?: Date | string
+  nom: string
+  publique?: boolean
+  parDefaut?: boolean
+  dateCreation?: Date | string
   membre: Prisma.MembreCreateNestedOneWithoutListesInput
 }
 
 export type ListeUncheckedCreateWithoutFilmsInput = {
-  idListe?: number
-  nomListe: string
-  visibiliteListe?: boolean
-  parDefautListe?: boolean
-  dateCreationListe?: Date | string
-  membreId: number
+  id?: number
+  nom: string
+  publique?: boolean
+  parDefaut?: boolean
+  dateCreation?: Date | string
+  idMembre: number
 }
 
 export type ListeCreateOrConnectWithoutFilmsInput = {
@@ -547,53 +543,53 @@ export type ListeUpdateToOneWithWhereWithoutFilmsInput = {
 }
 
 export type ListeUpdateWithoutFilmsInput = {
-  nomListe?: Prisma.StringFieldUpdateOperationsInput | string
-  visibiliteListe?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  parDefautListe?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  dateCreationListe?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  nom?: Prisma.StringFieldUpdateOperationsInput | string
+  publique?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parDefaut?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  dateCreation?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   membre?: Prisma.MembreUpdateOneRequiredWithoutListesNestedInput
 }
 
 export type ListeUncheckedUpdateWithoutFilmsInput = {
-  idListe?: Prisma.IntFieldUpdateOperationsInput | number
-  nomListe?: Prisma.StringFieldUpdateOperationsInput | string
-  visibiliteListe?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  parDefautListe?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  dateCreationListe?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  membreId?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nom?: Prisma.StringFieldUpdateOperationsInput | string
+  publique?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parDefaut?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  dateCreation?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  idMembre?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type ListeCreateManyMembreInput = {
-  idListe?: number
-  nomListe: string
-  visibiliteListe?: boolean
-  parDefautListe?: boolean
-  dateCreationListe?: Date | string
+  id?: number
+  nom: string
+  publique?: boolean
+  parDefaut?: boolean
+  dateCreation?: Date | string
 }
 
 export type ListeUpdateWithoutMembreInput = {
-  nomListe?: Prisma.StringFieldUpdateOperationsInput | string
-  visibiliteListe?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  parDefautListe?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  dateCreationListe?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  nom?: Prisma.StringFieldUpdateOperationsInput | string
+  publique?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parDefaut?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  dateCreation?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   films?: Prisma.ContenirUpdateManyWithoutListeNestedInput
 }
 
 export type ListeUncheckedUpdateWithoutMembreInput = {
-  idListe?: Prisma.IntFieldUpdateOperationsInput | number
-  nomListe?: Prisma.StringFieldUpdateOperationsInput | string
-  visibiliteListe?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  parDefautListe?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  dateCreationListe?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nom?: Prisma.StringFieldUpdateOperationsInput | string
+  publique?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parDefaut?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  dateCreation?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   films?: Prisma.ContenirUncheckedUpdateManyWithoutListeNestedInput
 }
 
 export type ListeUncheckedUpdateManyWithoutMembreInput = {
-  idListe?: Prisma.IntFieldUpdateOperationsInput | number
-  nomListe?: Prisma.StringFieldUpdateOperationsInput | string
-  visibiliteListe?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  parDefautListe?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  dateCreationListe?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nom?: Prisma.StringFieldUpdateOperationsInput | string
+  publique?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parDefaut?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  dateCreation?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -628,47 +624,47 @@ export type ListeCountOutputTypeCountFilmsArgs<ExtArgs extends runtime.Types.Ext
 
 
 export type ListeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  idListe?: boolean
-  nomListe?: boolean
-  visibiliteListe?: boolean
-  parDefautListe?: boolean
-  dateCreationListe?: boolean
-  membreId?: boolean
+  id?: boolean
+  nom?: boolean
+  publique?: boolean
+  parDefaut?: boolean
+  dateCreation?: boolean
+  idMembre?: boolean
   membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   films?: boolean | Prisma.Liste$filmsArgs<ExtArgs>
   _count?: boolean | Prisma.ListeCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["liste"]>
 
 export type ListeSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  idListe?: boolean
-  nomListe?: boolean
-  visibiliteListe?: boolean
-  parDefautListe?: boolean
-  dateCreationListe?: boolean
-  membreId?: boolean
+  id?: boolean
+  nom?: boolean
+  publique?: boolean
+  parDefaut?: boolean
+  dateCreation?: boolean
+  idMembre?: boolean
   membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["liste"]>
 
 export type ListeSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  idListe?: boolean
-  nomListe?: boolean
-  visibiliteListe?: boolean
-  parDefautListe?: boolean
-  dateCreationListe?: boolean
-  membreId?: boolean
+  id?: boolean
+  nom?: boolean
+  publique?: boolean
+  parDefaut?: boolean
+  dateCreation?: boolean
+  idMembre?: boolean
   membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["liste"]>
 
 export type ListeSelectScalar = {
-  idListe?: boolean
-  nomListe?: boolean
-  visibiliteListe?: boolean
-  parDefautListe?: boolean
-  dateCreationListe?: boolean
-  membreId?: boolean
+  id?: boolean
+  nom?: boolean
+  publique?: boolean
+  parDefaut?: boolean
+  dateCreation?: boolean
+  idMembre?: boolean
 }
 
-export type ListeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"idListe" | "nomListe" | "visibiliteListe" | "parDefautListe" | "dateCreationListe" | "membreId", ExtArgs["result"]["liste"]>
+export type ListeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nom" | "publique" | "parDefaut" | "dateCreation" | "idMembre", ExtArgs["result"]["liste"]>
 export type ListeInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   films?: boolean | Prisma.Liste$filmsArgs<ExtArgs>
@@ -688,12 +684,18 @@ export type $ListePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     films: Prisma.$ContenirPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    idListe: number
-    nomListe: string
-    visibiliteListe: boolean
-    parDefautListe: boolean
-    dateCreationListe: Date
-    membreId: number
+    id: number
+    nom: string
+    /**
+     * true = publique.
+     */
+    publique: boolean
+    /**
+     * true = liste « À voir » créée à l'inscription (une seule par membre : index partiel dans la migration).
+     */
+    parDefaut: boolean
+    dateCreation: Date
+    idMembre: number
   }, ExtArgs["result"]["liste"]>
   composites: {}
 }
@@ -777,8 +779,8 @@ export interface ListeDelegate<ExtArgs extends runtime.Types.Extensions.Internal
    * // Get first 10 Listes
    * const listes = await prisma.liste.findMany({ take: 10 })
    * 
-   * // Only select the `idListe`
-   * const listeWithIdListeOnly = await prisma.liste.findMany({ select: { idListe: true } })
+   * // Only select the `id`
+   * const listeWithIdOnly = await prisma.liste.findMany({ select: { id: true } })
    * 
    */
   findMany<T extends ListeFindManyArgs>(args?: Prisma.SelectSubset<T, ListeFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ListePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -822,9 +824,9 @@ export interface ListeDelegate<ExtArgs extends runtime.Types.Extensions.Internal
    *   ]
    * })
    * 
-   * // Create many Listes and only return the `idListe`
-   * const listeWithIdListeOnly = await prisma.liste.createManyAndReturn({
-   *   select: { idListe: true },
+   * // Create many Listes and only return the `id`
+   * const listeWithIdOnly = await prisma.liste.createManyAndReturn({
+   *   select: { id: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -913,9 +915,9 @@ export interface ListeDelegate<ExtArgs extends runtime.Types.Extensions.Internal
    *   ]
    * })
    * 
-   * // Update zero or more Listes and only return the `idListe`
-   * const listeWithIdListeOnly = await prisma.liste.updateManyAndReturn({
-   *   select: { idListe: true },
+   * // Update zero or more Listes and only return the `id`
+   * const listeWithIdOnly = await prisma.liste.updateManyAndReturn({
+   *   select: { id: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -1119,12 +1121,12 @@ export interface Prisma__ListeClient<T, Null = never, ExtArgs extends runtime.Ty
  * Fields of the Liste model
  */
 export interface ListeFieldRefs {
-  readonly idListe: Prisma.FieldRef<"Liste", 'Int'>
-  readonly nomListe: Prisma.FieldRef<"Liste", 'String'>
-  readonly visibiliteListe: Prisma.FieldRef<"Liste", 'Boolean'>
-  readonly parDefautListe: Prisma.FieldRef<"Liste", 'Boolean'>
-  readonly dateCreationListe: Prisma.FieldRef<"Liste", 'DateTime'>
-  readonly membreId: Prisma.FieldRef<"Liste", 'Int'>
+  readonly id: Prisma.FieldRef<"Liste", 'Int'>
+  readonly nom: Prisma.FieldRef<"Liste", 'String'>
+  readonly publique: Prisma.FieldRef<"Liste", 'Boolean'>
+  readonly parDefaut: Prisma.FieldRef<"Liste", 'Boolean'>
+  readonly dateCreation: Prisma.FieldRef<"Liste", 'DateTime'>
+  readonly idMembre: Prisma.FieldRef<"Liste", 'Int'>
 }
     
 

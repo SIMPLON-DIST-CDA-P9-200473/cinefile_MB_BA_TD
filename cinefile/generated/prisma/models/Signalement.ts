@@ -14,7 +14,7 @@ import type * as Prisma from "../internal/prismaNamespace"
 
 /**
  * Model Signalement
- * 
+ * V2.
  */
 export type SignalementModel = runtime.Types.Result.DefaultSelection<Prisma.$SignalementPayload>
 
@@ -27,83 +27,83 @@ export type AggregateSignalement = {
 }
 
 export type SignalementAvgAggregateOutputType = {
-  idSignalement: number | null
-  membreId: number | null
-  avisId: number | null
+  id: number | null
+  idAvis: number | null
+  idMembre: number | null
 }
 
 export type SignalementSumAggregateOutputType = {
-  idSignalement: number | null
-  membreId: number | null
-  avisId: number | null
+  id: number | null
+  idAvis: number | null
+  idMembre: number | null
 }
 
 export type SignalementMinAggregateOutputType = {
-  idSignalement: number | null
-  motifSignalement: string | null
-  dateSignalement: Date | null
-  statutSignalement: string | null
-  membreId: number | null
-  avisId: number | null
+  id: number | null
+  motif: string | null
+  date: Date | null
+  statut: $Enums.StatutSignalement | null
+  idAvis: number | null
+  idMembre: number | null
 }
 
 export type SignalementMaxAggregateOutputType = {
-  idSignalement: number | null
-  motifSignalement: string | null
-  dateSignalement: Date | null
-  statutSignalement: string | null
-  membreId: number | null
-  avisId: number | null
+  id: number | null
+  motif: string | null
+  date: Date | null
+  statut: $Enums.StatutSignalement | null
+  idAvis: number | null
+  idMembre: number | null
 }
 
 export type SignalementCountAggregateOutputType = {
-  idSignalement: number
-  motifSignalement: number
-  dateSignalement: number
-  statutSignalement: number
-  membreId: number
-  avisId: number
+  id: number
+  motif: number
+  date: number
+  statut: number
+  idAvis: number
+  idMembre: number
   _all: number
 }
 
 
 export type SignalementAvgAggregateInputType = {
-  idSignalement?: true
-  membreId?: true
-  avisId?: true
+  id?: true
+  idAvis?: true
+  idMembre?: true
 }
 
 export type SignalementSumAggregateInputType = {
-  idSignalement?: true
-  membreId?: true
-  avisId?: true
+  id?: true
+  idAvis?: true
+  idMembre?: true
 }
 
 export type SignalementMinAggregateInputType = {
-  idSignalement?: true
-  motifSignalement?: true
-  dateSignalement?: true
-  statutSignalement?: true
-  membreId?: true
-  avisId?: true
+  id?: true
+  motif?: true
+  date?: true
+  statut?: true
+  idAvis?: true
+  idMembre?: true
 }
 
 export type SignalementMaxAggregateInputType = {
-  idSignalement?: true
-  motifSignalement?: true
-  dateSignalement?: true
-  statutSignalement?: true
-  membreId?: true
-  avisId?: true
+  id?: true
+  motif?: true
+  date?: true
+  statut?: true
+  idAvis?: true
+  idMembre?: true
 }
 
 export type SignalementCountAggregateInputType = {
-  idSignalement?: true
-  motifSignalement?: true
-  dateSignalement?: true
-  statutSignalement?: true
-  membreId?: true
-  avisId?: true
+  id?: true
+  motif?: true
+  date?: true
+  statut?: true
+  idAvis?: true
+  idMembre?: true
   _all?: true
 }
 
@@ -194,12 +194,12 @@ export type SignalementGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inte
 }
 
 export type SignalementGroupByOutputType = {
-  idSignalement: number
-  motifSignalement: string
-  dateSignalement: Date
-  statutSignalement: string
-  membreId: number
-  avisId: number
+  id: number
+  motif: string
+  date: Date
+  statut: $Enums.StatutSignalement
+  idAvis: number
+  idMembre: number
   _count: SignalementCountAggregateOutputType | null
   _avg: SignalementAvgAggregateOutputType | null
   _sum: SignalementSumAggregateOutputType | null
@@ -226,48 +226,49 @@ export type SignalementWhereInput = {
   AND?: Prisma.SignalementWhereInput | Prisma.SignalementWhereInput[]
   OR?: Prisma.SignalementWhereInput[]
   NOT?: Prisma.SignalementWhereInput | Prisma.SignalementWhereInput[]
-  idSignalement?: Prisma.IntFilter<"Signalement"> | number
-  motifSignalement?: Prisma.StringFilter<"Signalement"> | string
-  dateSignalement?: Prisma.DateTimeFilter<"Signalement"> | Date | string
-  statutSignalement?: Prisma.StringFilter<"Signalement"> | string
-  membreId?: Prisma.IntFilter<"Signalement"> | number
-  avisId?: Prisma.IntFilter<"Signalement"> | number
-  membre?: Prisma.XOR<Prisma.MembreScalarRelationFilter, Prisma.MembreWhereInput>
+  id?: Prisma.IntFilter<"Signalement"> | number
+  motif?: Prisma.StringFilter<"Signalement"> | string
+  date?: Prisma.DateTimeFilter<"Signalement"> | Date | string
+  statut?: Prisma.EnumStatutSignalementFilter<"Signalement"> | $Enums.StatutSignalement
+  idAvis?: Prisma.IntFilter<"Signalement"> | number
+  idMembre?: Prisma.IntFilter<"Signalement"> | number
   avis?: Prisma.XOR<Prisma.AvisScalarRelationFilter, Prisma.AvisWhereInput>
+  membre?: Prisma.XOR<Prisma.MembreScalarRelationFilter, Prisma.MembreWhereInput>
 }
 
 export type SignalementOrderByWithRelationInput = {
-  idSignalement?: Prisma.SortOrder
-  motifSignalement?: Prisma.SortOrder
-  dateSignalement?: Prisma.SortOrder
-  statutSignalement?: Prisma.SortOrder
-  membreId?: Prisma.SortOrder
-  avisId?: Prisma.SortOrder
-  membre?: Prisma.MembreOrderByWithRelationInput
+  id?: Prisma.SortOrder
+  motif?: Prisma.SortOrder
+  date?: Prisma.SortOrder
+  statut?: Prisma.SortOrder
+  idAvis?: Prisma.SortOrder
+  idMembre?: Prisma.SortOrder
   avis?: Prisma.AvisOrderByWithRelationInput
+  membre?: Prisma.MembreOrderByWithRelationInput
 }
 
 export type SignalementWhereUniqueInput = Prisma.AtLeast<{
-  idSignalement?: number
+  id?: number
+  idMembre_idAvis?: Prisma.SignalementIdMembreIdAvisCompoundUniqueInput
   AND?: Prisma.SignalementWhereInput | Prisma.SignalementWhereInput[]
   OR?: Prisma.SignalementWhereInput[]
   NOT?: Prisma.SignalementWhereInput | Prisma.SignalementWhereInput[]
-  motifSignalement?: Prisma.StringFilter<"Signalement"> | string
-  dateSignalement?: Prisma.DateTimeFilter<"Signalement"> | Date | string
-  statutSignalement?: Prisma.StringFilter<"Signalement"> | string
-  membreId?: Prisma.IntFilter<"Signalement"> | number
-  avisId?: Prisma.IntFilter<"Signalement"> | number
-  membre?: Prisma.XOR<Prisma.MembreScalarRelationFilter, Prisma.MembreWhereInput>
+  motif?: Prisma.StringFilter<"Signalement"> | string
+  date?: Prisma.DateTimeFilter<"Signalement"> | Date | string
+  statut?: Prisma.EnumStatutSignalementFilter<"Signalement"> | $Enums.StatutSignalement
+  idAvis?: Prisma.IntFilter<"Signalement"> | number
+  idMembre?: Prisma.IntFilter<"Signalement"> | number
   avis?: Prisma.XOR<Prisma.AvisScalarRelationFilter, Prisma.AvisWhereInput>
-}, "idSignalement">
+  membre?: Prisma.XOR<Prisma.MembreScalarRelationFilter, Prisma.MembreWhereInput>
+}, "id" | "idMembre_idAvis">
 
 export type SignalementOrderByWithAggregationInput = {
-  idSignalement?: Prisma.SortOrder
-  motifSignalement?: Prisma.SortOrder
-  dateSignalement?: Prisma.SortOrder
-  statutSignalement?: Prisma.SortOrder
-  membreId?: Prisma.SortOrder
-  avisId?: Prisma.SortOrder
+  id?: Prisma.SortOrder
+  motif?: Prisma.SortOrder
+  date?: Prisma.SortOrder
+  statut?: Prisma.SortOrder
+  idAvis?: Prisma.SortOrder
+  idMembre?: Prisma.SortOrder
   _count?: Prisma.SignalementCountOrderByAggregateInput
   _avg?: Prisma.SignalementAvgOrderByAggregateInput
   _max?: Prisma.SignalementMaxOrderByAggregateInput
@@ -279,70 +280,70 @@ export type SignalementScalarWhereWithAggregatesInput = {
   AND?: Prisma.SignalementScalarWhereWithAggregatesInput | Prisma.SignalementScalarWhereWithAggregatesInput[]
   OR?: Prisma.SignalementScalarWhereWithAggregatesInput[]
   NOT?: Prisma.SignalementScalarWhereWithAggregatesInput | Prisma.SignalementScalarWhereWithAggregatesInput[]
-  idSignalement?: Prisma.IntWithAggregatesFilter<"Signalement"> | number
-  motifSignalement?: Prisma.StringWithAggregatesFilter<"Signalement"> | string
-  dateSignalement?: Prisma.DateTimeWithAggregatesFilter<"Signalement"> | Date | string
-  statutSignalement?: Prisma.StringWithAggregatesFilter<"Signalement"> | string
-  membreId?: Prisma.IntWithAggregatesFilter<"Signalement"> | number
-  avisId?: Prisma.IntWithAggregatesFilter<"Signalement"> | number
+  id?: Prisma.IntWithAggregatesFilter<"Signalement"> | number
+  motif?: Prisma.StringWithAggregatesFilter<"Signalement"> | string
+  date?: Prisma.DateTimeWithAggregatesFilter<"Signalement"> | Date | string
+  statut?: Prisma.EnumStatutSignalementWithAggregatesFilter<"Signalement"> | $Enums.StatutSignalement
+  idAvis?: Prisma.IntWithAggregatesFilter<"Signalement"> | number
+  idMembre?: Prisma.IntWithAggregatesFilter<"Signalement"> | number
 }
 
 export type SignalementCreateInput = {
-  motifSignalement: string
-  dateSignalement?: Date | string
-  statutSignalement?: string
-  membre: Prisma.MembreCreateNestedOneWithoutSignalementsInput
+  motif: string
+  date?: Date | string
+  statut?: $Enums.StatutSignalement
   avis: Prisma.AvisCreateNestedOneWithoutSignalementsInput
+  membre: Prisma.MembreCreateNestedOneWithoutSignalementsInput
 }
 
 export type SignalementUncheckedCreateInput = {
-  idSignalement?: number
-  motifSignalement: string
-  dateSignalement?: Date | string
-  statutSignalement?: string
-  membreId: number
-  avisId: number
+  id?: number
+  motif: string
+  date?: Date | string
+  statut?: $Enums.StatutSignalement
+  idAvis: number
+  idMembre: number
 }
 
 export type SignalementUpdateInput = {
-  motifSignalement?: Prisma.StringFieldUpdateOperationsInput | string
-  dateSignalement?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  statutSignalement?: Prisma.StringFieldUpdateOperationsInput | string
-  membre?: Prisma.MembreUpdateOneRequiredWithoutSignalementsNestedInput
+  motif?: Prisma.StringFieldUpdateOperationsInput | string
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  statut?: Prisma.EnumStatutSignalementFieldUpdateOperationsInput | $Enums.StatutSignalement
   avis?: Prisma.AvisUpdateOneRequiredWithoutSignalementsNestedInput
+  membre?: Prisma.MembreUpdateOneRequiredWithoutSignalementsNestedInput
 }
 
 export type SignalementUncheckedUpdateInput = {
-  idSignalement?: Prisma.IntFieldUpdateOperationsInput | number
-  motifSignalement?: Prisma.StringFieldUpdateOperationsInput | string
-  dateSignalement?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  statutSignalement?: Prisma.StringFieldUpdateOperationsInput | string
-  membreId?: Prisma.IntFieldUpdateOperationsInput | number
-  avisId?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  motif?: Prisma.StringFieldUpdateOperationsInput | string
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  statut?: Prisma.EnumStatutSignalementFieldUpdateOperationsInput | $Enums.StatutSignalement
+  idAvis?: Prisma.IntFieldUpdateOperationsInput | number
+  idMembre?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type SignalementCreateManyInput = {
-  idSignalement?: number
-  motifSignalement: string
-  dateSignalement?: Date | string
-  statutSignalement?: string
-  membreId: number
-  avisId: number
+  id?: number
+  motif: string
+  date?: Date | string
+  statut?: $Enums.StatutSignalement
+  idAvis: number
+  idMembre: number
 }
 
 export type SignalementUpdateManyMutationInput = {
-  motifSignalement?: Prisma.StringFieldUpdateOperationsInput | string
-  dateSignalement?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  statutSignalement?: Prisma.StringFieldUpdateOperationsInput | string
+  motif?: Prisma.StringFieldUpdateOperationsInput | string
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  statut?: Prisma.EnumStatutSignalementFieldUpdateOperationsInput | $Enums.StatutSignalement
 }
 
 export type SignalementUncheckedUpdateManyInput = {
-  idSignalement?: Prisma.IntFieldUpdateOperationsInput | number
-  motifSignalement?: Prisma.StringFieldUpdateOperationsInput | string
-  dateSignalement?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  statutSignalement?: Prisma.StringFieldUpdateOperationsInput | string
-  membreId?: Prisma.IntFieldUpdateOperationsInput | number
-  avisId?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  motif?: Prisma.StringFieldUpdateOperationsInput | string
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  statut?: Prisma.EnumStatutSignalementFieldUpdateOperationsInput | $Enums.StatutSignalement
+  idAvis?: Prisma.IntFieldUpdateOperationsInput | number
+  idMembre?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type SignalementListRelationFilter = {
@@ -355,43 +356,48 @@ export type SignalementOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type SignalementIdMembreIdAvisCompoundUniqueInput = {
+  idMembre: number
+  idAvis: number
+}
+
 export type SignalementCountOrderByAggregateInput = {
-  idSignalement?: Prisma.SortOrder
-  motifSignalement?: Prisma.SortOrder
-  dateSignalement?: Prisma.SortOrder
-  statutSignalement?: Prisma.SortOrder
-  membreId?: Prisma.SortOrder
-  avisId?: Prisma.SortOrder
+  id?: Prisma.SortOrder
+  motif?: Prisma.SortOrder
+  date?: Prisma.SortOrder
+  statut?: Prisma.SortOrder
+  idAvis?: Prisma.SortOrder
+  idMembre?: Prisma.SortOrder
 }
 
 export type SignalementAvgOrderByAggregateInput = {
-  idSignalement?: Prisma.SortOrder
-  membreId?: Prisma.SortOrder
-  avisId?: Prisma.SortOrder
+  id?: Prisma.SortOrder
+  idAvis?: Prisma.SortOrder
+  idMembre?: Prisma.SortOrder
 }
 
 export type SignalementMaxOrderByAggregateInput = {
-  idSignalement?: Prisma.SortOrder
-  motifSignalement?: Prisma.SortOrder
-  dateSignalement?: Prisma.SortOrder
-  statutSignalement?: Prisma.SortOrder
-  membreId?: Prisma.SortOrder
-  avisId?: Prisma.SortOrder
+  id?: Prisma.SortOrder
+  motif?: Prisma.SortOrder
+  date?: Prisma.SortOrder
+  statut?: Prisma.SortOrder
+  idAvis?: Prisma.SortOrder
+  idMembre?: Prisma.SortOrder
 }
 
 export type SignalementMinOrderByAggregateInput = {
-  idSignalement?: Prisma.SortOrder
-  motifSignalement?: Prisma.SortOrder
-  dateSignalement?: Prisma.SortOrder
-  statutSignalement?: Prisma.SortOrder
-  membreId?: Prisma.SortOrder
-  avisId?: Prisma.SortOrder
+  id?: Prisma.SortOrder
+  motif?: Prisma.SortOrder
+  date?: Prisma.SortOrder
+  statut?: Prisma.SortOrder
+  idAvis?: Prisma.SortOrder
+  idMembre?: Prisma.SortOrder
 }
 
 export type SignalementSumOrderByAggregateInput = {
-  idSignalement?: Prisma.SortOrder
-  membreId?: Prisma.SortOrder
-  avisId?: Prisma.SortOrder
+  id?: Prisma.SortOrder
+  idAvis?: Prisma.SortOrder
+  idMembre?: Prisma.SortOrder
 }
 
 export type SignalementCreateNestedManyWithoutMembreInput = {
@@ -478,19 +484,23 @@ export type SignalementUncheckedUpdateManyWithoutAvisNestedInput = {
   deleteMany?: Prisma.SignalementScalarWhereInput | Prisma.SignalementScalarWhereInput[]
 }
 
+export type EnumStatutSignalementFieldUpdateOperationsInput = {
+  set?: $Enums.StatutSignalement
+}
+
 export type SignalementCreateWithoutMembreInput = {
-  motifSignalement: string
-  dateSignalement?: Date | string
-  statutSignalement?: string
+  motif: string
+  date?: Date | string
+  statut?: $Enums.StatutSignalement
   avis: Prisma.AvisCreateNestedOneWithoutSignalementsInput
 }
 
 export type SignalementUncheckedCreateWithoutMembreInput = {
-  idSignalement?: number
-  motifSignalement: string
-  dateSignalement?: Date | string
-  statutSignalement?: string
-  avisId: number
+  id?: number
+  motif: string
+  date?: Date | string
+  statut?: $Enums.StatutSignalement
+  idAvis: number
 }
 
 export type SignalementCreateOrConnectWithoutMembreInput = {
@@ -523,27 +533,27 @@ export type SignalementScalarWhereInput = {
   AND?: Prisma.SignalementScalarWhereInput | Prisma.SignalementScalarWhereInput[]
   OR?: Prisma.SignalementScalarWhereInput[]
   NOT?: Prisma.SignalementScalarWhereInput | Prisma.SignalementScalarWhereInput[]
-  idSignalement?: Prisma.IntFilter<"Signalement"> | number
-  motifSignalement?: Prisma.StringFilter<"Signalement"> | string
-  dateSignalement?: Prisma.DateTimeFilter<"Signalement"> | Date | string
-  statutSignalement?: Prisma.StringFilter<"Signalement"> | string
-  membreId?: Prisma.IntFilter<"Signalement"> | number
-  avisId?: Prisma.IntFilter<"Signalement"> | number
+  id?: Prisma.IntFilter<"Signalement"> | number
+  motif?: Prisma.StringFilter<"Signalement"> | string
+  date?: Prisma.DateTimeFilter<"Signalement"> | Date | string
+  statut?: Prisma.EnumStatutSignalementFilter<"Signalement"> | $Enums.StatutSignalement
+  idAvis?: Prisma.IntFilter<"Signalement"> | number
+  idMembre?: Prisma.IntFilter<"Signalement"> | number
 }
 
 export type SignalementCreateWithoutAvisInput = {
-  motifSignalement: string
-  dateSignalement?: Date | string
-  statutSignalement?: string
+  motif: string
+  date?: Date | string
+  statut?: $Enums.StatutSignalement
   membre: Prisma.MembreCreateNestedOneWithoutSignalementsInput
 }
 
 export type SignalementUncheckedCreateWithoutAvisInput = {
-  idSignalement?: number
-  motifSignalement: string
-  dateSignalement?: Date | string
-  statutSignalement?: string
-  membreId: number
+  id?: number
+  motif: string
+  date?: Date | string
+  statut?: $Enums.StatutSignalement
+  idMembre: number
 }
 
 export type SignalementCreateOrConnectWithoutAvisInput = {
@@ -573,138 +583,138 @@ export type SignalementUpdateManyWithWhereWithoutAvisInput = {
 }
 
 export type SignalementCreateManyMembreInput = {
-  idSignalement?: number
-  motifSignalement: string
-  dateSignalement?: Date | string
-  statutSignalement?: string
-  avisId: number
+  id?: number
+  motif: string
+  date?: Date | string
+  statut?: $Enums.StatutSignalement
+  idAvis: number
 }
 
 export type SignalementUpdateWithoutMembreInput = {
-  motifSignalement?: Prisma.StringFieldUpdateOperationsInput | string
-  dateSignalement?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  statutSignalement?: Prisma.StringFieldUpdateOperationsInput | string
+  motif?: Prisma.StringFieldUpdateOperationsInput | string
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  statut?: Prisma.EnumStatutSignalementFieldUpdateOperationsInput | $Enums.StatutSignalement
   avis?: Prisma.AvisUpdateOneRequiredWithoutSignalementsNestedInput
 }
 
 export type SignalementUncheckedUpdateWithoutMembreInput = {
-  idSignalement?: Prisma.IntFieldUpdateOperationsInput | number
-  motifSignalement?: Prisma.StringFieldUpdateOperationsInput | string
-  dateSignalement?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  statutSignalement?: Prisma.StringFieldUpdateOperationsInput | string
-  avisId?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  motif?: Prisma.StringFieldUpdateOperationsInput | string
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  statut?: Prisma.EnumStatutSignalementFieldUpdateOperationsInput | $Enums.StatutSignalement
+  idAvis?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type SignalementUncheckedUpdateManyWithoutMembreInput = {
-  idSignalement?: Prisma.IntFieldUpdateOperationsInput | number
-  motifSignalement?: Prisma.StringFieldUpdateOperationsInput | string
-  dateSignalement?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  statutSignalement?: Prisma.StringFieldUpdateOperationsInput | string
-  avisId?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  motif?: Prisma.StringFieldUpdateOperationsInput | string
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  statut?: Prisma.EnumStatutSignalementFieldUpdateOperationsInput | $Enums.StatutSignalement
+  idAvis?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type SignalementCreateManyAvisInput = {
-  idSignalement?: number
-  motifSignalement: string
-  dateSignalement?: Date | string
-  statutSignalement?: string
-  membreId: number
+  id?: number
+  motif: string
+  date?: Date | string
+  statut?: $Enums.StatutSignalement
+  idMembre: number
 }
 
 export type SignalementUpdateWithoutAvisInput = {
-  motifSignalement?: Prisma.StringFieldUpdateOperationsInput | string
-  dateSignalement?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  statutSignalement?: Prisma.StringFieldUpdateOperationsInput | string
+  motif?: Prisma.StringFieldUpdateOperationsInput | string
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  statut?: Prisma.EnumStatutSignalementFieldUpdateOperationsInput | $Enums.StatutSignalement
   membre?: Prisma.MembreUpdateOneRequiredWithoutSignalementsNestedInput
 }
 
 export type SignalementUncheckedUpdateWithoutAvisInput = {
-  idSignalement?: Prisma.IntFieldUpdateOperationsInput | number
-  motifSignalement?: Prisma.StringFieldUpdateOperationsInput | string
-  dateSignalement?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  statutSignalement?: Prisma.StringFieldUpdateOperationsInput | string
-  membreId?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  motif?: Prisma.StringFieldUpdateOperationsInput | string
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  statut?: Prisma.EnumStatutSignalementFieldUpdateOperationsInput | $Enums.StatutSignalement
+  idMembre?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type SignalementUncheckedUpdateManyWithoutAvisInput = {
-  idSignalement?: Prisma.IntFieldUpdateOperationsInput | number
-  motifSignalement?: Prisma.StringFieldUpdateOperationsInput | string
-  dateSignalement?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  statutSignalement?: Prisma.StringFieldUpdateOperationsInput | string
-  membreId?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  motif?: Prisma.StringFieldUpdateOperationsInput | string
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  statut?: Prisma.EnumStatutSignalementFieldUpdateOperationsInput | $Enums.StatutSignalement
+  idMembre?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 
 
 export type SignalementSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  idSignalement?: boolean
-  motifSignalement?: boolean
-  dateSignalement?: boolean
-  statutSignalement?: boolean
-  membreId?: boolean
-  avisId?: boolean
-  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
+  id?: boolean
+  motif?: boolean
+  date?: boolean
+  statut?: boolean
+  idAvis?: boolean
+  idMembre?: boolean
   avis?: boolean | Prisma.AvisDefaultArgs<ExtArgs>
+  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["signalement"]>
 
 export type SignalementSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  idSignalement?: boolean
-  motifSignalement?: boolean
-  dateSignalement?: boolean
-  statutSignalement?: boolean
-  membreId?: boolean
-  avisId?: boolean
-  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
+  id?: boolean
+  motif?: boolean
+  date?: boolean
+  statut?: boolean
+  idAvis?: boolean
+  idMembre?: boolean
   avis?: boolean | Prisma.AvisDefaultArgs<ExtArgs>
+  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["signalement"]>
 
 export type SignalementSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  idSignalement?: boolean
-  motifSignalement?: boolean
-  dateSignalement?: boolean
-  statutSignalement?: boolean
-  membreId?: boolean
-  avisId?: boolean
-  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
+  id?: boolean
+  motif?: boolean
+  date?: boolean
+  statut?: boolean
+  idAvis?: boolean
+  idMembre?: boolean
   avis?: boolean | Prisma.AvisDefaultArgs<ExtArgs>
+  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["signalement"]>
 
 export type SignalementSelectScalar = {
-  idSignalement?: boolean
-  motifSignalement?: boolean
-  dateSignalement?: boolean
-  statutSignalement?: boolean
-  membreId?: boolean
-  avisId?: boolean
+  id?: boolean
+  motif?: boolean
+  date?: boolean
+  statut?: boolean
+  idAvis?: boolean
+  idMembre?: boolean
 }
 
-export type SignalementOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"idSignalement" | "motifSignalement" | "dateSignalement" | "statutSignalement" | "membreId" | "avisId", ExtArgs["result"]["signalement"]>
+export type SignalementOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "motif" | "date" | "statut" | "idAvis" | "idMembre", ExtArgs["result"]["signalement"]>
 export type SignalementInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   avis?: boolean | Prisma.AvisDefaultArgs<ExtArgs>
+  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
 }
 export type SignalementIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   avis?: boolean | Prisma.AvisDefaultArgs<ExtArgs>
+  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
 }
 export type SignalementIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   avis?: boolean | Prisma.AvisDefaultArgs<ExtArgs>
+  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
 }
 
 export type $SignalementPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Signalement"
   objects: {
-    membre: Prisma.$MembrePayload<ExtArgs>
     avis: Prisma.$AvisPayload<ExtArgs>
+    membre: Prisma.$MembrePayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    idSignalement: number
-    motifSignalement: string
-    dateSignalement: Date
-    statutSignalement: string
-    membreId: number
-    avisId: number
+    id: number
+    motif: string
+    date: Date
+    statut: $Enums.StatutSignalement
+    idAvis: number
+    idMembre: number
   }, ExtArgs["result"]["signalement"]>
   composites: {}
 }
@@ -788,8 +798,8 @@ export interface SignalementDelegate<ExtArgs extends runtime.Types.Extensions.In
    * // Get first 10 Signalements
    * const signalements = await prisma.signalement.findMany({ take: 10 })
    * 
-   * // Only select the `idSignalement`
-   * const signalementWithIdSignalementOnly = await prisma.signalement.findMany({ select: { idSignalement: true } })
+   * // Only select the `id`
+   * const signalementWithIdOnly = await prisma.signalement.findMany({ select: { id: true } })
    * 
    */
   findMany<T extends SignalementFindManyArgs>(args?: Prisma.SelectSubset<T, SignalementFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SignalementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -833,9 +843,9 @@ export interface SignalementDelegate<ExtArgs extends runtime.Types.Extensions.In
    *   ]
    * })
    * 
-   * // Create many Signalements and only return the `idSignalement`
-   * const signalementWithIdSignalementOnly = await prisma.signalement.createManyAndReturn({
-   *   select: { idSignalement: true },
+   * // Create many Signalements and only return the `id`
+   * const signalementWithIdOnly = await prisma.signalement.createManyAndReturn({
+   *   select: { id: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -924,9 +934,9 @@ export interface SignalementDelegate<ExtArgs extends runtime.Types.Extensions.In
    *   ]
    * })
    * 
-   * // Update zero or more Signalements and only return the `idSignalement`
-   * const signalementWithIdSignalementOnly = await prisma.signalement.updateManyAndReturn({
-   *   select: { idSignalement: true },
+   * // Update zero or more Signalements and only return the `id`
+   * const signalementWithIdOnly = await prisma.signalement.updateManyAndReturn({
+   *   select: { id: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -1099,8 +1109,8 @@ readonly fields: SignalementFieldRefs;
  */
 export interface Prisma__SignalementClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  membre<T extends Prisma.MembreDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MembreDefaultArgs<ExtArgs>>): Prisma.Prisma__MembreClient<runtime.Types.Result.GetResult<Prisma.$MembrePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   avis<T extends Prisma.AvisDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AvisDefaultArgs<ExtArgs>>): Prisma.Prisma__AvisClient<runtime.Types.Result.GetResult<Prisma.$AvisPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  membre<T extends Prisma.MembreDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MembreDefaultArgs<ExtArgs>>): Prisma.Prisma__MembreClient<runtime.Types.Result.GetResult<Prisma.$MembrePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1130,12 +1140,12 @@ export interface Prisma__SignalementClient<T, Null = never, ExtArgs extends runt
  * Fields of the Signalement model
  */
 export interface SignalementFieldRefs {
-  readonly idSignalement: Prisma.FieldRef<"Signalement", 'Int'>
-  readonly motifSignalement: Prisma.FieldRef<"Signalement", 'String'>
-  readonly dateSignalement: Prisma.FieldRef<"Signalement", 'DateTime'>
-  readonly statutSignalement: Prisma.FieldRef<"Signalement", 'String'>
-  readonly membreId: Prisma.FieldRef<"Signalement", 'Int'>
-  readonly avisId: Prisma.FieldRef<"Signalement", 'Int'>
+  readonly id: Prisma.FieldRef<"Signalement", 'Int'>
+  readonly motif: Prisma.FieldRef<"Signalement", 'String'>
+  readonly date: Prisma.FieldRef<"Signalement", 'DateTime'>
+  readonly statut: Prisma.FieldRef<"Signalement", 'StatutSignalement'>
+  readonly idAvis: Prisma.FieldRef<"Signalement", 'Int'>
+  readonly idMembre: Prisma.FieldRef<"Signalement", 'Int'>
 }
     
 

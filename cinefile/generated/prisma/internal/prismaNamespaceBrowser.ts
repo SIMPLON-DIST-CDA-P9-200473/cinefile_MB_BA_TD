@@ -52,23 +52,22 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   Role: 'Role',
-  Membre: 'Membre',
-  Film: 'Film',
-  Liste: 'Liste',
-  Contenir: 'Contenir',
-  Signalement: 'Signalement',
   Genre: 'Genre',
   Plateforme: 'Plateforme',
-  Acteur: 'Acteur',
-  Realisateur: 'Realisateur',
-  FilmActeur: 'FilmActeur',
-  FilmRealisateur: 'FilmRealisateur',
+  Personne: 'Personne',
+  Film: 'Film',
+  Membre: 'Membre',
   Avis: 'Avis',
+  Liste: 'Liste',
+  Signalement: 'Signalement',
+  Historique: 'Historique',
   Appartenir: 'Appartenir',
   EtreDisponible: 'EtreDisponible',
-  Historique: 'Historique',
+  Jouer: 'Jouer',
+  Realiser: 'Realiser',
+  Contenir: 'Contenir',
   Suivre: 'Suivre',
-  Favori: 'Favori',
+  MettreEnFavori: 'MettreEnFavori',
   Podium: 'Podium'
 } as const
 
@@ -96,6 +95,47 @@ export const RoleScalarFieldEnum = {
 export type RoleScalarFieldEnum = (typeof RoleScalarFieldEnum)[keyof typeof RoleScalarFieldEnum]
 
 
+export const GenreScalarFieldEnum = {
+  id: 'id',
+  nom: 'nom'
+} as const
+
+export type GenreScalarFieldEnum = (typeof GenreScalarFieldEnum)[keyof typeof GenreScalarFieldEnum]
+
+
+export const PlateformeScalarFieldEnum = {
+  id: 'id',
+  idTmdb: 'idTmdb',
+  nom: 'nom',
+  logo: 'logo'
+} as const
+
+export type PlateformeScalarFieldEnum = (typeof PlateformeScalarFieldEnum)[keyof typeof PlateformeScalarFieldEnum]
+
+
+export const PersonneScalarFieldEnum = {
+  id: 'id',
+  idTmdb: 'idTmdb',
+  nom: 'nom',
+  image: 'image'
+} as const
+
+export type PersonneScalarFieldEnum = (typeof PersonneScalarFieldEnum)[keyof typeof PersonneScalarFieldEnum]
+
+
+export const FilmScalarFieldEnum = {
+  id: 'id',
+  idTmdb: 'idTmdb',
+  titre: 'titre',
+  dateSortie: 'dateSortie',
+  resume: 'resume',
+  bandeAnnonce: 'bandeAnnonce',
+  affiche: 'affiche'
+} as const
+
+export type FilmScalarFieldEnum = (typeof FilmScalarFieldEnum)[keyof typeof FilmScalarFieldEnum]
+
+
 export const MembreScalarFieldEnum = {
   id: 'id',
   pseudo: 'pseudo',
@@ -106,176 +146,125 @@ export const MembreScalarFieldEnum = {
   avatar: 'avatar',
   dateInscription: 'dateInscription',
   biographie: 'biographie',
-  roleId: 'roleId'
+  idRole: 'idRole'
 } as const
 
 export type MembreScalarFieldEnum = (typeof MembreScalarFieldEnum)[keyof typeof MembreScalarFieldEnum]
 
 
-export const FilmScalarFieldEnum = {
-  idFilm: 'idFilm',
-  idTmdbFilm: 'idTmdbFilm',
-  titreFilm: 'titreFilm',
-  dateSortieFilm: 'dateSortieFilm',
-  resumeFilm: 'resumeFilm',
-  bandeAnnonceFilm: 'bandeAnnonceFilm',
-  afficheFilm: 'afficheFilm'
-} as const
-
-export type FilmScalarFieldEnum = (typeof FilmScalarFieldEnum)[keyof typeof FilmScalarFieldEnum]
-
-
-export const ListeScalarFieldEnum = {
-  idListe: 'idListe',
-  nomListe: 'nomListe',
-  visibiliteListe: 'visibiliteListe',
-  parDefautListe: 'parDefautListe',
-  dateCreationListe: 'dateCreationListe',
-  membreId: 'membreId'
-} as const
-
-export type ListeScalarFieldEnum = (typeof ListeScalarFieldEnum)[keyof typeof ListeScalarFieldEnum]
-
-
-export const ContenirScalarFieldEnum = {
-  listeId: 'listeId',
-  filmId: 'filmId',
-  positionFilmListe: 'positionFilmListe',
-  dateAjoutListe: 'dateAjoutListe'
-} as const
-
-export type ContenirScalarFieldEnum = (typeof ContenirScalarFieldEnum)[keyof typeof ContenirScalarFieldEnum]
-
-
-export const SignalementScalarFieldEnum = {
-  idSignalement: 'idSignalement',
-  motifSignalement: 'motifSignalement',
-  dateSignalement: 'dateSignalement',
-  statutSignalement: 'statutSignalement',
-  membreId: 'membreId',
-  avisId: 'avisId'
-} as const
-
-export type SignalementScalarFieldEnum = (typeof SignalementScalarFieldEnum)[keyof typeof SignalementScalarFieldEnum]
-
-
-export const GenreScalarFieldEnum = {
-  idGenre: 'idGenre',
-  nomGenre: 'nomGenre'
-} as const
-
-export type GenreScalarFieldEnum = (typeof GenreScalarFieldEnum)[keyof typeof GenreScalarFieldEnum]
-
-
-export const PlateformeScalarFieldEnum = {
-  idPlateforme: 'idPlateforme',
-  idTmdbPlateforme: 'idTmdbPlateforme',
-  nomPlateforme: 'nomPlateforme',
-  logoPlateforme: 'logoPlateforme'
-} as const
-
-export type PlateformeScalarFieldEnum = (typeof PlateformeScalarFieldEnum)[keyof typeof PlateformeScalarFieldEnum]
-
-
-export const ActeurScalarFieldEnum = {
-  idActeur: 'idActeur',
-  idTmdbActeur: 'idTmdbActeur',
-  nomActeur: 'nomActeur',
-  imageActeur: 'imageActeur'
-} as const
-
-export type ActeurScalarFieldEnum = (typeof ActeurScalarFieldEnum)[keyof typeof ActeurScalarFieldEnum]
-
-
-export const RealisateurScalarFieldEnum = {
-  idRealisateur: 'idRealisateur',
-  idTmdbRealisateur: 'idTmdbRealisateur',
-  nomRealisateur: 'nomRealisateur',
-  imageRealisateur: 'imageRealisateur'
-} as const
-
-export type RealisateurScalarFieldEnum = (typeof RealisateurScalarFieldEnum)[keyof typeof RealisateurScalarFieldEnum]
-
-
-export const FilmActeurScalarFieldEnum = {
-  filmId: 'filmId',
-  acteurId: 'acteurId'
-} as const
-
-export type FilmActeurScalarFieldEnum = (typeof FilmActeurScalarFieldEnum)[keyof typeof FilmActeurScalarFieldEnum]
-
-
-export const FilmRealisateurScalarFieldEnum = {
-  filmId: 'filmId',
-  realisateurId: 'realisateurId'
-} as const
-
-export type FilmRealisateurScalarFieldEnum = (typeof FilmRealisateurScalarFieldEnum)[keyof typeof FilmRealisateurScalarFieldEnum]
-
-
 export const AvisScalarFieldEnum = {
-  idAvis: 'idAvis',
-  noteAvis: 'noteAvis',
-  critiqueAvis: 'critiqueAvis',
-  dateCreationAvis: 'dateCreationAvis',
-  dateModificationAvis: 'dateModificationAvis',
-  masqueAvis: 'masqueAvis',
-  membreId: 'membreId',
-  filmId: 'filmId'
+  id: 'id',
+  note: 'note',
+  critique: 'critique',
+  dateCreation: 'dateCreation',
+  dateModification: 'dateModification',
+  masque: 'masque',
+  idMembre: 'idMembre',
+  idFilm: 'idFilm'
 } as const
 
 export type AvisScalarFieldEnum = (typeof AvisScalarFieldEnum)[keyof typeof AvisScalarFieldEnum]
 
 
+export const ListeScalarFieldEnum = {
+  id: 'id',
+  nom: 'nom',
+  publique: 'publique',
+  parDefaut: 'parDefaut',
+  dateCreation: 'dateCreation',
+  idMembre: 'idMembre'
+} as const
+
+export type ListeScalarFieldEnum = (typeof ListeScalarFieldEnum)[keyof typeof ListeScalarFieldEnum]
+
+
+export const SignalementScalarFieldEnum = {
+  id: 'id',
+  motif: 'motif',
+  date: 'date',
+  statut: 'statut',
+  idAvis: 'idAvis',
+  idMembre: 'idMembre'
+} as const
+
+export type SignalementScalarFieldEnum = (typeof SignalementScalarFieldEnum)[keyof typeof SignalementScalarFieldEnum]
+
+
+export const HistoriqueScalarFieldEnum = {
+  id: 'id',
+  dateVisionnage: 'dateVisionnage',
+  idMembre: 'idMembre',
+  idFilm: 'idFilm'
+} as const
+
+export type HistoriqueScalarFieldEnum = (typeof HistoriqueScalarFieldEnum)[keyof typeof HistoriqueScalarFieldEnum]
+
+
 export const AppartenirScalarFieldEnum = {
-  filmId: 'filmId',
-  genreId: 'genreId'
+  idFilm: 'idFilm',
+  idGenre: 'idGenre'
 } as const
 
 export type AppartenirScalarFieldEnum = (typeof AppartenirScalarFieldEnum)[keyof typeof AppartenirScalarFieldEnum]
 
 
 export const EtreDisponibleScalarFieldEnum = {
-  filmId: 'filmId',
-  plateformeId: 'plateformeId',
+  idFilm: 'idFilm',
+  idPlateforme: 'idPlateforme',
   typeOffre: 'typeOffre'
 } as const
 
 export type EtreDisponibleScalarFieldEnum = (typeof EtreDisponibleScalarFieldEnum)[keyof typeof EtreDisponibleScalarFieldEnum]
 
 
-export const HistoriqueScalarFieldEnum = {
-  idHistorique: 'idHistorique',
-  dateVisionnage: 'dateVisionnage',
-  membreId: 'membreId',
-  filmId: 'filmId'
+export const JouerScalarFieldEnum = {
+  idFilm: 'idFilm',
+  idPersonne: 'idPersonne'
 } as const
 
-export type HistoriqueScalarFieldEnum = (typeof HistoriqueScalarFieldEnum)[keyof typeof HistoriqueScalarFieldEnum]
+export type JouerScalarFieldEnum = (typeof JouerScalarFieldEnum)[keyof typeof JouerScalarFieldEnum]
+
+
+export const RealiserScalarFieldEnum = {
+  idFilm: 'idFilm',
+  idPersonne: 'idPersonne'
+} as const
+
+export type RealiserScalarFieldEnum = (typeof RealiserScalarFieldEnum)[keyof typeof RealiserScalarFieldEnum]
+
+
+export const ContenirScalarFieldEnum = {
+  idListe: 'idListe',
+  idFilm: 'idFilm',
+  position: 'position',
+  dateAjout: 'dateAjout'
+} as const
+
+export type ContenirScalarFieldEnum = (typeof ContenirScalarFieldEnum)[keyof typeof ContenirScalarFieldEnum]
 
 
 export const SuivreScalarFieldEnum = {
-  suiveurId: 'suiveurId',
-  suiviId: 'suiviId',
+  idSuiveur: 'idSuiveur',
+  idSuivi: 'idSuivi',
   dateSuivi: 'dateSuivi'
 } as const
 
 export type SuivreScalarFieldEnum = (typeof SuivreScalarFieldEnum)[keyof typeof SuivreScalarFieldEnum]
 
 
-export const FavoriScalarFieldEnum = {
-  membreId: 'membreId',
-  filmId: 'filmId',
-  dateAjoutFavori: 'dateAjoutFavori'
+export const MettreEnFavoriScalarFieldEnum = {
+  idMembre: 'idMembre',
+  idFilm: 'idFilm',
+  dateAjout: 'dateAjout'
 } as const
 
-export type FavoriScalarFieldEnum = (typeof FavoriScalarFieldEnum)[keyof typeof FavoriScalarFieldEnum]
+export type MettreEnFavoriScalarFieldEnum = (typeof MettreEnFavoriScalarFieldEnum)[keyof typeof MettreEnFavoriScalarFieldEnum]
 
 
 export const PodiumScalarFieldEnum = {
-  membreId: 'membreId',
-  filmId: 'filmId',
-  rangPodium: 'rangPodium'
+  idMembre: 'idMembre',
+  idFilm: 'idFilm',
+  rang: 'rang'
 } as const
 
 export type PodiumScalarFieldEnum = (typeof PodiumScalarFieldEnum)[keyof typeof PodiumScalarFieldEnum]

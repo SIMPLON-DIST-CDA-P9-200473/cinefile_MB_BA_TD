@@ -14,7 +14,7 @@ import type * as Prisma from "../internal/prismaNamespace"
 
 /**
  * Model Suivre
- * 
+ * Association réflexive : un membre ne peut pas se suivre lui-même (CHECK dans la migration).
  */
 export type SuivreModel = runtime.Types.Result.DefaultSelection<Prisma.$SuivrePayload>
 
@@ -27,60 +27,60 @@ export type AggregateSuivre = {
 }
 
 export type SuivreAvgAggregateOutputType = {
-  suiveurId: number | null
-  suiviId: number | null
+  idSuiveur: number | null
+  idSuivi: number | null
 }
 
 export type SuivreSumAggregateOutputType = {
-  suiveurId: number | null
-  suiviId: number | null
+  idSuiveur: number | null
+  idSuivi: number | null
 }
 
 export type SuivreMinAggregateOutputType = {
-  suiveurId: number | null
-  suiviId: number | null
+  idSuiveur: number | null
+  idSuivi: number | null
   dateSuivi: Date | null
 }
 
 export type SuivreMaxAggregateOutputType = {
-  suiveurId: number | null
-  suiviId: number | null
+  idSuiveur: number | null
+  idSuivi: number | null
   dateSuivi: Date | null
 }
 
 export type SuivreCountAggregateOutputType = {
-  suiveurId: number
-  suiviId: number
+  idSuiveur: number
+  idSuivi: number
   dateSuivi: number
   _all: number
 }
 
 
 export type SuivreAvgAggregateInputType = {
-  suiveurId?: true
-  suiviId?: true
+  idSuiveur?: true
+  idSuivi?: true
 }
 
 export type SuivreSumAggregateInputType = {
-  suiveurId?: true
-  suiviId?: true
+  idSuiveur?: true
+  idSuivi?: true
 }
 
 export type SuivreMinAggregateInputType = {
-  suiveurId?: true
-  suiviId?: true
+  idSuiveur?: true
+  idSuivi?: true
   dateSuivi?: true
 }
 
 export type SuivreMaxAggregateInputType = {
-  suiveurId?: true
-  suiviId?: true
+  idSuiveur?: true
+  idSuivi?: true
   dateSuivi?: true
 }
 
 export type SuivreCountAggregateInputType = {
-  suiveurId?: true
-  suiviId?: true
+  idSuiveur?: true
+  idSuivi?: true
   dateSuivi?: true
   _all?: true
 }
@@ -172,8 +172,8 @@ export type SuivreGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalA
 }
 
 export type SuivreGroupByOutputType = {
-  suiveurId: number
-  suiviId: number
+  idSuiveur: number
+  idSuivi: number
   dateSuivi: Date
   _count: SuivreCountAggregateOutputType | null
   _avg: SuivreAvgAggregateOutputType | null
@@ -201,36 +201,36 @@ export type SuivreWhereInput = {
   AND?: Prisma.SuivreWhereInput | Prisma.SuivreWhereInput[]
   OR?: Prisma.SuivreWhereInput[]
   NOT?: Prisma.SuivreWhereInput | Prisma.SuivreWhereInput[]
-  suiveurId?: Prisma.IntFilter<"Suivre"> | number
-  suiviId?: Prisma.IntFilter<"Suivre"> | number
+  idSuiveur?: Prisma.IntFilter<"Suivre"> | number
+  idSuivi?: Prisma.IntFilter<"Suivre"> | number
   dateSuivi?: Prisma.DateTimeFilter<"Suivre"> | Date | string
   suiveur?: Prisma.XOR<Prisma.MembreScalarRelationFilter, Prisma.MembreWhereInput>
   suivi?: Prisma.XOR<Prisma.MembreScalarRelationFilter, Prisma.MembreWhereInput>
 }
 
 export type SuivreOrderByWithRelationInput = {
-  suiveurId?: Prisma.SortOrder
-  suiviId?: Prisma.SortOrder
+  idSuiveur?: Prisma.SortOrder
+  idSuivi?: Prisma.SortOrder
   dateSuivi?: Prisma.SortOrder
   suiveur?: Prisma.MembreOrderByWithRelationInput
   suivi?: Prisma.MembreOrderByWithRelationInput
 }
 
 export type SuivreWhereUniqueInput = Prisma.AtLeast<{
-  suiveurId_suiviId?: Prisma.SuivreSuiveurIdSuiviIdCompoundUniqueInput
+  idSuiveur_idSuivi?: Prisma.SuivreIdSuiveurIdSuiviCompoundUniqueInput
   AND?: Prisma.SuivreWhereInput | Prisma.SuivreWhereInput[]
   OR?: Prisma.SuivreWhereInput[]
   NOT?: Prisma.SuivreWhereInput | Prisma.SuivreWhereInput[]
-  suiveurId?: Prisma.IntFilter<"Suivre"> | number
-  suiviId?: Prisma.IntFilter<"Suivre"> | number
+  idSuiveur?: Prisma.IntFilter<"Suivre"> | number
+  idSuivi?: Prisma.IntFilter<"Suivre"> | number
   dateSuivi?: Prisma.DateTimeFilter<"Suivre"> | Date | string
   suiveur?: Prisma.XOR<Prisma.MembreScalarRelationFilter, Prisma.MembreWhereInput>
   suivi?: Prisma.XOR<Prisma.MembreScalarRelationFilter, Prisma.MembreWhereInput>
-}, "suiveurId_suiviId">
+}, "idSuiveur_idSuivi">
 
 export type SuivreOrderByWithAggregationInput = {
-  suiveurId?: Prisma.SortOrder
-  suiviId?: Prisma.SortOrder
+  idSuiveur?: Prisma.SortOrder
+  idSuivi?: Prisma.SortOrder
   dateSuivi?: Prisma.SortOrder
   _count?: Prisma.SuivreCountOrderByAggregateInput
   _avg?: Prisma.SuivreAvgOrderByAggregateInput
@@ -243,8 +243,8 @@ export type SuivreScalarWhereWithAggregatesInput = {
   AND?: Prisma.SuivreScalarWhereWithAggregatesInput | Prisma.SuivreScalarWhereWithAggregatesInput[]
   OR?: Prisma.SuivreScalarWhereWithAggregatesInput[]
   NOT?: Prisma.SuivreScalarWhereWithAggregatesInput | Prisma.SuivreScalarWhereWithAggregatesInput[]
-  suiveurId?: Prisma.IntWithAggregatesFilter<"Suivre"> | number
-  suiviId?: Prisma.IntWithAggregatesFilter<"Suivre"> | number
+  idSuiveur?: Prisma.IntWithAggregatesFilter<"Suivre"> | number
+  idSuivi?: Prisma.IntWithAggregatesFilter<"Suivre"> | number
   dateSuivi?: Prisma.DateTimeWithAggregatesFilter<"Suivre"> | Date | string
 }
 
@@ -255,8 +255,8 @@ export type SuivreCreateInput = {
 }
 
 export type SuivreUncheckedCreateInput = {
-  suiveurId: number
-  suiviId: number
+  idSuiveur: number
+  idSuivi: number
   dateSuivi?: Date | string
 }
 
@@ -267,14 +267,14 @@ export type SuivreUpdateInput = {
 }
 
 export type SuivreUncheckedUpdateInput = {
-  suiveurId?: Prisma.IntFieldUpdateOperationsInput | number
-  suiviId?: Prisma.IntFieldUpdateOperationsInput | number
+  idSuiveur?: Prisma.IntFieldUpdateOperationsInput | number
+  idSuivi?: Prisma.IntFieldUpdateOperationsInput | number
   dateSuivi?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type SuivreCreateManyInput = {
-  suiveurId: number
-  suiviId: number
+  idSuiveur: number
+  idSuivi: number
   dateSuivi?: Date | string
 }
 
@@ -283,8 +283,8 @@ export type SuivreUpdateManyMutationInput = {
 }
 
 export type SuivreUncheckedUpdateManyInput = {
-  suiveurId?: Prisma.IntFieldUpdateOperationsInput | number
-  suiviId?: Prisma.IntFieldUpdateOperationsInput | number
+  idSuiveur?: Prisma.IntFieldUpdateOperationsInput | number
+  idSuivi?: Prisma.IntFieldUpdateOperationsInput | number
   dateSuivi?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -298,37 +298,37 @@ export type SuivreOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type SuivreSuiveurIdSuiviIdCompoundUniqueInput = {
-  suiveurId: number
-  suiviId: number
+export type SuivreIdSuiveurIdSuiviCompoundUniqueInput = {
+  idSuiveur: number
+  idSuivi: number
 }
 
 export type SuivreCountOrderByAggregateInput = {
-  suiveurId?: Prisma.SortOrder
-  suiviId?: Prisma.SortOrder
+  idSuiveur?: Prisma.SortOrder
+  idSuivi?: Prisma.SortOrder
   dateSuivi?: Prisma.SortOrder
 }
 
 export type SuivreAvgOrderByAggregateInput = {
-  suiveurId?: Prisma.SortOrder
-  suiviId?: Prisma.SortOrder
+  idSuiveur?: Prisma.SortOrder
+  idSuivi?: Prisma.SortOrder
 }
 
 export type SuivreMaxOrderByAggregateInput = {
-  suiveurId?: Prisma.SortOrder
-  suiviId?: Prisma.SortOrder
+  idSuiveur?: Prisma.SortOrder
+  idSuivi?: Prisma.SortOrder
   dateSuivi?: Prisma.SortOrder
 }
 
 export type SuivreMinOrderByAggregateInput = {
-  suiveurId?: Prisma.SortOrder
-  suiviId?: Prisma.SortOrder
+  idSuiveur?: Prisma.SortOrder
+  idSuivi?: Prisma.SortOrder
   dateSuivi?: Prisma.SortOrder
 }
 
 export type SuivreSumOrderByAggregateInput = {
-  suiveurId?: Prisma.SortOrder
-  suiviId?: Prisma.SortOrder
+  idSuiveur?: Prisma.SortOrder
+  idSuivi?: Prisma.SortOrder
 }
 
 export type SuivreCreateNestedManyWithoutSuiveurInput = {
@@ -421,7 +421,7 @@ export type SuivreCreateWithoutSuiveurInput = {
 }
 
 export type SuivreUncheckedCreateWithoutSuiveurInput = {
-  suiviId: number
+  idSuivi: number
   dateSuivi?: Date | string
 }
 
@@ -441,7 +441,7 @@ export type SuivreCreateWithoutSuiviInput = {
 }
 
 export type SuivreUncheckedCreateWithoutSuiviInput = {
-  suiveurId: number
+  idSuiveur: number
   dateSuivi?: Date | string
 }
 
@@ -475,8 +475,8 @@ export type SuivreScalarWhereInput = {
   AND?: Prisma.SuivreScalarWhereInput | Prisma.SuivreScalarWhereInput[]
   OR?: Prisma.SuivreScalarWhereInput[]
   NOT?: Prisma.SuivreScalarWhereInput | Prisma.SuivreScalarWhereInput[]
-  suiveurId?: Prisma.IntFilter<"Suivre"> | number
-  suiviId?: Prisma.IntFilter<"Suivre"> | number
+  idSuiveur?: Prisma.IntFilter<"Suivre"> | number
+  idSuivi?: Prisma.IntFilter<"Suivre"> | number
   dateSuivi?: Prisma.DateTimeFilter<"Suivre"> | Date | string
 }
 
@@ -497,12 +497,12 @@ export type SuivreUpdateManyWithWhereWithoutSuiviInput = {
 }
 
 export type SuivreCreateManySuiveurInput = {
-  suiviId: number
+  idSuivi: number
   dateSuivi?: Date | string
 }
 
 export type SuivreCreateManySuiviInput = {
-  suiveurId: number
+  idSuiveur: number
   dateSuivi?: Date | string
 }
 
@@ -512,12 +512,12 @@ export type SuivreUpdateWithoutSuiveurInput = {
 }
 
 export type SuivreUncheckedUpdateWithoutSuiveurInput = {
-  suiviId?: Prisma.IntFieldUpdateOperationsInput | number
+  idSuivi?: Prisma.IntFieldUpdateOperationsInput | number
   dateSuivi?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type SuivreUncheckedUpdateManyWithoutSuiveurInput = {
-  suiviId?: Prisma.IntFieldUpdateOperationsInput | number
+  idSuivi?: Prisma.IntFieldUpdateOperationsInput | number
   dateSuivi?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -527,48 +527,48 @@ export type SuivreUpdateWithoutSuiviInput = {
 }
 
 export type SuivreUncheckedUpdateWithoutSuiviInput = {
-  suiveurId?: Prisma.IntFieldUpdateOperationsInput | number
+  idSuiveur?: Prisma.IntFieldUpdateOperationsInput | number
   dateSuivi?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type SuivreUncheckedUpdateManyWithoutSuiviInput = {
-  suiveurId?: Prisma.IntFieldUpdateOperationsInput | number
+  idSuiveur?: Prisma.IntFieldUpdateOperationsInput | number
   dateSuivi?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
 
 export type SuivreSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  suiveurId?: boolean
-  suiviId?: boolean
+  idSuiveur?: boolean
+  idSuivi?: boolean
   dateSuivi?: boolean
   suiveur?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   suivi?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["suivre"]>
 
 export type SuivreSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  suiveurId?: boolean
-  suiviId?: boolean
+  idSuiveur?: boolean
+  idSuivi?: boolean
   dateSuivi?: boolean
   suiveur?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   suivi?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["suivre"]>
 
 export type SuivreSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  suiveurId?: boolean
-  suiviId?: boolean
+  idSuiveur?: boolean
+  idSuivi?: boolean
   dateSuivi?: boolean
   suiveur?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   suivi?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["suivre"]>
 
 export type SuivreSelectScalar = {
-  suiveurId?: boolean
-  suiviId?: boolean
+  idSuiveur?: boolean
+  idSuivi?: boolean
   dateSuivi?: boolean
 }
 
-export type SuivreOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"suiveurId" | "suiviId" | "dateSuivi", ExtArgs["result"]["suivre"]>
+export type SuivreOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"idSuiveur" | "idSuivi" | "dateSuivi", ExtArgs["result"]["suivre"]>
 export type SuivreInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   suiveur?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   suivi?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
@@ -589,8 +589,8 @@ export type $SuivrePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     suivi: Prisma.$MembrePayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    suiveurId: number
-    suiviId: number
+    idSuiveur: number
+    idSuivi: number
     dateSuivi: Date
   }, ExtArgs["result"]["suivre"]>
   composites: {}
@@ -675,8 +675,8 @@ export interface SuivreDelegate<ExtArgs extends runtime.Types.Extensions.Interna
    * // Get first 10 Suivres
    * const suivres = await prisma.suivre.findMany({ take: 10 })
    * 
-   * // Only select the `suiveurId`
-   * const suivreWithSuiveurIdOnly = await prisma.suivre.findMany({ select: { suiveurId: true } })
+   * // Only select the `idSuiveur`
+   * const suivreWithIdSuiveurOnly = await prisma.suivre.findMany({ select: { idSuiveur: true } })
    * 
    */
   findMany<T extends SuivreFindManyArgs>(args?: Prisma.SelectSubset<T, SuivreFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SuivrePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -720,9 +720,9 @@ export interface SuivreDelegate<ExtArgs extends runtime.Types.Extensions.Interna
    *   ]
    * })
    * 
-   * // Create many Suivres and only return the `suiveurId`
-   * const suivreWithSuiveurIdOnly = await prisma.suivre.createManyAndReturn({
-   *   select: { suiveurId: true },
+   * // Create many Suivres and only return the `idSuiveur`
+   * const suivreWithIdSuiveurOnly = await prisma.suivre.createManyAndReturn({
+   *   select: { idSuiveur: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -811,9 +811,9 @@ export interface SuivreDelegate<ExtArgs extends runtime.Types.Extensions.Interna
    *   ]
    * })
    * 
-   * // Update zero or more Suivres and only return the `suiveurId`
-   * const suivreWithSuiveurIdOnly = await prisma.suivre.updateManyAndReturn({
-   *   select: { suiveurId: true },
+   * // Update zero or more Suivres and only return the `idSuiveur`
+   * const suivreWithIdSuiveurOnly = await prisma.suivre.updateManyAndReturn({
+   *   select: { idSuiveur: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -1017,8 +1017,8 @@ export interface Prisma__SuivreClient<T, Null = never, ExtArgs extends runtime.T
  * Fields of the Suivre model
  */
 export interface SuivreFieldRefs {
-  readonly suiveurId: Prisma.FieldRef<"Suivre", 'Int'>
-  readonly suiviId: Prisma.FieldRef<"Suivre", 'Int'>
+  readonly idSuiveur: Prisma.FieldRef<"Suivre", 'Int'>
+  readonly idSuivi: Prisma.FieldRef<"Suivre", 'Int'>
   readonly dateSuivi: Prisma.FieldRef<"Suivre", 'DateTime'>
 }
     

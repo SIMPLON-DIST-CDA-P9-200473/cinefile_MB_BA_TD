@@ -14,7 +14,7 @@ import type * as Prisma from "../internal/prismaNamespace"
 
 /**
  * Model Historique
- * 
+ * Journal de visionnage (V2) : plusieurs visionnages possibles d'un même film.
  */
 export type HistoriqueModel = runtime.Types.Result.DefaultSelection<Prisma.$HistoriquePayload>
 
@@ -27,71 +27,71 @@ export type AggregateHistorique = {
 }
 
 export type HistoriqueAvgAggregateOutputType = {
-  idHistorique: number | null
-  membreId: number | null
-  filmId: number | null
+  id: number | null
+  idMembre: number | null
+  idFilm: number | null
 }
 
 export type HistoriqueSumAggregateOutputType = {
-  idHistorique: number | null
-  membreId: number | null
-  filmId: number | null
+  id: number | null
+  idMembre: number | null
+  idFilm: number | null
 }
 
 export type HistoriqueMinAggregateOutputType = {
-  idHistorique: number | null
+  id: number | null
   dateVisionnage: Date | null
-  membreId: number | null
-  filmId: number | null
+  idMembre: number | null
+  idFilm: number | null
 }
 
 export type HistoriqueMaxAggregateOutputType = {
-  idHistorique: number | null
+  id: number | null
   dateVisionnage: Date | null
-  membreId: number | null
-  filmId: number | null
+  idMembre: number | null
+  idFilm: number | null
 }
 
 export type HistoriqueCountAggregateOutputType = {
-  idHistorique: number
+  id: number
   dateVisionnage: number
-  membreId: number
-  filmId: number
+  idMembre: number
+  idFilm: number
   _all: number
 }
 
 
 export type HistoriqueAvgAggregateInputType = {
-  idHistorique?: true
-  membreId?: true
-  filmId?: true
+  id?: true
+  idMembre?: true
+  idFilm?: true
 }
 
 export type HistoriqueSumAggregateInputType = {
-  idHistorique?: true
-  membreId?: true
-  filmId?: true
+  id?: true
+  idMembre?: true
+  idFilm?: true
 }
 
 export type HistoriqueMinAggregateInputType = {
-  idHistorique?: true
+  id?: true
   dateVisionnage?: true
-  membreId?: true
-  filmId?: true
+  idMembre?: true
+  idFilm?: true
 }
 
 export type HistoriqueMaxAggregateInputType = {
-  idHistorique?: true
+  id?: true
   dateVisionnage?: true
-  membreId?: true
-  filmId?: true
+  idMembre?: true
+  idFilm?: true
 }
 
 export type HistoriqueCountAggregateInputType = {
-  idHistorique?: true
+  id?: true
   dateVisionnage?: true
-  membreId?: true
-  filmId?: true
+  idMembre?: true
+  idFilm?: true
   _all?: true
 }
 
@@ -182,10 +182,10 @@ export type HistoriqueGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inter
 }
 
 export type HistoriqueGroupByOutputType = {
-  idHistorique: number
+  id: number
   dateVisionnage: Date
-  membreId: number
-  filmId: number
+  idMembre: number
+  idFilm: number
   _count: HistoriqueCountAggregateOutputType | null
   _avg: HistoriqueAvgAggregateOutputType | null
   _sum: HistoriqueSumAggregateOutputType | null
@@ -212,40 +212,40 @@ export type HistoriqueWhereInput = {
   AND?: Prisma.HistoriqueWhereInput | Prisma.HistoriqueWhereInput[]
   OR?: Prisma.HistoriqueWhereInput[]
   NOT?: Prisma.HistoriqueWhereInput | Prisma.HistoriqueWhereInput[]
-  idHistorique?: Prisma.IntFilter<"Historique"> | number
+  id?: Prisma.IntFilter<"Historique"> | number
   dateVisionnage?: Prisma.DateTimeFilter<"Historique"> | Date | string
-  membreId?: Prisma.IntFilter<"Historique"> | number
-  filmId?: Prisma.IntFilter<"Historique"> | number
+  idMembre?: Prisma.IntFilter<"Historique"> | number
+  idFilm?: Prisma.IntFilter<"Historique"> | number
   membre?: Prisma.XOR<Prisma.MembreScalarRelationFilter, Prisma.MembreWhereInput>
   film?: Prisma.XOR<Prisma.FilmScalarRelationFilter, Prisma.FilmWhereInput>
 }
 
 export type HistoriqueOrderByWithRelationInput = {
-  idHistorique?: Prisma.SortOrder
+  id?: Prisma.SortOrder
   dateVisionnage?: Prisma.SortOrder
-  membreId?: Prisma.SortOrder
-  filmId?: Prisma.SortOrder
+  idMembre?: Prisma.SortOrder
+  idFilm?: Prisma.SortOrder
   membre?: Prisma.MembreOrderByWithRelationInput
   film?: Prisma.FilmOrderByWithRelationInput
 }
 
 export type HistoriqueWhereUniqueInput = Prisma.AtLeast<{
-  idHistorique?: number
+  id?: number
   AND?: Prisma.HistoriqueWhereInput | Prisma.HistoriqueWhereInput[]
   OR?: Prisma.HistoriqueWhereInput[]
   NOT?: Prisma.HistoriqueWhereInput | Prisma.HistoriqueWhereInput[]
   dateVisionnage?: Prisma.DateTimeFilter<"Historique"> | Date | string
-  membreId?: Prisma.IntFilter<"Historique"> | number
-  filmId?: Prisma.IntFilter<"Historique"> | number
+  idMembre?: Prisma.IntFilter<"Historique"> | number
+  idFilm?: Prisma.IntFilter<"Historique"> | number
   membre?: Prisma.XOR<Prisma.MembreScalarRelationFilter, Prisma.MembreWhereInput>
   film?: Prisma.XOR<Prisma.FilmScalarRelationFilter, Prisma.FilmWhereInput>
-}, "idHistorique">
+}, "id">
 
 export type HistoriqueOrderByWithAggregationInput = {
-  idHistorique?: Prisma.SortOrder
+  id?: Prisma.SortOrder
   dateVisionnage?: Prisma.SortOrder
-  membreId?: Prisma.SortOrder
-  filmId?: Prisma.SortOrder
+  idMembre?: Prisma.SortOrder
+  idFilm?: Prisma.SortOrder
   _count?: Prisma.HistoriqueCountOrderByAggregateInput
   _avg?: Prisma.HistoriqueAvgOrderByAggregateInput
   _max?: Prisma.HistoriqueMaxOrderByAggregateInput
@@ -257,10 +257,10 @@ export type HistoriqueScalarWhereWithAggregatesInput = {
   AND?: Prisma.HistoriqueScalarWhereWithAggregatesInput | Prisma.HistoriqueScalarWhereWithAggregatesInput[]
   OR?: Prisma.HistoriqueScalarWhereWithAggregatesInput[]
   NOT?: Prisma.HistoriqueScalarWhereWithAggregatesInput | Prisma.HistoriqueScalarWhereWithAggregatesInput[]
-  idHistorique?: Prisma.IntWithAggregatesFilter<"Historique"> | number
+  id?: Prisma.IntWithAggregatesFilter<"Historique"> | number
   dateVisionnage?: Prisma.DateTimeWithAggregatesFilter<"Historique"> | Date | string
-  membreId?: Prisma.IntWithAggregatesFilter<"Historique"> | number
-  filmId?: Prisma.IntWithAggregatesFilter<"Historique"> | number
+  idMembre?: Prisma.IntWithAggregatesFilter<"Historique"> | number
+  idFilm?: Prisma.IntWithAggregatesFilter<"Historique"> | number
 }
 
 export type HistoriqueCreateInput = {
@@ -270,10 +270,10 @@ export type HistoriqueCreateInput = {
 }
 
 export type HistoriqueUncheckedCreateInput = {
-  idHistorique?: number
+  id?: number
   dateVisionnage: Date | string
-  membreId: number
-  filmId: number
+  idMembre: number
+  idFilm: number
 }
 
 export type HistoriqueUpdateInput = {
@@ -283,17 +283,17 @@ export type HistoriqueUpdateInput = {
 }
 
 export type HistoriqueUncheckedUpdateInput = {
-  idHistorique?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.IntFieldUpdateOperationsInput | number
   dateVisionnage?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  membreId?: Prisma.IntFieldUpdateOperationsInput | number
-  filmId?: Prisma.IntFieldUpdateOperationsInput | number
+  idMembre?: Prisma.IntFieldUpdateOperationsInput | number
+  idFilm?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type HistoriqueCreateManyInput = {
-  idHistorique?: number
+  id?: number
   dateVisionnage: Date | string
-  membreId: number
-  filmId: number
+  idMembre: number
+  idFilm: number
 }
 
 export type HistoriqueUpdateManyMutationInput = {
@@ -301,10 +301,10 @@ export type HistoriqueUpdateManyMutationInput = {
 }
 
 export type HistoriqueUncheckedUpdateManyInput = {
-  idHistorique?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.IntFieldUpdateOperationsInput | number
   dateVisionnage?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  membreId?: Prisma.IntFieldUpdateOperationsInput | number
-  filmId?: Prisma.IntFieldUpdateOperationsInput | number
+  idMembre?: Prisma.IntFieldUpdateOperationsInput | number
+  idFilm?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type HistoriqueListRelationFilter = {
@@ -318,78 +318,36 @@ export type HistoriqueOrderByRelationAggregateInput = {
 }
 
 export type HistoriqueCountOrderByAggregateInput = {
-  idHistorique?: Prisma.SortOrder
+  id?: Prisma.SortOrder
   dateVisionnage?: Prisma.SortOrder
-  membreId?: Prisma.SortOrder
-  filmId?: Prisma.SortOrder
+  idMembre?: Prisma.SortOrder
+  idFilm?: Prisma.SortOrder
 }
 
 export type HistoriqueAvgOrderByAggregateInput = {
-  idHistorique?: Prisma.SortOrder
-  membreId?: Prisma.SortOrder
-  filmId?: Prisma.SortOrder
+  id?: Prisma.SortOrder
+  idMembre?: Prisma.SortOrder
+  idFilm?: Prisma.SortOrder
 }
 
 export type HistoriqueMaxOrderByAggregateInput = {
-  idHistorique?: Prisma.SortOrder
+  id?: Prisma.SortOrder
   dateVisionnage?: Prisma.SortOrder
-  membreId?: Prisma.SortOrder
-  filmId?: Prisma.SortOrder
+  idMembre?: Prisma.SortOrder
+  idFilm?: Prisma.SortOrder
 }
 
 export type HistoriqueMinOrderByAggregateInput = {
-  idHistorique?: Prisma.SortOrder
+  id?: Prisma.SortOrder
   dateVisionnage?: Prisma.SortOrder
-  membreId?: Prisma.SortOrder
-  filmId?: Prisma.SortOrder
+  idMembre?: Prisma.SortOrder
+  idFilm?: Prisma.SortOrder
 }
 
 export type HistoriqueSumOrderByAggregateInput = {
-  idHistorique?: Prisma.SortOrder
-  membreId?: Prisma.SortOrder
-  filmId?: Prisma.SortOrder
-}
-
-export type HistoriqueCreateNestedManyWithoutMembreInput = {
-  create?: Prisma.XOR<Prisma.HistoriqueCreateWithoutMembreInput, Prisma.HistoriqueUncheckedCreateWithoutMembreInput> | Prisma.HistoriqueCreateWithoutMembreInput[] | Prisma.HistoriqueUncheckedCreateWithoutMembreInput[]
-  connectOrCreate?: Prisma.HistoriqueCreateOrConnectWithoutMembreInput | Prisma.HistoriqueCreateOrConnectWithoutMembreInput[]
-  createMany?: Prisma.HistoriqueCreateManyMembreInputEnvelope
-  connect?: Prisma.HistoriqueWhereUniqueInput | Prisma.HistoriqueWhereUniqueInput[]
-}
-
-export type HistoriqueUncheckedCreateNestedManyWithoutMembreInput = {
-  create?: Prisma.XOR<Prisma.HistoriqueCreateWithoutMembreInput, Prisma.HistoriqueUncheckedCreateWithoutMembreInput> | Prisma.HistoriqueCreateWithoutMembreInput[] | Prisma.HistoriqueUncheckedCreateWithoutMembreInput[]
-  connectOrCreate?: Prisma.HistoriqueCreateOrConnectWithoutMembreInput | Prisma.HistoriqueCreateOrConnectWithoutMembreInput[]
-  createMany?: Prisma.HistoriqueCreateManyMembreInputEnvelope
-  connect?: Prisma.HistoriqueWhereUniqueInput | Prisma.HistoriqueWhereUniqueInput[]
-}
-
-export type HistoriqueUpdateManyWithoutMembreNestedInput = {
-  create?: Prisma.XOR<Prisma.HistoriqueCreateWithoutMembreInput, Prisma.HistoriqueUncheckedCreateWithoutMembreInput> | Prisma.HistoriqueCreateWithoutMembreInput[] | Prisma.HistoriqueUncheckedCreateWithoutMembreInput[]
-  connectOrCreate?: Prisma.HistoriqueCreateOrConnectWithoutMembreInput | Prisma.HistoriqueCreateOrConnectWithoutMembreInput[]
-  upsert?: Prisma.HistoriqueUpsertWithWhereUniqueWithoutMembreInput | Prisma.HistoriqueUpsertWithWhereUniqueWithoutMembreInput[]
-  createMany?: Prisma.HistoriqueCreateManyMembreInputEnvelope
-  set?: Prisma.HistoriqueWhereUniqueInput | Prisma.HistoriqueWhereUniqueInput[]
-  disconnect?: Prisma.HistoriqueWhereUniqueInput | Prisma.HistoriqueWhereUniqueInput[]
-  delete?: Prisma.HistoriqueWhereUniqueInput | Prisma.HistoriqueWhereUniqueInput[]
-  connect?: Prisma.HistoriqueWhereUniqueInput | Prisma.HistoriqueWhereUniqueInput[]
-  update?: Prisma.HistoriqueUpdateWithWhereUniqueWithoutMembreInput | Prisma.HistoriqueUpdateWithWhereUniqueWithoutMembreInput[]
-  updateMany?: Prisma.HistoriqueUpdateManyWithWhereWithoutMembreInput | Prisma.HistoriqueUpdateManyWithWhereWithoutMembreInput[]
-  deleteMany?: Prisma.HistoriqueScalarWhereInput | Prisma.HistoriqueScalarWhereInput[]
-}
-
-export type HistoriqueUncheckedUpdateManyWithoutMembreNestedInput = {
-  create?: Prisma.XOR<Prisma.HistoriqueCreateWithoutMembreInput, Prisma.HistoriqueUncheckedCreateWithoutMembreInput> | Prisma.HistoriqueCreateWithoutMembreInput[] | Prisma.HistoriqueUncheckedCreateWithoutMembreInput[]
-  connectOrCreate?: Prisma.HistoriqueCreateOrConnectWithoutMembreInput | Prisma.HistoriqueCreateOrConnectWithoutMembreInput[]
-  upsert?: Prisma.HistoriqueUpsertWithWhereUniqueWithoutMembreInput | Prisma.HistoriqueUpsertWithWhereUniqueWithoutMembreInput[]
-  createMany?: Prisma.HistoriqueCreateManyMembreInputEnvelope
-  set?: Prisma.HistoriqueWhereUniqueInput | Prisma.HistoriqueWhereUniqueInput[]
-  disconnect?: Prisma.HistoriqueWhereUniqueInput | Prisma.HistoriqueWhereUniqueInput[]
-  delete?: Prisma.HistoriqueWhereUniqueInput | Prisma.HistoriqueWhereUniqueInput[]
-  connect?: Prisma.HistoriqueWhereUniqueInput | Prisma.HistoriqueWhereUniqueInput[]
-  update?: Prisma.HistoriqueUpdateWithWhereUniqueWithoutMembreInput | Prisma.HistoriqueUpdateWithWhereUniqueWithoutMembreInput[]
-  updateMany?: Prisma.HistoriqueUpdateManyWithWhereWithoutMembreInput | Prisma.HistoriqueUpdateManyWithWhereWithoutMembreInput[]
-  deleteMany?: Prisma.HistoriqueScalarWhereInput | Prisma.HistoriqueScalarWhereInput[]
+  id?: Prisma.SortOrder
+  idMembre?: Prisma.SortOrder
+  idFilm?: Prisma.SortOrder
 }
 
 export type HistoriqueCreateNestedManyWithoutFilmInput = {
@@ -434,51 +392,46 @@ export type HistoriqueUncheckedUpdateManyWithoutFilmNestedInput = {
   deleteMany?: Prisma.HistoriqueScalarWhereInput | Prisma.HistoriqueScalarWhereInput[]
 }
 
-export type HistoriqueCreateWithoutMembreInput = {
-  dateVisionnage: Date | string
-  film: Prisma.FilmCreateNestedOneWithoutHistoriquesInput
+export type HistoriqueCreateNestedManyWithoutMembreInput = {
+  create?: Prisma.XOR<Prisma.HistoriqueCreateWithoutMembreInput, Prisma.HistoriqueUncheckedCreateWithoutMembreInput> | Prisma.HistoriqueCreateWithoutMembreInput[] | Prisma.HistoriqueUncheckedCreateWithoutMembreInput[]
+  connectOrCreate?: Prisma.HistoriqueCreateOrConnectWithoutMembreInput | Prisma.HistoriqueCreateOrConnectWithoutMembreInput[]
+  createMany?: Prisma.HistoriqueCreateManyMembreInputEnvelope
+  connect?: Prisma.HistoriqueWhereUniqueInput | Prisma.HistoriqueWhereUniqueInput[]
 }
 
-export type HistoriqueUncheckedCreateWithoutMembreInput = {
-  idHistorique?: number
-  dateVisionnage: Date | string
-  filmId: number
+export type HistoriqueUncheckedCreateNestedManyWithoutMembreInput = {
+  create?: Prisma.XOR<Prisma.HistoriqueCreateWithoutMembreInput, Prisma.HistoriqueUncheckedCreateWithoutMembreInput> | Prisma.HistoriqueCreateWithoutMembreInput[] | Prisma.HistoriqueUncheckedCreateWithoutMembreInput[]
+  connectOrCreate?: Prisma.HistoriqueCreateOrConnectWithoutMembreInput | Prisma.HistoriqueCreateOrConnectWithoutMembreInput[]
+  createMany?: Prisma.HistoriqueCreateManyMembreInputEnvelope
+  connect?: Prisma.HistoriqueWhereUniqueInput | Prisma.HistoriqueWhereUniqueInput[]
 }
 
-export type HistoriqueCreateOrConnectWithoutMembreInput = {
-  where: Prisma.HistoriqueWhereUniqueInput
-  create: Prisma.XOR<Prisma.HistoriqueCreateWithoutMembreInput, Prisma.HistoriqueUncheckedCreateWithoutMembreInput>
+export type HistoriqueUpdateManyWithoutMembreNestedInput = {
+  create?: Prisma.XOR<Prisma.HistoriqueCreateWithoutMembreInput, Prisma.HistoriqueUncheckedCreateWithoutMembreInput> | Prisma.HistoriqueCreateWithoutMembreInput[] | Prisma.HistoriqueUncheckedCreateWithoutMembreInput[]
+  connectOrCreate?: Prisma.HistoriqueCreateOrConnectWithoutMembreInput | Prisma.HistoriqueCreateOrConnectWithoutMembreInput[]
+  upsert?: Prisma.HistoriqueUpsertWithWhereUniqueWithoutMembreInput | Prisma.HistoriqueUpsertWithWhereUniqueWithoutMembreInput[]
+  createMany?: Prisma.HistoriqueCreateManyMembreInputEnvelope
+  set?: Prisma.HistoriqueWhereUniqueInput | Prisma.HistoriqueWhereUniqueInput[]
+  disconnect?: Prisma.HistoriqueWhereUniqueInput | Prisma.HistoriqueWhereUniqueInput[]
+  delete?: Prisma.HistoriqueWhereUniqueInput | Prisma.HistoriqueWhereUniqueInput[]
+  connect?: Prisma.HistoriqueWhereUniqueInput | Prisma.HistoriqueWhereUniqueInput[]
+  update?: Prisma.HistoriqueUpdateWithWhereUniqueWithoutMembreInput | Prisma.HistoriqueUpdateWithWhereUniqueWithoutMembreInput[]
+  updateMany?: Prisma.HistoriqueUpdateManyWithWhereWithoutMembreInput | Prisma.HistoriqueUpdateManyWithWhereWithoutMembreInput[]
+  deleteMany?: Prisma.HistoriqueScalarWhereInput | Prisma.HistoriqueScalarWhereInput[]
 }
 
-export type HistoriqueCreateManyMembreInputEnvelope = {
-  data: Prisma.HistoriqueCreateManyMembreInput | Prisma.HistoriqueCreateManyMembreInput[]
-  skipDuplicates?: boolean
-}
-
-export type HistoriqueUpsertWithWhereUniqueWithoutMembreInput = {
-  where: Prisma.HistoriqueWhereUniqueInput
-  update: Prisma.XOR<Prisma.HistoriqueUpdateWithoutMembreInput, Prisma.HistoriqueUncheckedUpdateWithoutMembreInput>
-  create: Prisma.XOR<Prisma.HistoriqueCreateWithoutMembreInput, Prisma.HistoriqueUncheckedCreateWithoutMembreInput>
-}
-
-export type HistoriqueUpdateWithWhereUniqueWithoutMembreInput = {
-  where: Prisma.HistoriqueWhereUniqueInput
-  data: Prisma.XOR<Prisma.HistoriqueUpdateWithoutMembreInput, Prisma.HistoriqueUncheckedUpdateWithoutMembreInput>
-}
-
-export type HistoriqueUpdateManyWithWhereWithoutMembreInput = {
-  where: Prisma.HistoriqueScalarWhereInput
-  data: Prisma.XOR<Prisma.HistoriqueUpdateManyMutationInput, Prisma.HistoriqueUncheckedUpdateManyWithoutMembreInput>
-}
-
-export type HistoriqueScalarWhereInput = {
-  AND?: Prisma.HistoriqueScalarWhereInput | Prisma.HistoriqueScalarWhereInput[]
-  OR?: Prisma.HistoriqueScalarWhereInput[]
-  NOT?: Prisma.HistoriqueScalarWhereInput | Prisma.HistoriqueScalarWhereInput[]
-  idHistorique?: Prisma.IntFilter<"Historique"> | number
-  dateVisionnage?: Prisma.DateTimeFilter<"Historique"> | Date | string
-  membreId?: Prisma.IntFilter<"Historique"> | number
-  filmId?: Prisma.IntFilter<"Historique"> | number
+export type HistoriqueUncheckedUpdateManyWithoutMembreNestedInput = {
+  create?: Prisma.XOR<Prisma.HistoriqueCreateWithoutMembreInput, Prisma.HistoriqueUncheckedCreateWithoutMembreInput> | Prisma.HistoriqueCreateWithoutMembreInput[] | Prisma.HistoriqueUncheckedCreateWithoutMembreInput[]
+  connectOrCreate?: Prisma.HistoriqueCreateOrConnectWithoutMembreInput | Prisma.HistoriqueCreateOrConnectWithoutMembreInput[]
+  upsert?: Prisma.HistoriqueUpsertWithWhereUniqueWithoutMembreInput | Prisma.HistoriqueUpsertWithWhereUniqueWithoutMembreInput[]
+  createMany?: Prisma.HistoriqueCreateManyMembreInputEnvelope
+  set?: Prisma.HistoriqueWhereUniqueInput | Prisma.HistoriqueWhereUniqueInput[]
+  disconnect?: Prisma.HistoriqueWhereUniqueInput | Prisma.HistoriqueWhereUniqueInput[]
+  delete?: Prisma.HistoriqueWhereUniqueInput | Prisma.HistoriqueWhereUniqueInput[]
+  connect?: Prisma.HistoriqueWhereUniqueInput | Prisma.HistoriqueWhereUniqueInput[]
+  update?: Prisma.HistoriqueUpdateWithWhereUniqueWithoutMembreInput | Prisma.HistoriqueUpdateWithWhereUniqueWithoutMembreInput[]
+  updateMany?: Prisma.HistoriqueUpdateManyWithWhereWithoutMembreInput | Prisma.HistoriqueUpdateManyWithWhereWithoutMembreInput[]
+  deleteMany?: Prisma.HistoriqueScalarWhereInput | Prisma.HistoriqueScalarWhereInput[]
 }
 
 export type HistoriqueCreateWithoutFilmInput = {
@@ -487,9 +440,9 @@ export type HistoriqueCreateWithoutFilmInput = {
 }
 
 export type HistoriqueUncheckedCreateWithoutFilmInput = {
-  idHistorique?: number
+  id?: number
   dateVisionnage: Date | string
-  membreId: number
+  idMembre: number
 }
 
 export type HistoriqueCreateOrConnectWithoutFilmInput = {
@@ -518,33 +471,57 @@ export type HistoriqueUpdateManyWithWhereWithoutFilmInput = {
   data: Prisma.XOR<Prisma.HistoriqueUpdateManyMutationInput, Prisma.HistoriqueUncheckedUpdateManyWithoutFilmInput>
 }
 
-export type HistoriqueCreateManyMembreInput = {
-  idHistorique?: number
+export type HistoriqueScalarWhereInput = {
+  AND?: Prisma.HistoriqueScalarWhereInput | Prisma.HistoriqueScalarWhereInput[]
+  OR?: Prisma.HistoriqueScalarWhereInput[]
+  NOT?: Prisma.HistoriqueScalarWhereInput | Prisma.HistoriqueScalarWhereInput[]
+  id?: Prisma.IntFilter<"Historique"> | number
+  dateVisionnage?: Prisma.DateTimeFilter<"Historique"> | Date | string
+  idMembre?: Prisma.IntFilter<"Historique"> | number
+  idFilm?: Prisma.IntFilter<"Historique"> | number
+}
+
+export type HistoriqueCreateWithoutMembreInput = {
   dateVisionnage: Date | string
-  filmId: number
+  film: Prisma.FilmCreateNestedOneWithoutHistoriquesInput
 }
 
-export type HistoriqueUpdateWithoutMembreInput = {
-  dateVisionnage?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  film?: Prisma.FilmUpdateOneRequiredWithoutHistoriquesNestedInput
+export type HistoriqueUncheckedCreateWithoutMembreInput = {
+  id?: number
+  dateVisionnage: Date | string
+  idFilm: number
 }
 
-export type HistoriqueUncheckedUpdateWithoutMembreInput = {
-  idHistorique?: Prisma.IntFieldUpdateOperationsInput | number
-  dateVisionnage?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  filmId?: Prisma.IntFieldUpdateOperationsInput | number
+export type HistoriqueCreateOrConnectWithoutMembreInput = {
+  where: Prisma.HistoriqueWhereUniqueInput
+  create: Prisma.XOR<Prisma.HistoriqueCreateWithoutMembreInput, Prisma.HistoriqueUncheckedCreateWithoutMembreInput>
 }
 
-export type HistoriqueUncheckedUpdateManyWithoutMembreInput = {
-  idHistorique?: Prisma.IntFieldUpdateOperationsInput | number
-  dateVisionnage?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  filmId?: Prisma.IntFieldUpdateOperationsInput | number
+export type HistoriqueCreateManyMembreInputEnvelope = {
+  data: Prisma.HistoriqueCreateManyMembreInput | Prisma.HistoriqueCreateManyMembreInput[]
+  skipDuplicates?: boolean
+}
+
+export type HistoriqueUpsertWithWhereUniqueWithoutMembreInput = {
+  where: Prisma.HistoriqueWhereUniqueInput
+  update: Prisma.XOR<Prisma.HistoriqueUpdateWithoutMembreInput, Prisma.HistoriqueUncheckedUpdateWithoutMembreInput>
+  create: Prisma.XOR<Prisma.HistoriqueCreateWithoutMembreInput, Prisma.HistoriqueUncheckedCreateWithoutMembreInput>
+}
+
+export type HistoriqueUpdateWithWhereUniqueWithoutMembreInput = {
+  where: Prisma.HistoriqueWhereUniqueInput
+  data: Prisma.XOR<Prisma.HistoriqueUpdateWithoutMembreInput, Prisma.HistoriqueUncheckedUpdateWithoutMembreInput>
+}
+
+export type HistoriqueUpdateManyWithWhereWithoutMembreInput = {
+  where: Prisma.HistoriqueScalarWhereInput
+  data: Prisma.XOR<Prisma.HistoriqueUpdateManyMutationInput, Prisma.HistoriqueUncheckedUpdateManyWithoutMembreInput>
 }
 
 export type HistoriqueCreateManyFilmInput = {
-  idHistorique?: number
+  id?: number
   dateVisionnage: Date | string
-  membreId: number
+  idMembre: number
 }
 
 export type HistoriqueUpdateWithoutFilmInput = {
@@ -553,54 +530,77 @@ export type HistoriqueUpdateWithoutFilmInput = {
 }
 
 export type HistoriqueUncheckedUpdateWithoutFilmInput = {
-  idHistorique?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.IntFieldUpdateOperationsInput | number
   dateVisionnage?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  membreId?: Prisma.IntFieldUpdateOperationsInput | number
+  idMembre?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type HistoriqueUncheckedUpdateManyWithoutFilmInput = {
-  idHistorique?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.IntFieldUpdateOperationsInput | number
   dateVisionnage?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  membreId?: Prisma.IntFieldUpdateOperationsInput | number
+  idMembre?: Prisma.IntFieldUpdateOperationsInput | number
+}
+
+export type HistoriqueCreateManyMembreInput = {
+  id?: number
+  dateVisionnage: Date | string
+  idFilm: number
+}
+
+export type HistoriqueUpdateWithoutMembreInput = {
+  dateVisionnage?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  film?: Prisma.FilmUpdateOneRequiredWithoutHistoriquesNestedInput
+}
+
+export type HistoriqueUncheckedUpdateWithoutMembreInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  dateVisionnage?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  idFilm?: Prisma.IntFieldUpdateOperationsInput | number
+}
+
+export type HistoriqueUncheckedUpdateManyWithoutMembreInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  dateVisionnage?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  idFilm?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 
 
 export type HistoriqueSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  idHistorique?: boolean
+  id?: boolean
   dateVisionnage?: boolean
-  membreId?: boolean
-  filmId?: boolean
+  idMembre?: boolean
+  idFilm?: boolean
   membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["historique"]>
 
 export type HistoriqueSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  idHistorique?: boolean
+  id?: boolean
   dateVisionnage?: boolean
-  membreId?: boolean
-  filmId?: boolean
+  idMembre?: boolean
+  idFilm?: boolean
   membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["historique"]>
 
 export type HistoriqueSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  idHistorique?: boolean
+  id?: boolean
   dateVisionnage?: boolean
-  membreId?: boolean
-  filmId?: boolean
+  idMembre?: boolean
+  idFilm?: boolean
   membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["historique"]>
 
 export type HistoriqueSelectScalar = {
-  idHistorique?: boolean
+  id?: boolean
   dateVisionnage?: boolean
-  membreId?: boolean
-  filmId?: boolean
+  idMembre?: boolean
+  idFilm?: boolean
 }
 
-export type HistoriqueOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"idHistorique" | "dateVisionnage" | "membreId" | "filmId", ExtArgs["result"]["historique"]>
+export type HistoriqueOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "dateVisionnage" | "idMembre" | "idFilm", ExtArgs["result"]["historique"]>
 export type HistoriqueInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
@@ -621,10 +621,10 @@ export type $HistoriquePayload<ExtArgs extends runtime.Types.Extensions.Internal
     film: Prisma.$FilmPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    idHistorique: number
+    id: number
     dateVisionnage: Date
-    membreId: number
-    filmId: number
+    idMembre: number
+    idFilm: number
   }, ExtArgs["result"]["historique"]>
   composites: {}
 }
@@ -708,8 +708,8 @@ export interface HistoriqueDelegate<ExtArgs extends runtime.Types.Extensions.Int
    * // Get first 10 Historiques
    * const historiques = await prisma.historique.findMany({ take: 10 })
    * 
-   * // Only select the `idHistorique`
-   * const historiqueWithIdHistoriqueOnly = await prisma.historique.findMany({ select: { idHistorique: true } })
+   * // Only select the `id`
+   * const historiqueWithIdOnly = await prisma.historique.findMany({ select: { id: true } })
    * 
    */
   findMany<T extends HistoriqueFindManyArgs>(args?: Prisma.SelectSubset<T, HistoriqueFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$HistoriquePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -753,9 +753,9 @@ export interface HistoriqueDelegate<ExtArgs extends runtime.Types.Extensions.Int
    *   ]
    * })
    * 
-   * // Create many Historiques and only return the `idHistorique`
-   * const historiqueWithIdHistoriqueOnly = await prisma.historique.createManyAndReturn({
-   *   select: { idHistorique: true },
+   * // Create many Historiques and only return the `id`
+   * const historiqueWithIdOnly = await prisma.historique.createManyAndReturn({
+   *   select: { id: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -844,9 +844,9 @@ export interface HistoriqueDelegate<ExtArgs extends runtime.Types.Extensions.Int
    *   ]
    * })
    * 
-   * // Update zero or more Historiques and only return the `idHistorique`
-   * const historiqueWithIdHistoriqueOnly = await prisma.historique.updateManyAndReturn({
-   *   select: { idHistorique: true },
+   * // Update zero or more Historiques and only return the `id`
+   * const historiqueWithIdOnly = await prisma.historique.updateManyAndReturn({
+   *   select: { id: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -1050,10 +1050,10 @@ export interface Prisma__HistoriqueClient<T, Null = never, ExtArgs extends runti
  * Fields of the Historique model
  */
 export interface HistoriqueFieldRefs {
-  readonly idHistorique: Prisma.FieldRef<"Historique", 'Int'>
+  readonly id: Prisma.FieldRef<"Historique", 'Int'>
   readonly dateVisionnage: Prisma.FieldRef<"Historique", 'DateTime'>
-  readonly membreId: Prisma.FieldRef<"Historique", 'Int'>
-  readonly filmId: Prisma.FieldRef<"Historique", 'Int'>
+  readonly idMembre: Prisma.FieldRef<"Historique", 'Int'>
+  readonly idFilm: Prisma.FieldRef<"Historique", 'Int'>
 }
     
 

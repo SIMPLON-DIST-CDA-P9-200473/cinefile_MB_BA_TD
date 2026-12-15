@@ -27,99 +27,99 @@ export type AggregateAvis = {
 }
 
 export type AvisAvgAggregateOutputType = {
-  idAvis: number | null
-  noteAvis: number | null
-  membreId: number | null
-  filmId: number | null
+  id: number | null
+  note: runtime.Decimal | null
+  idMembre: number | null
+  idFilm: number | null
 }
 
 export type AvisSumAggregateOutputType = {
-  idAvis: number | null
-  noteAvis: number | null
-  membreId: number | null
-  filmId: number | null
+  id: number | null
+  note: runtime.Decimal | null
+  idMembre: number | null
+  idFilm: number | null
 }
 
 export type AvisMinAggregateOutputType = {
-  idAvis: number | null
-  noteAvis: number | null
-  critiqueAvis: string | null
-  dateCreationAvis: Date | null
-  dateModificationAvis: Date | null
-  masqueAvis: boolean | null
-  membreId: number | null
-  filmId: number | null
+  id: number | null
+  note: runtime.Decimal | null
+  critique: string | null
+  dateCreation: Date | null
+  dateModification: Date | null
+  masque: boolean | null
+  idMembre: number | null
+  idFilm: number | null
 }
 
 export type AvisMaxAggregateOutputType = {
-  idAvis: number | null
-  noteAvis: number | null
-  critiqueAvis: string | null
-  dateCreationAvis: Date | null
-  dateModificationAvis: Date | null
-  masqueAvis: boolean | null
-  membreId: number | null
-  filmId: number | null
+  id: number | null
+  note: runtime.Decimal | null
+  critique: string | null
+  dateCreation: Date | null
+  dateModification: Date | null
+  masque: boolean | null
+  idMembre: number | null
+  idFilm: number | null
 }
 
 export type AvisCountAggregateOutputType = {
-  idAvis: number
-  noteAvis: number
-  critiqueAvis: number
-  dateCreationAvis: number
-  dateModificationAvis: number
-  masqueAvis: number
-  membreId: number
-  filmId: number
+  id: number
+  note: number
+  critique: number
+  dateCreation: number
+  dateModification: number
+  masque: number
+  idMembre: number
+  idFilm: number
   _all: number
 }
 
 
 export type AvisAvgAggregateInputType = {
-  idAvis?: true
-  noteAvis?: true
-  membreId?: true
-  filmId?: true
+  id?: true
+  note?: true
+  idMembre?: true
+  idFilm?: true
 }
 
 export type AvisSumAggregateInputType = {
-  idAvis?: true
-  noteAvis?: true
-  membreId?: true
-  filmId?: true
+  id?: true
+  note?: true
+  idMembre?: true
+  idFilm?: true
 }
 
 export type AvisMinAggregateInputType = {
-  idAvis?: true
-  noteAvis?: true
-  critiqueAvis?: true
-  dateCreationAvis?: true
-  dateModificationAvis?: true
-  masqueAvis?: true
-  membreId?: true
-  filmId?: true
+  id?: true
+  note?: true
+  critique?: true
+  dateCreation?: true
+  dateModification?: true
+  masque?: true
+  idMembre?: true
+  idFilm?: true
 }
 
 export type AvisMaxAggregateInputType = {
-  idAvis?: true
-  noteAvis?: true
-  critiqueAvis?: true
-  dateCreationAvis?: true
-  dateModificationAvis?: true
-  masqueAvis?: true
-  membreId?: true
-  filmId?: true
+  id?: true
+  note?: true
+  critique?: true
+  dateCreation?: true
+  dateModification?: true
+  masque?: true
+  idMembre?: true
+  idFilm?: true
 }
 
 export type AvisCountAggregateInputType = {
-  idAvis?: true
-  noteAvis?: true
-  critiqueAvis?: true
-  dateCreationAvis?: true
-  dateModificationAvis?: true
-  masqueAvis?: true
-  membreId?: true
-  filmId?: true
+  id?: true
+  note?: true
+  critique?: true
+  dateCreation?: true
+  dateModification?: true
+  masque?: true
+  idMembre?: true
+  idFilm?: true
   _all?: true
 }
 
@@ -210,14 +210,14 @@ export type AvisGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
 }
 
 export type AvisGroupByOutputType = {
-  idAvis: number
-  noteAvis: number
-  critiqueAvis: string | null
-  dateCreationAvis: Date
-  dateModificationAvis: Date | null
-  masqueAvis: boolean
-  membreId: number
-  filmId: number
+  id: number
+  note: runtime.Decimal
+  critique: string | null
+  dateCreation: Date
+  dateModification: Date | null
+  masque: boolean
+  idMembre: number
+  idFilm: number
   _count: AvisCountAggregateOutputType | null
   _avg: AvisAvgAggregateOutputType | null
   _sum: AvisSumAggregateOutputType | null
@@ -244,60 +244,60 @@ export type AvisWhereInput = {
   AND?: Prisma.AvisWhereInput | Prisma.AvisWhereInput[]
   OR?: Prisma.AvisWhereInput[]
   NOT?: Prisma.AvisWhereInput | Prisma.AvisWhereInput[]
-  idAvis?: Prisma.IntFilter<"Avis"> | number
-  noteAvis?: Prisma.FloatFilter<"Avis"> | number
-  critiqueAvis?: Prisma.StringNullableFilter<"Avis"> | string | null
-  dateCreationAvis?: Prisma.DateTimeFilter<"Avis"> | Date | string
-  dateModificationAvis?: Prisma.DateTimeNullableFilter<"Avis"> | Date | string | null
-  masqueAvis?: Prisma.BoolFilter<"Avis"> | boolean
-  membreId?: Prisma.IntFilter<"Avis"> | number
-  filmId?: Prisma.IntFilter<"Avis"> | number
+  id?: Prisma.IntFilter<"Avis"> | number
+  note?: Prisma.DecimalFilter<"Avis"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  critique?: Prisma.StringNullableFilter<"Avis"> | string | null
+  dateCreation?: Prisma.DateTimeFilter<"Avis"> | Date | string
+  dateModification?: Prisma.DateTimeNullableFilter<"Avis"> | Date | string | null
+  masque?: Prisma.BoolFilter<"Avis"> | boolean
+  idMembre?: Prisma.IntFilter<"Avis"> | number
+  idFilm?: Prisma.IntFilter<"Avis"> | number
   membre?: Prisma.XOR<Prisma.MembreScalarRelationFilter, Prisma.MembreWhereInput>
   film?: Prisma.XOR<Prisma.FilmScalarRelationFilter, Prisma.FilmWhereInput>
   signalements?: Prisma.SignalementListRelationFilter
 }
 
 export type AvisOrderByWithRelationInput = {
-  idAvis?: Prisma.SortOrder
-  noteAvis?: Prisma.SortOrder
-  critiqueAvis?: Prisma.SortOrderInput | Prisma.SortOrder
-  dateCreationAvis?: Prisma.SortOrder
-  dateModificationAvis?: Prisma.SortOrderInput | Prisma.SortOrder
-  masqueAvis?: Prisma.SortOrder
-  membreId?: Prisma.SortOrder
-  filmId?: Prisma.SortOrder
+  id?: Prisma.SortOrder
+  note?: Prisma.SortOrder
+  critique?: Prisma.SortOrderInput | Prisma.SortOrder
+  dateCreation?: Prisma.SortOrder
+  dateModification?: Prisma.SortOrderInput | Prisma.SortOrder
+  masque?: Prisma.SortOrder
+  idMembre?: Prisma.SortOrder
+  idFilm?: Prisma.SortOrder
   membre?: Prisma.MembreOrderByWithRelationInput
   film?: Prisma.FilmOrderByWithRelationInput
   signalements?: Prisma.SignalementOrderByRelationAggregateInput
 }
 
 export type AvisWhereUniqueInput = Prisma.AtLeast<{
-  idAvis?: number
-  membreId_filmId?: Prisma.AvisMembreIdFilmIdCompoundUniqueInput
+  id?: number
+  idMembre_idFilm?: Prisma.AvisIdMembreIdFilmCompoundUniqueInput
   AND?: Prisma.AvisWhereInput | Prisma.AvisWhereInput[]
   OR?: Prisma.AvisWhereInput[]
   NOT?: Prisma.AvisWhereInput | Prisma.AvisWhereInput[]
-  noteAvis?: Prisma.FloatFilter<"Avis"> | number
-  critiqueAvis?: Prisma.StringNullableFilter<"Avis"> | string | null
-  dateCreationAvis?: Prisma.DateTimeFilter<"Avis"> | Date | string
-  dateModificationAvis?: Prisma.DateTimeNullableFilter<"Avis"> | Date | string | null
-  masqueAvis?: Prisma.BoolFilter<"Avis"> | boolean
-  membreId?: Prisma.IntFilter<"Avis"> | number
-  filmId?: Prisma.IntFilter<"Avis"> | number
+  note?: Prisma.DecimalFilter<"Avis"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  critique?: Prisma.StringNullableFilter<"Avis"> | string | null
+  dateCreation?: Prisma.DateTimeFilter<"Avis"> | Date | string
+  dateModification?: Prisma.DateTimeNullableFilter<"Avis"> | Date | string | null
+  masque?: Prisma.BoolFilter<"Avis"> | boolean
+  idMembre?: Prisma.IntFilter<"Avis"> | number
+  idFilm?: Prisma.IntFilter<"Avis"> | number
   membre?: Prisma.XOR<Prisma.MembreScalarRelationFilter, Prisma.MembreWhereInput>
   film?: Prisma.XOR<Prisma.FilmScalarRelationFilter, Prisma.FilmWhereInput>
   signalements?: Prisma.SignalementListRelationFilter
-}, "idAvis" | "membreId_filmId">
+}, "id" | "idMembre_idFilm">
 
 export type AvisOrderByWithAggregationInput = {
-  idAvis?: Prisma.SortOrder
-  noteAvis?: Prisma.SortOrder
-  critiqueAvis?: Prisma.SortOrderInput | Prisma.SortOrder
-  dateCreationAvis?: Prisma.SortOrder
-  dateModificationAvis?: Prisma.SortOrderInput | Prisma.SortOrder
-  masqueAvis?: Prisma.SortOrder
-  membreId?: Prisma.SortOrder
-  filmId?: Prisma.SortOrder
+  id?: Prisma.SortOrder
+  note?: Prisma.SortOrder
+  critique?: Prisma.SortOrderInput | Prisma.SortOrder
+  dateCreation?: Prisma.SortOrder
+  dateModification?: Prisma.SortOrderInput | Prisma.SortOrder
+  masque?: Prisma.SortOrder
+  idMembre?: Prisma.SortOrder
+  idFilm?: Prisma.SortOrder
   _count?: Prisma.AvisCountOrderByAggregateInput
   _avg?: Prisma.AvisAvgOrderByAggregateInput
   _max?: Prisma.AvisMaxOrderByAggregateInput
@@ -309,90 +309,90 @@ export type AvisScalarWhereWithAggregatesInput = {
   AND?: Prisma.AvisScalarWhereWithAggregatesInput | Prisma.AvisScalarWhereWithAggregatesInput[]
   OR?: Prisma.AvisScalarWhereWithAggregatesInput[]
   NOT?: Prisma.AvisScalarWhereWithAggregatesInput | Prisma.AvisScalarWhereWithAggregatesInput[]
-  idAvis?: Prisma.IntWithAggregatesFilter<"Avis"> | number
-  noteAvis?: Prisma.FloatWithAggregatesFilter<"Avis"> | number
-  critiqueAvis?: Prisma.StringNullableWithAggregatesFilter<"Avis"> | string | null
-  dateCreationAvis?: Prisma.DateTimeWithAggregatesFilter<"Avis"> | Date | string
-  dateModificationAvis?: Prisma.DateTimeNullableWithAggregatesFilter<"Avis"> | Date | string | null
-  masqueAvis?: Prisma.BoolWithAggregatesFilter<"Avis"> | boolean
-  membreId?: Prisma.IntWithAggregatesFilter<"Avis"> | number
-  filmId?: Prisma.IntWithAggregatesFilter<"Avis"> | number
+  id?: Prisma.IntWithAggregatesFilter<"Avis"> | number
+  note?: Prisma.DecimalWithAggregatesFilter<"Avis"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  critique?: Prisma.StringNullableWithAggregatesFilter<"Avis"> | string | null
+  dateCreation?: Prisma.DateTimeWithAggregatesFilter<"Avis"> | Date | string
+  dateModification?: Prisma.DateTimeNullableWithAggregatesFilter<"Avis"> | Date | string | null
+  masque?: Prisma.BoolWithAggregatesFilter<"Avis"> | boolean
+  idMembre?: Prisma.IntWithAggregatesFilter<"Avis"> | number
+  idFilm?: Prisma.IntWithAggregatesFilter<"Avis"> | number
 }
 
 export type AvisCreateInput = {
-  noteAvis: number
-  critiqueAvis?: string | null
-  dateCreationAvis?: Date | string
-  dateModificationAvis?: Date | string | null
-  masqueAvis?: boolean
+  note: runtime.Decimal | runtime.DecimalJsLike | number | string
+  critique?: string | null
+  dateCreation?: Date | string
+  dateModification?: Date | string | null
+  masque?: boolean
   membre: Prisma.MembreCreateNestedOneWithoutAvisInput
   film: Prisma.FilmCreateNestedOneWithoutAvisInput
   signalements?: Prisma.SignalementCreateNestedManyWithoutAvisInput
 }
 
 export type AvisUncheckedCreateInput = {
-  idAvis?: number
-  noteAvis: number
-  critiqueAvis?: string | null
-  dateCreationAvis?: Date | string
-  dateModificationAvis?: Date | string | null
-  masqueAvis?: boolean
-  membreId: number
-  filmId: number
+  id?: number
+  note: runtime.Decimal | runtime.DecimalJsLike | number | string
+  critique?: string | null
+  dateCreation?: Date | string
+  dateModification?: Date | string | null
+  masque?: boolean
+  idMembre: number
+  idFilm: number
   signalements?: Prisma.SignalementUncheckedCreateNestedManyWithoutAvisInput
 }
 
 export type AvisUpdateInput = {
-  noteAvis?: Prisma.FloatFieldUpdateOperationsInput | number
-  critiqueAvis?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateCreationAvis?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  dateModificationAvis?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  masqueAvis?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  note?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  critique?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateCreation?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dateModification?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  masque?: Prisma.BoolFieldUpdateOperationsInput | boolean
   membre?: Prisma.MembreUpdateOneRequiredWithoutAvisNestedInput
   film?: Prisma.FilmUpdateOneRequiredWithoutAvisNestedInput
   signalements?: Prisma.SignalementUpdateManyWithoutAvisNestedInput
 }
 
 export type AvisUncheckedUpdateInput = {
-  idAvis?: Prisma.IntFieldUpdateOperationsInput | number
-  noteAvis?: Prisma.FloatFieldUpdateOperationsInput | number
-  critiqueAvis?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateCreationAvis?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  dateModificationAvis?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  masqueAvis?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  membreId?: Prisma.IntFieldUpdateOperationsInput | number
-  filmId?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  note?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  critique?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateCreation?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dateModification?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  masque?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  idMembre?: Prisma.IntFieldUpdateOperationsInput | number
+  idFilm?: Prisma.IntFieldUpdateOperationsInput | number
   signalements?: Prisma.SignalementUncheckedUpdateManyWithoutAvisNestedInput
 }
 
 export type AvisCreateManyInput = {
-  idAvis?: number
-  noteAvis: number
-  critiqueAvis?: string | null
-  dateCreationAvis?: Date | string
-  dateModificationAvis?: Date | string | null
-  masqueAvis?: boolean
-  membreId: number
-  filmId: number
+  id?: number
+  note: runtime.Decimal | runtime.DecimalJsLike | number | string
+  critique?: string | null
+  dateCreation?: Date | string
+  dateModification?: Date | string | null
+  masque?: boolean
+  idMembre: number
+  idFilm: number
 }
 
 export type AvisUpdateManyMutationInput = {
-  noteAvis?: Prisma.FloatFieldUpdateOperationsInput | number
-  critiqueAvis?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateCreationAvis?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  dateModificationAvis?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  masqueAvis?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  note?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  critique?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateCreation?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dateModification?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  masque?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type AvisUncheckedUpdateManyInput = {
-  idAvis?: Prisma.IntFieldUpdateOperationsInput | number
-  noteAvis?: Prisma.FloatFieldUpdateOperationsInput | number
-  critiqueAvis?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateCreationAvis?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  dateModificationAvis?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  masqueAvis?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  membreId?: Prisma.IntFieldUpdateOperationsInput | number
-  filmId?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  note?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  critique?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateCreation?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dateModification?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  masque?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  idMembre?: Prisma.IntFieldUpdateOperationsInput | number
+  idFilm?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type AvisListRelationFilter = {
@@ -405,103 +405,61 @@ export type AvisOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type AvisScalarRelationFilter = {
-  is?: Prisma.AvisWhereInput
-  isNot?: Prisma.AvisWhereInput
-}
-
-export type AvisMembreIdFilmIdCompoundUniqueInput = {
-  membreId: number
-  filmId: number
+export type AvisIdMembreIdFilmCompoundUniqueInput = {
+  idMembre: number
+  idFilm: number
 }
 
 export type AvisCountOrderByAggregateInput = {
-  idAvis?: Prisma.SortOrder
-  noteAvis?: Prisma.SortOrder
-  critiqueAvis?: Prisma.SortOrder
-  dateCreationAvis?: Prisma.SortOrder
-  dateModificationAvis?: Prisma.SortOrder
-  masqueAvis?: Prisma.SortOrder
-  membreId?: Prisma.SortOrder
-  filmId?: Prisma.SortOrder
+  id?: Prisma.SortOrder
+  note?: Prisma.SortOrder
+  critique?: Prisma.SortOrder
+  dateCreation?: Prisma.SortOrder
+  dateModification?: Prisma.SortOrder
+  masque?: Prisma.SortOrder
+  idMembre?: Prisma.SortOrder
+  idFilm?: Prisma.SortOrder
 }
 
 export type AvisAvgOrderByAggregateInput = {
-  idAvis?: Prisma.SortOrder
-  noteAvis?: Prisma.SortOrder
-  membreId?: Prisma.SortOrder
-  filmId?: Prisma.SortOrder
+  id?: Prisma.SortOrder
+  note?: Prisma.SortOrder
+  idMembre?: Prisma.SortOrder
+  idFilm?: Prisma.SortOrder
 }
 
 export type AvisMaxOrderByAggregateInput = {
-  idAvis?: Prisma.SortOrder
-  noteAvis?: Prisma.SortOrder
-  critiqueAvis?: Prisma.SortOrder
-  dateCreationAvis?: Prisma.SortOrder
-  dateModificationAvis?: Prisma.SortOrder
-  masqueAvis?: Prisma.SortOrder
-  membreId?: Prisma.SortOrder
-  filmId?: Prisma.SortOrder
+  id?: Prisma.SortOrder
+  note?: Prisma.SortOrder
+  critique?: Prisma.SortOrder
+  dateCreation?: Prisma.SortOrder
+  dateModification?: Prisma.SortOrder
+  masque?: Prisma.SortOrder
+  idMembre?: Prisma.SortOrder
+  idFilm?: Prisma.SortOrder
 }
 
 export type AvisMinOrderByAggregateInput = {
-  idAvis?: Prisma.SortOrder
-  noteAvis?: Prisma.SortOrder
-  critiqueAvis?: Prisma.SortOrder
-  dateCreationAvis?: Prisma.SortOrder
-  dateModificationAvis?: Prisma.SortOrder
-  masqueAvis?: Prisma.SortOrder
-  membreId?: Prisma.SortOrder
-  filmId?: Prisma.SortOrder
+  id?: Prisma.SortOrder
+  note?: Prisma.SortOrder
+  critique?: Prisma.SortOrder
+  dateCreation?: Prisma.SortOrder
+  dateModification?: Prisma.SortOrder
+  masque?: Prisma.SortOrder
+  idMembre?: Prisma.SortOrder
+  idFilm?: Prisma.SortOrder
 }
 
 export type AvisSumOrderByAggregateInput = {
-  idAvis?: Prisma.SortOrder
-  noteAvis?: Prisma.SortOrder
-  membreId?: Prisma.SortOrder
-  filmId?: Prisma.SortOrder
+  id?: Prisma.SortOrder
+  note?: Prisma.SortOrder
+  idMembre?: Prisma.SortOrder
+  idFilm?: Prisma.SortOrder
 }
 
-export type AvisCreateNestedManyWithoutMembreInput = {
-  create?: Prisma.XOR<Prisma.AvisCreateWithoutMembreInput, Prisma.AvisUncheckedCreateWithoutMembreInput> | Prisma.AvisCreateWithoutMembreInput[] | Prisma.AvisUncheckedCreateWithoutMembreInput[]
-  connectOrCreate?: Prisma.AvisCreateOrConnectWithoutMembreInput | Prisma.AvisCreateOrConnectWithoutMembreInput[]
-  createMany?: Prisma.AvisCreateManyMembreInputEnvelope
-  connect?: Prisma.AvisWhereUniqueInput | Prisma.AvisWhereUniqueInput[]
-}
-
-export type AvisUncheckedCreateNestedManyWithoutMembreInput = {
-  create?: Prisma.XOR<Prisma.AvisCreateWithoutMembreInput, Prisma.AvisUncheckedCreateWithoutMembreInput> | Prisma.AvisCreateWithoutMembreInput[] | Prisma.AvisUncheckedCreateWithoutMembreInput[]
-  connectOrCreate?: Prisma.AvisCreateOrConnectWithoutMembreInput | Prisma.AvisCreateOrConnectWithoutMembreInput[]
-  createMany?: Prisma.AvisCreateManyMembreInputEnvelope
-  connect?: Prisma.AvisWhereUniqueInput | Prisma.AvisWhereUniqueInput[]
-}
-
-export type AvisUpdateManyWithoutMembreNestedInput = {
-  create?: Prisma.XOR<Prisma.AvisCreateWithoutMembreInput, Prisma.AvisUncheckedCreateWithoutMembreInput> | Prisma.AvisCreateWithoutMembreInput[] | Prisma.AvisUncheckedCreateWithoutMembreInput[]
-  connectOrCreate?: Prisma.AvisCreateOrConnectWithoutMembreInput | Prisma.AvisCreateOrConnectWithoutMembreInput[]
-  upsert?: Prisma.AvisUpsertWithWhereUniqueWithoutMembreInput | Prisma.AvisUpsertWithWhereUniqueWithoutMembreInput[]
-  createMany?: Prisma.AvisCreateManyMembreInputEnvelope
-  set?: Prisma.AvisWhereUniqueInput | Prisma.AvisWhereUniqueInput[]
-  disconnect?: Prisma.AvisWhereUniqueInput | Prisma.AvisWhereUniqueInput[]
-  delete?: Prisma.AvisWhereUniqueInput | Prisma.AvisWhereUniqueInput[]
-  connect?: Prisma.AvisWhereUniqueInput | Prisma.AvisWhereUniqueInput[]
-  update?: Prisma.AvisUpdateWithWhereUniqueWithoutMembreInput | Prisma.AvisUpdateWithWhereUniqueWithoutMembreInput[]
-  updateMany?: Prisma.AvisUpdateManyWithWhereWithoutMembreInput | Prisma.AvisUpdateManyWithWhereWithoutMembreInput[]
-  deleteMany?: Prisma.AvisScalarWhereInput | Prisma.AvisScalarWhereInput[]
-}
-
-export type AvisUncheckedUpdateManyWithoutMembreNestedInput = {
-  create?: Prisma.XOR<Prisma.AvisCreateWithoutMembreInput, Prisma.AvisUncheckedCreateWithoutMembreInput> | Prisma.AvisCreateWithoutMembreInput[] | Prisma.AvisUncheckedCreateWithoutMembreInput[]
-  connectOrCreate?: Prisma.AvisCreateOrConnectWithoutMembreInput | Prisma.AvisCreateOrConnectWithoutMembreInput[]
-  upsert?: Prisma.AvisUpsertWithWhereUniqueWithoutMembreInput | Prisma.AvisUpsertWithWhereUniqueWithoutMembreInput[]
-  createMany?: Prisma.AvisCreateManyMembreInputEnvelope
-  set?: Prisma.AvisWhereUniqueInput | Prisma.AvisWhereUniqueInput[]
-  disconnect?: Prisma.AvisWhereUniqueInput | Prisma.AvisWhereUniqueInput[]
-  delete?: Prisma.AvisWhereUniqueInput | Prisma.AvisWhereUniqueInput[]
-  connect?: Prisma.AvisWhereUniqueInput | Prisma.AvisWhereUniqueInput[]
-  update?: Prisma.AvisUpdateWithWhereUniqueWithoutMembreInput | Prisma.AvisUpdateWithWhereUniqueWithoutMembreInput[]
-  updateMany?: Prisma.AvisUpdateManyWithWhereWithoutMembreInput | Prisma.AvisUpdateManyWithWhereWithoutMembreInput[]
-  deleteMany?: Prisma.AvisScalarWhereInput | Prisma.AvisScalarWhereInput[]
+export type AvisScalarRelationFilter = {
+  is?: Prisma.AvisWhereInput
+  isNot?: Prisma.AvisWhereInput
 }
 
 export type AvisCreateNestedManyWithoutFilmInput = {
@@ -546,6 +504,64 @@ export type AvisUncheckedUpdateManyWithoutFilmNestedInput = {
   deleteMany?: Prisma.AvisScalarWhereInput | Prisma.AvisScalarWhereInput[]
 }
 
+export type AvisCreateNestedManyWithoutMembreInput = {
+  create?: Prisma.XOR<Prisma.AvisCreateWithoutMembreInput, Prisma.AvisUncheckedCreateWithoutMembreInput> | Prisma.AvisCreateWithoutMembreInput[] | Prisma.AvisUncheckedCreateWithoutMembreInput[]
+  connectOrCreate?: Prisma.AvisCreateOrConnectWithoutMembreInput | Prisma.AvisCreateOrConnectWithoutMembreInput[]
+  createMany?: Prisma.AvisCreateManyMembreInputEnvelope
+  connect?: Prisma.AvisWhereUniqueInput | Prisma.AvisWhereUniqueInput[]
+}
+
+export type AvisUncheckedCreateNestedManyWithoutMembreInput = {
+  create?: Prisma.XOR<Prisma.AvisCreateWithoutMembreInput, Prisma.AvisUncheckedCreateWithoutMembreInput> | Prisma.AvisCreateWithoutMembreInput[] | Prisma.AvisUncheckedCreateWithoutMembreInput[]
+  connectOrCreate?: Prisma.AvisCreateOrConnectWithoutMembreInput | Prisma.AvisCreateOrConnectWithoutMembreInput[]
+  createMany?: Prisma.AvisCreateManyMembreInputEnvelope
+  connect?: Prisma.AvisWhereUniqueInput | Prisma.AvisWhereUniqueInput[]
+}
+
+export type AvisUpdateManyWithoutMembreNestedInput = {
+  create?: Prisma.XOR<Prisma.AvisCreateWithoutMembreInput, Prisma.AvisUncheckedCreateWithoutMembreInput> | Prisma.AvisCreateWithoutMembreInput[] | Prisma.AvisUncheckedCreateWithoutMembreInput[]
+  connectOrCreate?: Prisma.AvisCreateOrConnectWithoutMembreInput | Prisma.AvisCreateOrConnectWithoutMembreInput[]
+  upsert?: Prisma.AvisUpsertWithWhereUniqueWithoutMembreInput | Prisma.AvisUpsertWithWhereUniqueWithoutMembreInput[]
+  createMany?: Prisma.AvisCreateManyMembreInputEnvelope
+  set?: Prisma.AvisWhereUniqueInput | Prisma.AvisWhereUniqueInput[]
+  disconnect?: Prisma.AvisWhereUniqueInput | Prisma.AvisWhereUniqueInput[]
+  delete?: Prisma.AvisWhereUniqueInput | Prisma.AvisWhereUniqueInput[]
+  connect?: Prisma.AvisWhereUniqueInput | Prisma.AvisWhereUniqueInput[]
+  update?: Prisma.AvisUpdateWithWhereUniqueWithoutMembreInput | Prisma.AvisUpdateWithWhereUniqueWithoutMembreInput[]
+  updateMany?: Prisma.AvisUpdateManyWithWhereWithoutMembreInput | Prisma.AvisUpdateManyWithWhereWithoutMembreInput[]
+  deleteMany?: Prisma.AvisScalarWhereInput | Prisma.AvisScalarWhereInput[]
+}
+
+export type AvisUncheckedUpdateManyWithoutMembreNestedInput = {
+  create?: Prisma.XOR<Prisma.AvisCreateWithoutMembreInput, Prisma.AvisUncheckedCreateWithoutMembreInput> | Prisma.AvisCreateWithoutMembreInput[] | Prisma.AvisUncheckedCreateWithoutMembreInput[]
+  connectOrCreate?: Prisma.AvisCreateOrConnectWithoutMembreInput | Prisma.AvisCreateOrConnectWithoutMembreInput[]
+  upsert?: Prisma.AvisUpsertWithWhereUniqueWithoutMembreInput | Prisma.AvisUpsertWithWhereUniqueWithoutMembreInput[]
+  createMany?: Prisma.AvisCreateManyMembreInputEnvelope
+  set?: Prisma.AvisWhereUniqueInput | Prisma.AvisWhereUniqueInput[]
+  disconnect?: Prisma.AvisWhereUniqueInput | Prisma.AvisWhereUniqueInput[]
+  delete?: Prisma.AvisWhereUniqueInput | Prisma.AvisWhereUniqueInput[]
+  connect?: Prisma.AvisWhereUniqueInput | Prisma.AvisWhereUniqueInput[]
+  update?: Prisma.AvisUpdateWithWhereUniqueWithoutMembreInput | Prisma.AvisUpdateWithWhereUniqueWithoutMembreInput[]
+  updateMany?: Prisma.AvisUpdateManyWithWhereWithoutMembreInput | Prisma.AvisUpdateManyWithWhereWithoutMembreInput[]
+  deleteMany?: Prisma.AvisScalarWhereInput | Prisma.AvisScalarWhereInput[]
+}
+
+export type DecimalFieldUpdateOperationsInput = {
+  set?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  increment?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  decrement?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  multiply?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
+}
+
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
+}
+
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean
+}
+
 export type AvisCreateNestedOneWithoutSignalementsInput = {
   create?: Prisma.XOR<Prisma.AvisCreateWithoutSignalementsInput, Prisma.AvisUncheckedCreateWithoutSignalementsInput>
   connectOrCreate?: Prisma.AvisCreateOrConnectWithoutSignalementsInput
@@ -560,97 +576,24 @@ export type AvisUpdateOneRequiredWithoutSignalementsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.AvisUpdateToOneWithWhereWithoutSignalementsInput, Prisma.AvisUpdateWithoutSignalementsInput>, Prisma.AvisUncheckedUpdateWithoutSignalementsInput>
 }
 
-export type FloatFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
-}
-
-export type AvisCreateWithoutMembreInput = {
-  noteAvis: number
-  critiqueAvis?: string | null
-  dateCreationAvis?: Date | string
-  dateModificationAvis?: Date | string | null
-  masqueAvis?: boolean
-  film: Prisma.FilmCreateNestedOneWithoutAvisInput
-  signalements?: Prisma.SignalementCreateNestedManyWithoutAvisInput
-}
-
-export type AvisUncheckedCreateWithoutMembreInput = {
-  idAvis?: number
-  noteAvis: number
-  critiqueAvis?: string | null
-  dateCreationAvis?: Date | string
-  dateModificationAvis?: Date | string | null
-  masqueAvis?: boolean
-  filmId: number
-  signalements?: Prisma.SignalementUncheckedCreateNestedManyWithoutAvisInput
-}
-
-export type AvisCreateOrConnectWithoutMembreInput = {
-  where: Prisma.AvisWhereUniqueInput
-  create: Prisma.XOR<Prisma.AvisCreateWithoutMembreInput, Prisma.AvisUncheckedCreateWithoutMembreInput>
-}
-
-export type AvisCreateManyMembreInputEnvelope = {
-  data: Prisma.AvisCreateManyMembreInput | Prisma.AvisCreateManyMembreInput[]
-  skipDuplicates?: boolean
-}
-
-export type AvisUpsertWithWhereUniqueWithoutMembreInput = {
-  where: Prisma.AvisWhereUniqueInput
-  update: Prisma.XOR<Prisma.AvisUpdateWithoutMembreInput, Prisma.AvisUncheckedUpdateWithoutMembreInput>
-  create: Prisma.XOR<Prisma.AvisCreateWithoutMembreInput, Prisma.AvisUncheckedCreateWithoutMembreInput>
-}
-
-export type AvisUpdateWithWhereUniqueWithoutMembreInput = {
-  where: Prisma.AvisWhereUniqueInput
-  data: Prisma.XOR<Prisma.AvisUpdateWithoutMembreInput, Prisma.AvisUncheckedUpdateWithoutMembreInput>
-}
-
-export type AvisUpdateManyWithWhereWithoutMembreInput = {
-  where: Prisma.AvisScalarWhereInput
-  data: Prisma.XOR<Prisma.AvisUpdateManyMutationInput, Prisma.AvisUncheckedUpdateManyWithoutMembreInput>
-}
-
-export type AvisScalarWhereInput = {
-  AND?: Prisma.AvisScalarWhereInput | Prisma.AvisScalarWhereInput[]
-  OR?: Prisma.AvisScalarWhereInput[]
-  NOT?: Prisma.AvisScalarWhereInput | Prisma.AvisScalarWhereInput[]
-  idAvis?: Prisma.IntFilter<"Avis"> | number
-  noteAvis?: Prisma.FloatFilter<"Avis"> | number
-  critiqueAvis?: Prisma.StringNullableFilter<"Avis"> | string | null
-  dateCreationAvis?: Prisma.DateTimeFilter<"Avis"> | Date | string
-  dateModificationAvis?: Prisma.DateTimeNullableFilter<"Avis"> | Date | string | null
-  masqueAvis?: Prisma.BoolFilter<"Avis"> | boolean
-  membreId?: Prisma.IntFilter<"Avis"> | number
-  filmId?: Prisma.IntFilter<"Avis"> | number
-}
-
 export type AvisCreateWithoutFilmInput = {
-  noteAvis: number
-  critiqueAvis?: string | null
-  dateCreationAvis?: Date | string
-  dateModificationAvis?: Date | string | null
-  masqueAvis?: boolean
+  note: runtime.Decimal | runtime.DecimalJsLike | number | string
+  critique?: string | null
+  dateCreation?: Date | string
+  dateModification?: Date | string | null
+  masque?: boolean
   membre: Prisma.MembreCreateNestedOneWithoutAvisInput
   signalements?: Prisma.SignalementCreateNestedManyWithoutAvisInput
 }
 
 export type AvisUncheckedCreateWithoutFilmInput = {
-  idAvis?: number
-  noteAvis: number
-  critiqueAvis?: string | null
-  dateCreationAvis?: Date | string
-  dateModificationAvis?: Date | string | null
-  masqueAvis?: boolean
-  membreId: number
+  id?: number
+  note: runtime.Decimal | runtime.DecimalJsLike | number | string
+  critique?: string | null
+  dateCreation?: Date | string
+  dateModification?: Date | string | null
+  masque?: boolean
+  idMembre: number
   signalements?: Prisma.SignalementUncheckedCreateNestedManyWithoutAvisInput
 }
 
@@ -680,25 +623,86 @@ export type AvisUpdateManyWithWhereWithoutFilmInput = {
   data: Prisma.XOR<Prisma.AvisUpdateManyMutationInput, Prisma.AvisUncheckedUpdateManyWithoutFilmInput>
 }
 
+export type AvisScalarWhereInput = {
+  AND?: Prisma.AvisScalarWhereInput | Prisma.AvisScalarWhereInput[]
+  OR?: Prisma.AvisScalarWhereInput[]
+  NOT?: Prisma.AvisScalarWhereInput | Prisma.AvisScalarWhereInput[]
+  id?: Prisma.IntFilter<"Avis"> | number
+  note?: Prisma.DecimalFilter<"Avis"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  critique?: Prisma.StringNullableFilter<"Avis"> | string | null
+  dateCreation?: Prisma.DateTimeFilter<"Avis"> | Date | string
+  dateModification?: Prisma.DateTimeNullableFilter<"Avis"> | Date | string | null
+  masque?: Prisma.BoolFilter<"Avis"> | boolean
+  idMembre?: Prisma.IntFilter<"Avis"> | number
+  idFilm?: Prisma.IntFilter<"Avis"> | number
+}
+
+export type AvisCreateWithoutMembreInput = {
+  note: runtime.Decimal | runtime.DecimalJsLike | number | string
+  critique?: string | null
+  dateCreation?: Date | string
+  dateModification?: Date | string | null
+  masque?: boolean
+  film: Prisma.FilmCreateNestedOneWithoutAvisInput
+  signalements?: Prisma.SignalementCreateNestedManyWithoutAvisInput
+}
+
+export type AvisUncheckedCreateWithoutMembreInput = {
+  id?: number
+  note: runtime.Decimal | runtime.DecimalJsLike | number | string
+  critique?: string | null
+  dateCreation?: Date | string
+  dateModification?: Date | string | null
+  masque?: boolean
+  idFilm: number
+  signalements?: Prisma.SignalementUncheckedCreateNestedManyWithoutAvisInput
+}
+
+export type AvisCreateOrConnectWithoutMembreInput = {
+  where: Prisma.AvisWhereUniqueInput
+  create: Prisma.XOR<Prisma.AvisCreateWithoutMembreInput, Prisma.AvisUncheckedCreateWithoutMembreInput>
+}
+
+export type AvisCreateManyMembreInputEnvelope = {
+  data: Prisma.AvisCreateManyMembreInput | Prisma.AvisCreateManyMembreInput[]
+  skipDuplicates?: boolean
+}
+
+export type AvisUpsertWithWhereUniqueWithoutMembreInput = {
+  where: Prisma.AvisWhereUniqueInput
+  update: Prisma.XOR<Prisma.AvisUpdateWithoutMembreInput, Prisma.AvisUncheckedUpdateWithoutMembreInput>
+  create: Prisma.XOR<Prisma.AvisCreateWithoutMembreInput, Prisma.AvisUncheckedCreateWithoutMembreInput>
+}
+
+export type AvisUpdateWithWhereUniqueWithoutMembreInput = {
+  where: Prisma.AvisWhereUniqueInput
+  data: Prisma.XOR<Prisma.AvisUpdateWithoutMembreInput, Prisma.AvisUncheckedUpdateWithoutMembreInput>
+}
+
+export type AvisUpdateManyWithWhereWithoutMembreInput = {
+  where: Prisma.AvisScalarWhereInput
+  data: Prisma.XOR<Prisma.AvisUpdateManyMutationInput, Prisma.AvisUncheckedUpdateManyWithoutMembreInput>
+}
+
 export type AvisCreateWithoutSignalementsInput = {
-  noteAvis: number
-  critiqueAvis?: string | null
-  dateCreationAvis?: Date | string
-  dateModificationAvis?: Date | string | null
-  masqueAvis?: boolean
+  note: runtime.Decimal | runtime.DecimalJsLike | number | string
+  critique?: string | null
+  dateCreation?: Date | string
+  dateModification?: Date | string | null
+  masque?: boolean
   membre: Prisma.MembreCreateNestedOneWithoutAvisInput
   film: Prisma.FilmCreateNestedOneWithoutAvisInput
 }
 
 export type AvisUncheckedCreateWithoutSignalementsInput = {
-  idAvis?: number
-  noteAvis: number
-  critiqueAvis?: string | null
-  dateCreationAvis?: Date | string
-  dateModificationAvis?: Date | string | null
-  masqueAvis?: boolean
-  membreId: number
-  filmId: number
+  id?: number
+  note: runtime.Decimal | runtime.DecimalJsLike | number | string
+  critique?: string | null
+  dateCreation?: Date | string
+  dateModification?: Date | string | null
+  masque?: boolean
+  idMembre: number
+  idFilm: number
 }
 
 export type AvisCreateOrConnectWithoutSignalementsInput = {
@@ -718,106 +722,106 @@ export type AvisUpdateToOneWithWhereWithoutSignalementsInput = {
 }
 
 export type AvisUpdateWithoutSignalementsInput = {
-  noteAvis?: Prisma.FloatFieldUpdateOperationsInput | number
-  critiqueAvis?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateCreationAvis?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  dateModificationAvis?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  masqueAvis?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  note?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  critique?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateCreation?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dateModification?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  masque?: Prisma.BoolFieldUpdateOperationsInput | boolean
   membre?: Prisma.MembreUpdateOneRequiredWithoutAvisNestedInput
   film?: Prisma.FilmUpdateOneRequiredWithoutAvisNestedInput
 }
 
 export type AvisUncheckedUpdateWithoutSignalementsInput = {
-  idAvis?: Prisma.IntFieldUpdateOperationsInput | number
-  noteAvis?: Prisma.FloatFieldUpdateOperationsInput | number
-  critiqueAvis?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateCreationAvis?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  dateModificationAvis?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  masqueAvis?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  membreId?: Prisma.IntFieldUpdateOperationsInput | number
-  filmId?: Prisma.IntFieldUpdateOperationsInput | number
-}
-
-export type AvisCreateManyMembreInput = {
-  idAvis?: number
-  noteAvis: number
-  critiqueAvis?: string | null
-  dateCreationAvis?: Date | string
-  dateModificationAvis?: Date | string | null
-  masqueAvis?: boolean
-  filmId: number
-}
-
-export type AvisUpdateWithoutMembreInput = {
-  noteAvis?: Prisma.FloatFieldUpdateOperationsInput | number
-  critiqueAvis?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateCreationAvis?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  dateModificationAvis?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  masqueAvis?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  film?: Prisma.FilmUpdateOneRequiredWithoutAvisNestedInput
-  signalements?: Prisma.SignalementUpdateManyWithoutAvisNestedInput
-}
-
-export type AvisUncheckedUpdateWithoutMembreInput = {
-  idAvis?: Prisma.IntFieldUpdateOperationsInput | number
-  noteAvis?: Prisma.FloatFieldUpdateOperationsInput | number
-  critiqueAvis?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateCreationAvis?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  dateModificationAvis?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  masqueAvis?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  filmId?: Prisma.IntFieldUpdateOperationsInput | number
-  signalements?: Prisma.SignalementUncheckedUpdateManyWithoutAvisNestedInput
-}
-
-export type AvisUncheckedUpdateManyWithoutMembreInput = {
-  idAvis?: Prisma.IntFieldUpdateOperationsInput | number
-  noteAvis?: Prisma.FloatFieldUpdateOperationsInput | number
-  critiqueAvis?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateCreationAvis?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  dateModificationAvis?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  masqueAvis?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  filmId?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  note?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  critique?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateCreation?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dateModification?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  masque?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  idMembre?: Prisma.IntFieldUpdateOperationsInput | number
+  idFilm?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type AvisCreateManyFilmInput = {
-  idAvis?: number
-  noteAvis: number
-  critiqueAvis?: string | null
-  dateCreationAvis?: Date | string
-  dateModificationAvis?: Date | string | null
-  masqueAvis?: boolean
-  membreId: number
+  id?: number
+  note: runtime.Decimal | runtime.DecimalJsLike | number | string
+  critique?: string | null
+  dateCreation?: Date | string
+  dateModification?: Date | string | null
+  masque?: boolean
+  idMembre: number
 }
 
 export type AvisUpdateWithoutFilmInput = {
-  noteAvis?: Prisma.FloatFieldUpdateOperationsInput | number
-  critiqueAvis?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateCreationAvis?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  dateModificationAvis?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  masqueAvis?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  note?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  critique?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateCreation?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dateModification?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  masque?: Prisma.BoolFieldUpdateOperationsInput | boolean
   membre?: Prisma.MembreUpdateOneRequiredWithoutAvisNestedInput
   signalements?: Prisma.SignalementUpdateManyWithoutAvisNestedInput
 }
 
 export type AvisUncheckedUpdateWithoutFilmInput = {
-  idAvis?: Prisma.IntFieldUpdateOperationsInput | number
-  noteAvis?: Prisma.FloatFieldUpdateOperationsInput | number
-  critiqueAvis?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateCreationAvis?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  dateModificationAvis?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  masqueAvis?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  membreId?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  note?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  critique?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateCreation?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dateModification?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  masque?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  idMembre?: Prisma.IntFieldUpdateOperationsInput | number
   signalements?: Prisma.SignalementUncheckedUpdateManyWithoutAvisNestedInput
 }
 
 export type AvisUncheckedUpdateManyWithoutFilmInput = {
-  idAvis?: Prisma.IntFieldUpdateOperationsInput | number
-  noteAvis?: Prisma.FloatFieldUpdateOperationsInput | number
-  critiqueAvis?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateCreationAvis?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  dateModificationAvis?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  masqueAvis?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  membreId?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  note?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  critique?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateCreation?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dateModification?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  masque?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  idMembre?: Prisma.IntFieldUpdateOperationsInput | number
+}
+
+export type AvisCreateManyMembreInput = {
+  id?: number
+  note: runtime.Decimal | runtime.DecimalJsLike | number | string
+  critique?: string | null
+  dateCreation?: Date | string
+  dateModification?: Date | string | null
+  masque?: boolean
+  idFilm: number
+}
+
+export type AvisUpdateWithoutMembreInput = {
+  note?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  critique?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateCreation?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dateModification?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  masque?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  film?: Prisma.FilmUpdateOneRequiredWithoutAvisNestedInput
+  signalements?: Prisma.SignalementUpdateManyWithoutAvisNestedInput
+}
+
+export type AvisUncheckedUpdateWithoutMembreInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  note?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  critique?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateCreation?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dateModification?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  masque?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  idFilm?: Prisma.IntFieldUpdateOperationsInput | number
+  signalements?: Prisma.SignalementUncheckedUpdateManyWithoutAvisNestedInput
+}
+
+export type AvisUncheckedUpdateManyWithoutMembreInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  note?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  critique?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateCreation?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dateModification?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  masque?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  idFilm?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 
@@ -852,14 +856,14 @@ export type AvisCountOutputTypeCountSignalementsArgs<ExtArgs extends runtime.Typ
 
 
 export type AvisSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  idAvis?: boolean
-  noteAvis?: boolean
-  critiqueAvis?: boolean
-  dateCreationAvis?: boolean
-  dateModificationAvis?: boolean
-  masqueAvis?: boolean
-  membreId?: boolean
-  filmId?: boolean
+  id?: boolean
+  note?: boolean
+  critique?: boolean
+  dateCreation?: boolean
+  dateModification?: boolean
+  masque?: boolean
+  idMembre?: boolean
+  idFilm?: boolean
   membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
   signalements?: boolean | Prisma.Avis$signalementsArgs<ExtArgs>
@@ -867,43 +871,43 @@ export type AvisSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
 }, ExtArgs["result"]["avis"]>
 
 export type AvisSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  idAvis?: boolean
-  noteAvis?: boolean
-  critiqueAvis?: boolean
-  dateCreationAvis?: boolean
-  dateModificationAvis?: boolean
-  masqueAvis?: boolean
-  membreId?: boolean
-  filmId?: boolean
+  id?: boolean
+  note?: boolean
+  critique?: boolean
+  dateCreation?: boolean
+  dateModification?: boolean
+  masque?: boolean
+  idMembre?: boolean
+  idFilm?: boolean
   membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["avis"]>
 
 export type AvisSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  idAvis?: boolean
-  noteAvis?: boolean
-  critiqueAvis?: boolean
-  dateCreationAvis?: boolean
-  dateModificationAvis?: boolean
-  masqueAvis?: boolean
-  membreId?: boolean
-  filmId?: boolean
+  id?: boolean
+  note?: boolean
+  critique?: boolean
+  dateCreation?: boolean
+  dateModification?: boolean
+  masque?: boolean
+  idMembre?: boolean
+  idFilm?: boolean
   membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["avis"]>
 
 export type AvisSelectScalar = {
-  idAvis?: boolean
-  noteAvis?: boolean
-  critiqueAvis?: boolean
-  dateCreationAvis?: boolean
-  dateModificationAvis?: boolean
-  masqueAvis?: boolean
-  membreId?: boolean
-  filmId?: boolean
+  id?: boolean
+  note?: boolean
+  critique?: boolean
+  dateCreation?: boolean
+  dateModification?: boolean
+  masque?: boolean
+  idMembre?: boolean
+  idFilm?: boolean
 }
 
-export type AvisOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"idAvis" | "noteAvis" | "critiqueAvis" | "dateCreationAvis" | "dateModificationAvis" | "masqueAvis" | "membreId" | "filmId", ExtArgs["result"]["avis"]>
+export type AvisOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "note" | "critique" | "dateCreation" | "dateModification" | "masque" | "idMembre" | "idFilm", ExtArgs["result"]["avis"]>
 export type AvisInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
@@ -927,14 +931,17 @@ export type $AvisPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     signalements: Prisma.$SignalementPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    idAvis: number
-    noteAvis: number
-    critiqueAvis: string | null
-    dateCreationAvis: Date
-    dateModificationAvis: Date | null
-    masqueAvis: boolean
-    membreId: number
-    filmId: number
+    id: number
+    /**
+     * De 0,5 à 5 par pas de 0,5 (CHECK dans la migration).
+     */
+    note: runtime.Decimal
+    critique: string | null
+    dateCreation: Date
+    dateModification: Date | null
+    masque: boolean
+    idMembre: number
+    idFilm: number
   }, ExtArgs["result"]["avis"]>
   composites: {}
 }
@@ -1018,8 +1025,8 @@ export interface AvisDelegate<ExtArgs extends runtime.Types.Extensions.InternalA
    * // Get first 10 Avis
    * const avis = await prisma.avis.findMany({ take: 10 })
    * 
-   * // Only select the `idAvis`
-   * const avisWithIdAvisOnly = await prisma.avis.findMany({ select: { idAvis: true } })
+   * // Only select the `id`
+   * const avisWithIdOnly = await prisma.avis.findMany({ select: { id: true } })
    * 
    */
   findMany<T extends AvisFindManyArgs>(args?: Prisma.SelectSubset<T, AvisFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AvisPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -1063,9 +1070,9 @@ export interface AvisDelegate<ExtArgs extends runtime.Types.Extensions.InternalA
    *   ]
    * })
    * 
-   * // Create many Avis and only return the `idAvis`
-   * const avisWithIdAvisOnly = await prisma.avis.createManyAndReturn({
-   *   select: { idAvis: true },
+   * // Create many Avis and only return the `id`
+   * const avisWithIdOnly = await prisma.avis.createManyAndReturn({
+   *   select: { id: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -1154,9 +1161,9 @@ export interface AvisDelegate<ExtArgs extends runtime.Types.Extensions.InternalA
    *   ]
    * })
    * 
-   * // Update zero or more Avis and only return the `idAvis`
-   * const avisWithIdAvisOnly = await prisma.avis.updateManyAndReturn({
-   *   select: { idAvis: true },
+   * // Update zero or more Avis and only return the `id`
+   * const avisWithIdOnly = await prisma.avis.updateManyAndReturn({
+   *   select: { id: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -1361,14 +1368,14 @@ export interface Prisma__AvisClient<T, Null = never, ExtArgs extends runtime.Typ
  * Fields of the Avis model
  */
 export interface AvisFieldRefs {
-  readonly idAvis: Prisma.FieldRef<"Avis", 'Int'>
-  readonly noteAvis: Prisma.FieldRef<"Avis", 'Float'>
-  readonly critiqueAvis: Prisma.FieldRef<"Avis", 'String'>
-  readonly dateCreationAvis: Prisma.FieldRef<"Avis", 'DateTime'>
-  readonly dateModificationAvis: Prisma.FieldRef<"Avis", 'DateTime'>
-  readonly masqueAvis: Prisma.FieldRef<"Avis", 'Boolean'>
-  readonly membreId: Prisma.FieldRef<"Avis", 'Int'>
-  readonly filmId: Prisma.FieldRef<"Avis", 'Int'>
+  readonly id: Prisma.FieldRef<"Avis", 'Int'>
+  readonly note: Prisma.FieldRef<"Avis", 'Decimal'>
+  readonly critique: Prisma.FieldRef<"Avis", 'String'>
+  readonly dateCreation: Prisma.FieldRef<"Avis", 'DateTime'>
+  readonly dateModification: Prisma.FieldRef<"Avis", 'DateTime'>
+  readonly masque: Prisma.FieldRef<"Avis", 'Boolean'>
+  readonly idMembre: Prisma.FieldRef<"Avis", 'Int'>
+  readonly idFilm: Prisma.FieldRef<"Avis", 'Int'>
 }
     
 

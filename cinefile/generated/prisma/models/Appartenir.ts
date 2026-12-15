@@ -27,55 +27,55 @@ export type AggregateAppartenir = {
 }
 
 export type AppartenirAvgAggregateOutputType = {
-  filmId: number | null
-  genreId: number | null
+  idFilm: number | null
+  idGenre: number | null
 }
 
 export type AppartenirSumAggregateOutputType = {
-  filmId: number | null
-  genreId: number | null
+  idFilm: number | null
+  idGenre: number | null
 }
 
 export type AppartenirMinAggregateOutputType = {
-  filmId: number | null
-  genreId: number | null
+  idFilm: number | null
+  idGenre: number | null
 }
 
 export type AppartenirMaxAggregateOutputType = {
-  filmId: number | null
-  genreId: number | null
+  idFilm: number | null
+  idGenre: number | null
 }
 
 export type AppartenirCountAggregateOutputType = {
-  filmId: number
-  genreId: number
+  idFilm: number
+  idGenre: number
   _all: number
 }
 
 
 export type AppartenirAvgAggregateInputType = {
-  filmId?: true
-  genreId?: true
+  idFilm?: true
+  idGenre?: true
 }
 
 export type AppartenirSumAggregateInputType = {
-  filmId?: true
-  genreId?: true
+  idFilm?: true
+  idGenre?: true
 }
 
 export type AppartenirMinAggregateInputType = {
-  filmId?: true
-  genreId?: true
+  idFilm?: true
+  idGenre?: true
 }
 
 export type AppartenirMaxAggregateInputType = {
-  filmId?: true
-  genreId?: true
+  idFilm?: true
+  idGenre?: true
 }
 
 export type AppartenirCountAggregateInputType = {
-  filmId?: true
-  genreId?: true
+  idFilm?: true
+  idGenre?: true
   _all?: true
 }
 
@@ -166,8 +166,8 @@ export type AppartenirGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inter
 }
 
 export type AppartenirGroupByOutputType = {
-  filmId: number
-  genreId: number
+  idFilm: number
+  idGenre: number
   _count: AppartenirCountAggregateOutputType | null
   _avg: AppartenirAvgAggregateOutputType | null
   _sum: AppartenirSumAggregateOutputType | null
@@ -194,33 +194,33 @@ export type AppartenirWhereInput = {
   AND?: Prisma.AppartenirWhereInput | Prisma.AppartenirWhereInput[]
   OR?: Prisma.AppartenirWhereInput[]
   NOT?: Prisma.AppartenirWhereInput | Prisma.AppartenirWhereInput[]
-  filmId?: Prisma.IntFilter<"Appartenir"> | number
-  genreId?: Prisma.IntFilter<"Appartenir"> | number
+  idFilm?: Prisma.IntFilter<"Appartenir"> | number
+  idGenre?: Prisma.IntFilter<"Appartenir"> | number
   film?: Prisma.XOR<Prisma.FilmScalarRelationFilter, Prisma.FilmWhereInput>
   genre?: Prisma.XOR<Prisma.GenreScalarRelationFilter, Prisma.GenreWhereInput>
 }
 
 export type AppartenirOrderByWithRelationInput = {
-  filmId?: Prisma.SortOrder
-  genreId?: Prisma.SortOrder
+  idFilm?: Prisma.SortOrder
+  idGenre?: Prisma.SortOrder
   film?: Prisma.FilmOrderByWithRelationInput
   genre?: Prisma.GenreOrderByWithRelationInput
 }
 
 export type AppartenirWhereUniqueInput = Prisma.AtLeast<{
-  filmId_genreId?: Prisma.AppartenirFilmIdGenreIdCompoundUniqueInput
+  idFilm_idGenre?: Prisma.AppartenirIdFilmIdGenreCompoundUniqueInput
   AND?: Prisma.AppartenirWhereInput | Prisma.AppartenirWhereInput[]
   OR?: Prisma.AppartenirWhereInput[]
   NOT?: Prisma.AppartenirWhereInput | Prisma.AppartenirWhereInput[]
-  filmId?: Prisma.IntFilter<"Appartenir"> | number
-  genreId?: Prisma.IntFilter<"Appartenir"> | number
+  idFilm?: Prisma.IntFilter<"Appartenir"> | number
+  idGenre?: Prisma.IntFilter<"Appartenir"> | number
   film?: Prisma.XOR<Prisma.FilmScalarRelationFilter, Prisma.FilmWhereInput>
   genre?: Prisma.XOR<Prisma.GenreScalarRelationFilter, Prisma.GenreWhereInput>
-}, "filmId_genreId">
+}, "idFilm_idGenre">
 
 export type AppartenirOrderByWithAggregationInput = {
-  filmId?: Prisma.SortOrder
-  genreId?: Prisma.SortOrder
+  idFilm?: Prisma.SortOrder
+  idGenre?: Prisma.SortOrder
   _count?: Prisma.AppartenirCountOrderByAggregateInput
   _avg?: Prisma.AppartenirAvgOrderByAggregateInput
   _max?: Prisma.AppartenirMaxOrderByAggregateInput
@@ -232,8 +232,8 @@ export type AppartenirScalarWhereWithAggregatesInput = {
   AND?: Prisma.AppartenirScalarWhereWithAggregatesInput | Prisma.AppartenirScalarWhereWithAggregatesInput[]
   OR?: Prisma.AppartenirScalarWhereWithAggregatesInput[]
   NOT?: Prisma.AppartenirScalarWhereWithAggregatesInput | Prisma.AppartenirScalarWhereWithAggregatesInput[]
-  filmId?: Prisma.IntWithAggregatesFilter<"Appartenir"> | number
-  genreId?: Prisma.IntWithAggregatesFilter<"Appartenir"> | number
+  idFilm?: Prisma.IntWithAggregatesFilter<"Appartenir"> | number
+  idGenre?: Prisma.IntWithAggregatesFilter<"Appartenir"> | number
 }
 
 export type AppartenirCreateInput = {
@@ -242,8 +242,8 @@ export type AppartenirCreateInput = {
 }
 
 export type AppartenirUncheckedCreateInput = {
-  filmId: number
-  genreId: number
+  idFilm: number
+  idGenre: number
 }
 
 export type AppartenirUpdateInput = {
@@ -252,13 +252,13 @@ export type AppartenirUpdateInput = {
 }
 
 export type AppartenirUncheckedUpdateInput = {
-  filmId?: Prisma.IntFieldUpdateOperationsInput | number
-  genreId?: Prisma.IntFieldUpdateOperationsInput | number
+  idFilm?: Prisma.IntFieldUpdateOperationsInput | number
+  idGenre?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type AppartenirCreateManyInput = {
-  filmId: number
-  genreId: number
+  idFilm: number
+  idGenre: number
 }
 
 export type AppartenirUpdateManyMutationInput = {
@@ -266,8 +266,8 @@ export type AppartenirUpdateManyMutationInput = {
 }
 
 export type AppartenirUncheckedUpdateManyInput = {
-  filmId?: Prisma.IntFieldUpdateOperationsInput | number
-  genreId?: Prisma.IntFieldUpdateOperationsInput | number
+  idFilm?: Prisma.IntFieldUpdateOperationsInput | number
+  idGenre?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type AppartenirListRelationFilter = {
@@ -280,76 +280,34 @@ export type AppartenirOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type AppartenirFilmIdGenreIdCompoundUniqueInput = {
-  filmId: number
-  genreId: number
+export type AppartenirIdFilmIdGenreCompoundUniqueInput = {
+  idFilm: number
+  idGenre: number
 }
 
 export type AppartenirCountOrderByAggregateInput = {
-  filmId?: Prisma.SortOrder
-  genreId?: Prisma.SortOrder
+  idFilm?: Prisma.SortOrder
+  idGenre?: Prisma.SortOrder
 }
 
 export type AppartenirAvgOrderByAggregateInput = {
-  filmId?: Prisma.SortOrder
-  genreId?: Prisma.SortOrder
+  idFilm?: Prisma.SortOrder
+  idGenre?: Prisma.SortOrder
 }
 
 export type AppartenirMaxOrderByAggregateInput = {
-  filmId?: Prisma.SortOrder
-  genreId?: Prisma.SortOrder
+  idFilm?: Prisma.SortOrder
+  idGenre?: Prisma.SortOrder
 }
 
 export type AppartenirMinOrderByAggregateInput = {
-  filmId?: Prisma.SortOrder
-  genreId?: Prisma.SortOrder
+  idFilm?: Prisma.SortOrder
+  idGenre?: Prisma.SortOrder
 }
 
 export type AppartenirSumOrderByAggregateInput = {
-  filmId?: Prisma.SortOrder
-  genreId?: Prisma.SortOrder
-}
-
-export type AppartenirCreateNestedManyWithoutFilmInput = {
-  create?: Prisma.XOR<Prisma.AppartenirCreateWithoutFilmInput, Prisma.AppartenirUncheckedCreateWithoutFilmInput> | Prisma.AppartenirCreateWithoutFilmInput[] | Prisma.AppartenirUncheckedCreateWithoutFilmInput[]
-  connectOrCreate?: Prisma.AppartenirCreateOrConnectWithoutFilmInput | Prisma.AppartenirCreateOrConnectWithoutFilmInput[]
-  createMany?: Prisma.AppartenirCreateManyFilmInputEnvelope
-  connect?: Prisma.AppartenirWhereUniqueInput | Prisma.AppartenirWhereUniqueInput[]
-}
-
-export type AppartenirUncheckedCreateNestedManyWithoutFilmInput = {
-  create?: Prisma.XOR<Prisma.AppartenirCreateWithoutFilmInput, Prisma.AppartenirUncheckedCreateWithoutFilmInput> | Prisma.AppartenirCreateWithoutFilmInput[] | Prisma.AppartenirUncheckedCreateWithoutFilmInput[]
-  connectOrCreate?: Prisma.AppartenirCreateOrConnectWithoutFilmInput | Prisma.AppartenirCreateOrConnectWithoutFilmInput[]
-  createMany?: Prisma.AppartenirCreateManyFilmInputEnvelope
-  connect?: Prisma.AppartenirWhereUniqueInput | Prisma.AppartenirWhereUniqueInput[]
-}
-
-export type AppartenirUpdateManyWithoutFilmNestedInput = {
-  create?: Prisma.XOR<Prisma.AppartenirCreateWithoutFilmInput, Prisma.AppartenirUncheckedCreateWithoutFilmInput> | Prisma.AppartenirCreateWithoutFilmInput[] | Prisma.AppartenirUncheckedCreateWithoutFilmInput[]
-  connectOrCreate?: Prisma.AppartenirCreateOrConnectWithoutFilmInput | Prisma.AppartenirCreateOrConnectWithoutFilmInput[]
-  upsert?: Prisma.AppartenirUpsertWithWhereUniqueWithoutFilmInput | Prisma.AppartenirUpsertWithWhereUniqueWithoutFilmInput[]
-  createMany?: Prisma.AppartenirCreateManyFilmInputEnvelope
-  set?: Prisma.AppartenirWhereUniqueInput | Prisma.AppartenirWhereUniqueInput[]
-  disconnect?: Prisma.AppartenirWhereUniqueInput | Prisma.AppartenirWhereUniqueInput[]
-  delete?: Prisma.AppartenirWhereUniqueInput | Prisma.AppartenirWhereUniqueInput[]
-  connect?: Prisma.AppartenirWhereUniqueInput | Prisma.AppartenirWhereUniqueInput[]
-  update?: Prisma.AppartenirUpdateWithWhereUniqueWithoutFilmInput | Prisma.AppartenirUpdateWithWhereUniqueWithoutFilmInput[]
-  updateMany?: Prisma.AppartenirUpdateManyWithWhereWithoutFilmInput | Prisma.AppartenirUpdateManyWithWhereWithoutFilmInput[]
-  deleteMany?: Prisma.AppartenirScalarWhereInput | Prisma.AppartenirScalarWhereInput[]
-}
-
-export type AppartenirUncheckedUpdateManyWithoutFilmNestedInput = {
-  create?: Prisma.XOR<Prisma.AppartenirCreateWithoutFilmInput, Prisma.AppartenirUncheckedCreateWithoutFilmInput> | Prisma.AppartenirCreateWithoutFilmInput[] | Prisma.AppartenirUncheckedCreateWithoutFilmInput[]
-  connectOrCreate?: Prisma.AppartenirCreateOrConnectWithoutFilmInput | Prisma.AppartenirCreateOrConnectWithoutFilmInput[]
-  upsert?: Prisma.AppartenirUpsertWithWhereUniqueWithoutFilmInput | Prisma.AppartenirUpsertWithWhereUniqueWithoutFilmInput[]
-  createMany?: Prisma.AppartenirCreateManyFilmInputEnvelope
-  set?: Prisma.AppartenirWhereUniqueInput | Prisma.AppartenirWhereUniqueInput[]
-  disconnect?: Prisma.AppartenirWhereUniqueInput | Prisma.AppartenirWhereUniqueInput[]
-  delete?: Prisma.AppartenirWhereUniqueInput | Prisma.AppartenirWhereUniqueInput[]
-  connect?: Prisma.AppartenirWhereUniqueInput | Prisma.AppartenirWhereUniqueInput[]
-  update?: Prisma.AppartenirUpdateWithWhereUniqueWithoutFilmInput | Prisma.AppartenirUpdateWithWhereUniqueWithoutFilmInput[]
-  updateMany?: Prisma.AppartenirUpdateManyWithWhereWithoutFilmInput | Prisma.AppartenirUpdateManyWithWhereWithoutFilmInput[]
-  deleteMany?: Prisma.AppartenirScalarWhereInput | Prisma.AppartenirScalarWhereInput[]
+  idFilm?: Prisma.SortOrder
+  idGenre?: Prisma.SortOrder
 }
 
 export type AppartenirCreateNestedManyWithoutGenreInput = {
@@ -394,46 +352,46 @@ export type AppartenirUncheckedUpdateManyWithoutGenreNestedInput = {
   deleteMany?: Prisma.AppartenirScalarWhereInput | Prisma.AppartenirScalarWhereInput[]
 }
 
-export type AppartenirCreateWithoutFilmInput = {
-  genre: Prisma.GenreCreateNestedOneWithoutFilmsInput
+export type AppartenirCreateNestedManyWithoutFilmInput = {
+  create?: Prisma.XOR<Prisma.AppartenirCreateWithoutFilmInput, Prisma.AppartenirUncheckedCreateWithoutFilmInput> | Prisma.AppartenirCreateWithoutFilmInput[] | Prisma.AppartenirUncheckedCreateWithoutFilmInput[]
+  connectOrCreate?: Prisma.AppartenirCreateOrConnectWithoutFilmInput | Prisma.AppartenirCreateOrConnectWithoutFilmInput[]
+  createMany?: Prisma.AppartenirCreateManyFilmInputEnvelope
+  connect?: Prisma.AppartenirWhereUniqueInput | Prisma.AppartenirWhereUniqueInput[]
 }
 
-export type AppartenirUncheckedCreateWithoutFilmInput = {
-  genreId: number
+export type AppartenirUncheckedCreateNestedManyWithoutFilmInput = {
+  create?: Prisma.XOR<Prisma.AppartenirCreateWithoutFilmInput, Prisma.AppartenirUncheckedCreateWithoutFilmInput> | Prisma.AppartenirCreateWithoutFilmInput[] | Prisma.AppartenirUncheckedCreateWithoutFilmInput[]
+  connectOrCreate?: Prisma.AppartenirCreateOrConnectWithoutFilmInput | Prisma.AppartenirCreateOrConnectWithoutFilmInput[]
+  createMany?: Prisma.AppartenirCreateManyFilmInputEnvelope
+  connect?: Prisma.AppartenirWhereUniqueInput | Prisma.AppartenirWhereUniqueInput[]
 }
 
-export type AppartenirCreateOrConnectWithoutFilmInput = {
-  where: Prisma.AppartenirWhereUniqueInput
-  create: Prisma.XOR<Prisma.AppartenirCreateWithoutFilmInput, Prisma.AppartenirUncheckedCreateWithoutFilmInput>
+export type AppartenirUpdateManyWithoutFilmNestedInput = {
+  create?: Prisma.XOR<Prisma.AppartenirCreateWithoutFilmInput, Prisma.AppartenirUncheckedCreateWithoutFilmInput> | Prisma.AppartenirCreateWithoutFilmInput[] | Prisma.AppartenirUncheckedCreateWithoutFilmInput[]
+  connectOrCreate?: Prisma.AppartenirCreateOrConnectWithoutFilmInput | Prisma.AppartenirCreateOrConnectWithoutFilmInput[]
+  upsert?: Prisma.AppartenirUpsertWithWhereUniqueWithoutFilmInput | Prisma.AppartenirUpsertWithWhereUniqueWithoutFilmInput[]
+  createMany?: Prisma.AppartenirCreateManyFilmInputEnvelope
+  set?: Prisma.AppartenirWhereUniqueInput | Prisma.AppartenirWhereUniqueInput[]
+  disconnect?: Prisma.AppartenirWhereUniqueInput | Prisma.AppartenirWhereUniqueInput[]
+  delete?: Prisma.AppartenirWhereUniqueInput | Prisma.AppartenirWhereUniqueInput[]
+  connect?: Prisma.AppartenirWhereUniqueInput | Prisma.AppartenirWhereUniqueInput[]
+  update?: Prisma.AppartenirUpdateWithWhereUniqueWithoutFilmInput | Prisma.AppartenirUpdateWithWhereUniqueWithoutFilmInput[]
+  updateMany?: Prisma.AppartenirUpdateManyWithWhereWithoutFilmInput | Prisma.AppartenirUpdateManyWithWhereWithoutFilmInput[]
+  deleteMany?: Prisma.AppartenirScalarWhereInput | Prisma.AppartenirScalarWhereInput[]
 }
 
-export type AppartenirCreateManyFilmInputEnvelope = {
-  data: Prisma.AppartenirCreateManyFilmInput | Prisma.AppartenirCreateManyFilmInput[]
-  skipDuplicates?: boolean
-}
-
-export type AppartenirUpsertWithWhereUniqueWithoutFilmInput = {
-  where: Prisma.AppartenirWhereUniqueInput
-  update: Prisma.XOR<Prisma.AppartenirUpdateWithoutFilmInput, Prisma.AppartenirUncheckedUpdateWithoutFilmInput>
-  create: Prisma.XOR<Prisma.AppartenirCreateWithoutFilmInput, Prisma.AppartenirUncheckedCreateWithoutFilmInput>
-}
-
-export type AppartenirUpdateWithWhereUniqueWithoutFilmInput = {
-  where: Prisma.AppartenirWhereUniqueInput
-  data: Prisma.XOR<Prisma.AppartenirUpdateWithoutFilmInput, Prisma.AppartenirUncheckedUpdateWithoutFilmInput>
-}
-
-export type AppartenirUpdateManyWithWhereWithoutFilmInput = {
-  where: Prisma.AppartenirScalarWhereInput
-  data: Prisma.XOR<Prisma.AppartenirUpdateManyMutationInput, Prisma.AppartenirUncheckedUpdateManyWithoutFilmInput>
-}
-
-export type AppartenirScalarWhereInput = {
-  AND?: Prisma.AppartenirScalarWhereInput | Prisma.AppartenirScalarWhereInput[]
-  OR?: Prisma.AppartenirScalarWhereInput[]
-  NOT?: Prisma.AppartenirScalarWhereInput | Prisma.AppartenirScalarWhereInput[]
-  filmId?: Prisma.IntFilter<"Appartenir"> | number
-  genreId?: Prisma.IntFilter<"Appartenir"> | number
+export type AppartenirUncheckedUpdateManyWithoutFilmNestedInput = {
+  create?: Prisma.XOR<Prisma.AppartenirCreateWithoutFilmInput, Prisma.AppartenirUncheckedCreateWithoutFilmInput> | Prisma.AppartenirCreateWithoutFilmInput[] | Prisma.AppartenirUncheckedCreateWithoutFilmInput[]
+  connectOrCreate?: Prisma.AppartenirCreateOrConnectWithoutFilmInput | Prisma.AppartenirCreateOrConnectWithoutFilmInput[]
+  upsert?: Prisma.AppartenirUpsertWithWhereUniqueWithoutFilmInput | Prisma.AppartenirUpsertWithWhereUniqueWithoutFilmInput[]
+  createMany?: Prisma.AppartenirCreateManyFilmInputEnvelope
+  set?: Prisma.AppartenirWhereUniqueInput | Prisma.AppartenirWhereUniqueInput[]
+  disconnect?: Prisma.AppartenirWhereUniqueInput | Prisma.AppartenirWhereUniqueInput[]
+  delete?: Prisma.AppartenirWhereUniqueInput | Prisma.AppartenirWhereUniqueInput[]
+  connect?: Prisma.AppartenirWhereUniqueInput | Prisma.AppartenirWhereUniqueInput[]
+  update?: Prisma.AppartenirUpdateWithWhereUniqueWithoutFilmInput | Prisma.AppartenirUpdateWithWhereUniqueWithoutFilmInput[]
+  updateMany?: Prisma.AppartenirUpdateManyWithWhereWithoutFilmInput | Prisma.AppartenirUpdateManyWithWhereWithoutFilmInput[]
+  deleteMany?: Prisma.AppartenirScalarWhereInput | Prisma.AppartenirScalarWhereInput[]
 }
 
 export type AppartenirCreateWithoutGenreInput = {
@@ -441,7 +399,7 @@ export type AppartenirCreateWithoutGenreInput = {
 }
 
 export type AppartenirUncheckedCreateWithoutGenreInput = {
-  filmId: number
+  idFilm: number
 }
 
 export type AppartenirCreateOrConnectWithoutGenreInput = {
@@ -470,24 +428,50 @@ export type AppartenirUpdateManyWithWhereWithoutGenreInput = {
   data: Prisma.XOR<Prisma.AppartenirUpdateManyMutationInput, Prisma.AppartenirUncheckedUpdateManyWithoutGenreInput>
 }
 
-export type AppartenirCreateManyFilmInput = {
-  genreId: number
+export type AppartenirScalarWhereInput = {
+  AND?: Prisma.AppartenirScalarWhereInput | Prisma.AppartenirScalarWhereInput[]
+  OR?: Prisma.AppartenirScalarWhereInput[]
+  NOT?: Prisma.AppartenirScalarWhereInput | Prisma.AppartenirScalarWhereInput[]
+  idFilm?: Prisma.IntFilter<"Appartenir"> | number
+  idGenre?: Prisma.IntFilter<"Appartenir"> | number
 }
 
-export type AppartenirUpdateWithoutFilmInput = {
-  genre?: Prisma.GenreUpdateOneRequiredWithoutFilmsNestedInput
+export type AppartenirCreateWithoutFilmInput = {
+  genre: Prisma.GenreCreateNestedOneWithoutFilmsInput
 }
 
-export type AppartenirUncheckedUpdateWithoutFilmInput = {
-  genreId?: Prisma.IntFieldUpdateOperationsInput | number
+export type AppartenirUncheckedCreateWithoutFilmInput = {
+  idGenre: number
 }
 
-export type AppartenirUncheckedUpdateManyWithoutFilmInput = {
-  genreId?: Prisma.IntFieldUpdateOperationsInput | number
+export type AppartenirCreateOrConnectWithoutFilmInput = {
+  where: Prisma.AppartenirWhereUniqueInput
+  create: Prisma.XOR<Prisma.AppartenirCreateWithoutFilmInput, Prisma.AppartenirUncheckedCreateWithoutFilmInput>
+}
+
+export type AppartenirCreateManyFilmInputEnvelope = {
+  data: Prisma.AppartenirCreateManyFilmInput | Prisma.AppartenirCreateManyFilmInput[]
+  skipDuplicates?: boolean
+}
+
+export type AppartenirUpsertWithWhereUniqueWithoutFilmInput = {
+  where: Prisma.AppartenirWhereUniqueInput
+  update: Prisma.XOR<Prisma.AppartenirUpdateWithoutFilmInput, Prisma.AppartenirUncheckedUpdateWithoutFilmInput>
+  create: Prisma.XOR<Prisma.AppartenirCreateWithoutFilmInput, Prisma.AppartenirUncheckedCreateWithoutFilmInput>
+}
+
+export type AppartenirUpdateWithWhereUniqueWithoutFilmInput = {
+  where: Prisma.AppartenirWhereUniqueInput
+  data: Prisma.XOR<Prisma.AppartenirUpdateWithoutFilmInput, Prisma.AppartenirUncheckedUpdateWithoutFilmInput>
+}
+
+export type AppartenirUpdateManyWithWhereWithoutFilmInput = {
+  where: Prisma.AppartenirScalarWhereInput
+  data: Prisma.XOR<Prisma.AppartenirUpdateManyMutationInput, Prisma.AppartenirUncheckedUpdateManyWithoutFilmInput>
 }
 
 export type AppartenirCreateManyGenreInput = {
-  filmId: number
+  idFilm: number
 }
 
 export type AppartenirUpdateWithoutGenreInput = {
@@ -495,42 +479,58 @@ export type AppartenirUpdateWithoutGenreInput = {
 }
 
 export type AppartenirUncheckedUpdateWithoutGenreInput = {
-  filmId?: Prisma.IntFieldUpdateOperationsInput | number
+  idFilm?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type AppartenirUncheckedUpdateManyWithoutGenreInput = {
-  filmId?: Prisma.IntFieldUpdateOperationsInput | number
+  idFilm?: Prisma.IntFieldUpdateOperationsInput | number
+}
+
+export type AppartenirCreateManyFilmInput = {
+  idGenre: number
+}
+
+export type AppartenirUpdateWithoutFilmInput = {
+  genre?: Prisma.GenreUpdateOneRequiredWithoutFilmsNestedInput
+}
+
+export type AppartenirUncheckedUpdateWithoutFilmInput = {
+  idGenre?: Prisma.IntFieldUpdateOperationsInput | number
+}
+
+export type AppartenirUncheckedUpdateManyWithoutFilmInput = {
+  idGenre?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 
 
 export type AppartenirSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  filmId?: boolean
-  genreId?: boolean
+  idFilm?: boolean
+  idGenre?: boolean
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
   genre?: boolean | Prisma.GenreDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["appartenir"]>
 
 export type AppartenirSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  filmId?: boolean
-  genreId?: boolean
+  idFilm?: boolean
+  idGenre?: boolean
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
   genre?: boolean | Prisma.GenreDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["appartenir"]>
 
 export type AppartenirSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  filmId?: boolean
-  genreId?: boolean
+  idFilm?: boolean
+  idGenre?: boolean
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
   genre?: boolean | Prisma.GenreDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["appartenir"]>
 
 export type AppartenirSelectScalar = {
-  filmId?: boolean
-  genreId?: boolean
+  idFilm?: boolean
+  idGenre?: boolean
 }
 
-export type AppartenirOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"filmId" | "genreId", ExtArgs["result"]["appartenir"]>
+export type AppartenirOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"idFilm" | "idGenre", ExtArgs["result"]["appartenir"]>
 export type AppartenirInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
   genre?: boolean | Prisma.GenreDefaultArgs<ExtArgs>
@@ -551,8 +551,8 @@ export type $AppartenirPayload<ExtArgs extends runtime.Types.Extensions.Internal
     genre: Prisma.$GenrePayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    filmId: number
-    genreId: number
+    idFilm: number
+    idGenre: number
   }, ExtArgs["result"]["appartenir"]>
   composites: {}
 }
@@ -636,8 +636,8 @@ export interface AppartenirDelegate<ExtArgs extends runtime.Types.Extensions.Int
    * // Get first 10 Appartenirs
    * const appartenirs = await prisma.appartenir.findMany({ take: 10 })
    * 
-   * // Only select the `filmId`
-   * const appartenirWithFilmIdOnly = await prisma.appartenir.findMany({ select: { filmId: true } })
+   * // Only select the `idFilm`
+   * const appartenirWithIdFilmOnly = await prisma.appartenir.findMany({ select: { idFilm: true } })
    * 
    */
   findMany<T extends AppartenirFindManyArgs>(args?: Prisma.SelectSubset<T, AppartenirFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AppartenirPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -681,9 +681,9 @@ export interface AppartenirDelegate<ExtArgs extends runtime.Types.Extensions.Int
    *   ]
    * })
    * 
-   * // Create many Appartenirs and only return the `filmId`
-   * const appartenirWithFilmIdOnly = await prisma.appartenir.createManyAndReturn({
-   *   select: { filmId: true },
+   * // Create many Appartenirs and only return the `idFilm`
+   * const appartenirWithIdFilmOnly = await prisma.appartenir.createManyAndReturn({
+   *   select: { idFilm: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -772,9 +772,9 @@ export interface AppartenirDelegate<ExtArgs extends runtime.Types.Extensions.Int
    *   ]
    * })
    * 
-   * // Update zero or more Appartenirs and only return the `filmId`
-   * const appartenirWithFilmIdOnly = await prisma.appartenir.updateManyAndReturn({
-   *   select: { filmId: true },
+   * // Update zero or more Appartenirs and only return the `idFilm`
+   * const appartenirWithIdFilmOnly = await prisma.appartenir.updateManyAndReturn({
+   *   select: { idFilm: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -978,8 +978,8 @@ export interface Prisma__AppartenirClient<T, Null = never, ExtArgs extends runti
  * Fields of the Appartenir model
  */
 export interface AppartenirFieldRefs {
-  readonly filmId: Prisma.FieldRef<"Appartenir", 'Int'>
-  readonly genreId: Prisma.FieldRef<"Appartenir", 'Int'>
+  readonly idFilm: Prisma.FieldRef<"Appartenir", 'Int'>
+  readonly idGenre: Prisma.FieldRef<"Appartenir", 'Int'>
 }
     
 

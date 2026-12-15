@@ -27,60 +27,60 @@ export type AggregateEtreDisponible = {
 }
 
 export type EtreDisponibleAvgAggregateOutputType = {
-  filmId: number | null
-  plateformeId: number | null
+  idFilm: number | null
+  idPlateforme: number | null
 }
 
 export type EtreDisponibleSumAggregateOutputType = {
-  filmId: number | null
-  plateformeId: number | null
+  idFilm: number | null
+  idPlateforme: number | null
 }
 
 export type EtreDisponibleMinAggregateOutputType = {
-  filmId: number | null
-  plateformeId: number | null
-  typeOffre: string | null
+  idFilm: number | null
+  idPlateforme: number | null
+  typeOffre: $Enums.TypeOffre | null
 }
 
 export type EtreDisponibleMaxAggregateOutputType = {
-  filmId: number | null
-  plateformeId: number | null
-  typeOffre: string | null
+  idFilm: number | null
+  idPlateforme: number | null
+  typeOffre: $Enums.TypeOffre | null
 }
 
 export type EtreDisponibleCountAggregateOutputType = {
-  filmId: number
-  plateformeId: number
+  idFilm: number
+  idPlateforme: number
   typeOffre: number
   _all: number
 }
 
 
 export type EtreDisponibleAvgAggregateInputType = {
-  filmId?: true
-  plateformeId?: true
+  idFilm?: true
+  idPlateforme?: true
 }
 
 export type EtreDisponibleSumAggregateInputType = {
-  filmId?: true
-  plateformeId?: true
+  idFilm?: true
+  idPlateforme?: true
 }
 
 export type EtreDisponibleMinAggregateInputType = {
-  filmId?: true
-  plateformeId?: true
+  idFilm?: true
+  idPlateforme?: true
   typeOffre?: true
 }
 
 export type EtreDisponibleMaxAggregateInputType = {
-  filmId?: true
-  plateformeId?: true
+  idFilm?: true
+  idPlateforme?: true
   typeOffre?: true
 }
 
 export type EtreDisponibleCountAggregateInputType = {
-  filmId?: true
-  plateformeId?: true
+  idFilm?: true
+  idPlateforme?: true
   typeOffre?: true
   _all?: true
 }
@@ -172,9 +172,9 @@ export type EtreDisponibleGroupByArgs<ExtArgs extends runtime.Types.Extensions.I
 }
 
 export type EtreDisponibleGroupByOutputType = {
-  filmId: number
-  plateformeId: number
-  typeOffre: string
+  idFilm: number
+  idPlateforme: number
+  typeOffre: $Enums.TypeOffre
   _count: EtreDisponibleCountAggregateOutputType | null
   _avg: EtreDisponibleAvgAggregateOutputType | null
   _sum: EtreDisponibleSumAggregateOutputType | null
@@ -201,36 +201,36 @@ export type EtreDisponibleWhereInput = {
   AND?: Prisma.EtreDisponibleWhereInput | Prisma.EtreDisponibleWhereInput[]
   OR?: Prisma.EtreDisponibleWhereInput[]
   NOT?: Prisma.EtreDisponibleWhereInput | Prisma.EtreDisponibleWhereInput[]
-  filmId?: Prisma.IntFilter<"EtreDisponible"> | number
-  plateformeId?: Prisma.IntFilter<"EtreDisponible"> | number
-  typeOffre?: Prisma.StringFilter<"EtreDisponible"> | string
+  idFilm?: Prisma.IntFilter<"EtreDisponible"> | number
+  idPlateforme?: Prisma.IntFilter<"EtreDisponible"> | number
+  typeOffre?: Prisma.EnumTypeOffreFilter<"EtreDisponible"> | $Enums.TypeOffre
   film?: Prisma.XOR<Prisma.FilmScalarRelationFilter, Prisma.FilmWhereInput>
   plateforme?: Prisma.XOR<Prisma.PlateformeScalarRelationFilter, Prisma.PlateformeWhereInput>
 }
 
 export type EtreDisponibleOrderByWithRelationInput = {
-  filmId?: Prisma.SortOrder
-  plateformeId?: Prisma.SortOrder
+  idFilm?: Prisma.SortOrder
+  idPlateforme?: Prisma.SortOrder
   typeOffre?: Prisma.SortOrder
   film?: Prisma.FilmOrderByWithRelationInput
   plateforme?: Prisma.PlateformeOrderByWithRelationInput
 }
 
 export type EtreDisponibleWhereUniqueInput = Prisma.AtLeast<{
-  filmId_plateformeId_typeOffre?: Prisma.EtreDisponibleFilmIdPlateformeIdTypeOffreCompoundUniqueInput
+  idFilm_idPlateforme_typeOffre?: Prisma.EtreDisponibleIdFilmIdPlateformeTypeOffreCompoundUniqueInput
   AND?: Prisma.EtreDisponibleWhereInput | Prisma.EtreDisponibleWhereInput[]
   OR?: Prisma.EtreDisponibleWhereInput[]
   NOT?: Prisma.EtreDisponibleWhereInput | Prisma.EtreDisponibleWhereInput[]
-  filmId?: Prisma.IntFilter<"EtreDisponible"> | number
-  plateformeId?: Prisma.IntFilter<"EtreDisponible"> | number
-  typeOffre?: Prisma.StringFilter<"EtreDisponible"> | string
+  idFilm?: Prisma.IntFilter<"EtreDisponible"> | number
+  idPlateforme?: Prisma.IntFilter<"EtreDisponible"> | number
+  typeOffre?: Prisma.EnumTypeOffreFilter<"EtreDisponible"> | $Enums.TypeOffre
   film?: Prisma.XOR<Prisma.FilmScalarRelationFilter, Prisma.FilmWhereInput>
   plateforme?: Prisma.XOR<Prisma.PlateformeScalarRelationFilter, Prisma.PlateformeWhereInput>
-}, "filmId_plateformeId_typeOffre">
+}, "idFilm_idPlateforme_typeOffre">
 
 export type EtreDisponibleOrderByWithAggregationInput = {
-  filmId?: Prisma.SortOrder
-  plateformeId?: Prisma.SortOrder
+  idFilm?: Prisma.SortOrder
+  idPlateforme?: Prisma.SortOrder
   typeOffre?: Prisma.SortOrder
   _count?: Prisma.EtreDisponibleCountOrderByAggregateInput
   _avg?: Prisma.EtreDisponibleAvgOrderByAggregateInput
@@ -243,49 +243,49 @@ export type EtreDisponibleScalarWhereWithAggregatesInput = {
   AND?: Prisma.EtreDisponibleScalarWhereWithAggregatesInput | Prisma.EtreDisponibleScalarWhereWithAggregatesInput[]
   OR?: Prisma.EtreDisponibleScalarWhereWithAggregatesInput[]
   NOT?: Prisma.EtreDisponibleScalarWhereWithAggregatesInput | Prisma.EtreDisponibleScalarWhereWithAggregatesInput[]
-  filmId?: Prisma.IntWithAggregatesFilter<"EtreDisponible"> | number
-  plateformeId?: Prisma.IntWithAggregatesFilter<"EtreDisponible"> | number
-  typeOffre?: Prisma.StringWithAggregatesFilter<"EtreDisponible"> | string
+  idFilm?: Prisma.IntWithAggregatesFilter<"EtreDisponible"> | number
+  idPlateforme?: Prisma.IntWithAggregatesFilter<"EtreDisponible"> | number
+  typeOffre?: Prisma.EnumTypeOffreWithAggregatesFilter<"EtreDisponible"> | $Enums.TypeOffre
 }
 
 export type EtreDisponibleCreateInput = {
-  typeOffre: string
+  typeOffre: $Enums.TypeOffre
   film: Prisma.FilmCreateNestedOneWithoutDisponibilitesInput
   plateforme: Prisma.PlateformeCreateNestedOneWithoutDisponibilitesInput
 }
 
 export type EtreDisponibleUncheckedCreateInput = {
-  filmId: number
-  plateformeId: number
-  typeOffre: string
+  idFilm: number
+  idPlateforme: number
+  typeOffre: $Enums.TypeOffre
 }
 
 export type EtreDisponibleUpdateInput = {
-  typeOffre?: Prisma.StringFieldUpdateOperationsInput | string
+  typeOffre?: Prisma.EnumTypeOffreFieldUpdateOperationsInput | $Enums.TypeOffre
   film?: Prisma.FilmUpdateOneRequiredWithoutDisponibilitesNestedInput
   plateforme?: Prisma.PlateformeUpdateOneRequiredWithoutDisponibilitesNestedInput
 }
 
 export type EtreDisponibleUncheckedUpdateInput = {
-  filmId?: Prisma.IntFieldUpdateOperationsInput | number
-  plateformeId?: Prisma.IntFieldUpdateOperationsInput | number
-  typeOffre?: Prisma.StringFieldUpdateOperationsInput | string
+  idFilm?: Prisma.IntFieldUpdateOperationsInput | number
+  idPlateforme?: Prisma.IntFieldUpdateOperationsInput | number
+  typeOffre?: Prisma.EnumTypeOffreFieldUpdateOperationsInput | $Enums.TypeOffre
 }
 
 export type EtreDisponibleCreateManyInput = {
-  filmId: number
-  plateformeId: number
-  typeOffre: string
+  idFilm: number
+  idPlateforme: number
+  typeOffre: $Enums.TypeOffre
 }
 
 export type EtreDisponibleUpdateManyMutationInput = {
-  typeOffre?: Prisma.StringFieldUpdateOperationsInput | string
+  typeOffre?: Prisma.EnumTypeOffreFieldUpdateOperationsInput | $Enums.TypeOffre
 }
 
 export type EtreDisponibleUncheckedUpdateManyInput = {
-  filmId?: Prisma.IntFieldUpdateOperationsInput | number
-  plateformeId?: Prisma.IntFieldUpdateOperationsInput | number
-  typeOffre?: Prisma.StringFieldUpdateOperationsInput | string
+  idFilm?: Prisma.IntFieldUpdateOperationsInput | number
+  idPlateforme?: Prisma.IntFieldUpdateOperationsInput | number
+  typeOffre?: Prisma.EnumTypeOffreFieldUpdateOperationsInput | $Enums.TypeOffre
 }
 
 export type EtreDisponibleListRelationFilter = {
@@ -298,80 +298,38 @@ export type EtreDisponibleOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type EtreDisponibleFilmIdPlateformeIdTypeOffreCompoundUniqueInput = {
-  filmId: number
-  plateformeId: number
-  typeOffre: string
+export type EtreDisponibleIdFilmIdPlateformeTypeOffreCompoundUniqueInput = {
+  idFilm: number
+  idPlateforme: number
+  typeOffre: $Enums.TypeOffre
 }
 
 export type EtreDisponibleCountOrderByAggregateInput = {
-  filmId?: Prisma.SortOrder
-  plateformeId?: Prisma.SortOrder
+  idFilm?: Prisma.SortOrder
+  idPlateforme?: Prisma.SortOrder
   typeOffre?: Prisma.SortOrder
 }
 
 export type EtreDisponibleAvgOrderByAggregateInput = {
-  filmId?: Prisma.SortOrder
-  plateformeId?: Prisma.SortOrder
+  idFilm?: Prisma.SortOrder
+  idPlateforme?: Prisma.SortOrder
 }
 
 export type EtreDisponibleMaxOrderByAggregateInput = {
-  filmId?: Prisma.SortOrder
-  plateformeId?: Prisma.SortOrder
+  idFilm?: Prisma.SortOrder
+  idPlateforme?: Prisma.SortOrder
   typeOffre?: Prisma.SortOrder
 }
 
 export type EtreDisponibleMinOrderByAggregateInput = {
-  filmId?: Prisma.SortOrder
-  plateformeId?: Prisma.SortOrder
+  idFilm?: Prisma.SortOrder
+  idPlateforme?: Prisma.SortOrder
   typeOffre?: Prisma.SortOrder
 }
 
 export type EtreDisponibleSumOrderByAggregateInput = {
-  filmId?: Prisma.SortOrder
-  plateformeId?: Prisma.SortOrder
-}
-
-export type EtreDisponibleCreateNestedManyWithoutFilmInput = {
-  create?: Prisma.XOR<Prisma.EtreDisponibleCreateWithoutFilmInput, Prisma.EtreDisponibleUncheckedCreateWithoutFilmInput> | Prisma.EtreDisponibleCreateWithoutFilmInput[] | Prisma.EtreDisponibleUncheckedCreateWithoutFilmInput[]
-  connectOrCreate?: Prisma.EtreDisponibleCreateOrConnectWithoutFilmInput | Prisma.EtreDisponibleCreateOrConnectWithoutFilmInput[]
-  createMany?: Prisma.EtreDisponibleCreateManyFilmInputEnvelope
-  connect?: Prisma.EtreDisponibleWhereUniqueInput | Prisma.EtreDisponibleWhereUniqueInput[]
-}
-
-export type EtreDisponibleUncheckedCreateNestedManyWithoutFilmInput = {
-  create?: Prisma.XOR<Prisma.EtreDisponibleCreateWithoutFilmInput, Prisma.EtreDisponibleUncheckedCreateWithoutFilmInput> | Prisma.EtreDisponibleCreateWithoutFilmInput[] | Prisma.EtreDisponibleUncheckedCreateWithoutFilmInput[]
-  connectOrCreate?: Prisma.EtreDisponibleCreateOrConnectWithoutFilmInput | Prisma.EtreDisponibleCreateOrConnectWithoutFilmInput[]
-  createMany?: Prisma.EtreDisponibleCreateManyFilmInputEnvelope
-  connect?: Prisma.EtreDisponibleWhereUniqueInput | Prisma.EtreDisponibleWhereUniqueInput[]
-}
-
-export type EtreDisponibleUpdateManyWithoutFilmNestedInput = {
-  create?: Prisma.XOR<Prisma.EtreDisponibleCreateWithoutFilmInput, Prisma.EtreDisponibleUncheckedCreateWithoutFilmInput> | Prisma.EtreDisponibleCreateWithoutFilmInput[] | Prisma.EtreDisponibleUncheckedCreateWithoutFilmInput[]
-  connectOrCreate?: Prisma.EtreDisponibleCreateOrConnectWithoutFilmInput | Prisma.EtreDisponibleCreateOrConnectWithoutFilmInput[]
-  upsert?: Prisma.EtreDisponibleUpsertWithWhereUniqueWithoutFilmInput | Prisma.EtreDisponibleUpsertWithWhereUniqueWithoutFilmInput[]
-  createMany?: Prisma.EtreDisponibleCreateManyFilmInputEnvelope
-  set?: Prisma.EtreDisponibleWhereUniqueInput | Prisma.EtreDisponibleWhereUniqueInput[]
-  disconnect?: Prisma.EtreDisponibleWhereUniqueInput | Prisma.EtreDisponibleWhereUniqueInput[]
-  delete?: Prisma.EtreDisponibleWhereUniqueInput | Prisma.EtreDisponibleWhereUniqueInput[]
-  connect?: Prisma.EtreDisponibleWhereUniqueInput | Prisma.EtreDisponibleWhereUniqueInput[]
-  update?: Prisma.EtreDisponibleUpdateWithWhereUniqueWithoutFilmInput | Prisma.EtreDisponibleUpdateWithWhereUniqueWithoutFilmInput[]
-  updateMany?: Prisma.EtreDisponibleUpdateManyWithWhereWithoutFilmInput | Prisma.EtreDisponibleUpdateManyWithWhereWithoutFilmInput[]
-  deleteMany?: Prisma.EtreDisponibleScalarWhereInput | Prisma.EtreDisponibleScalarWhereInput[]
-}
-
-export type EtreDisponibleUncheckedUpdateManyWithoutFilmNestedInput = {
-  create?: Prisma.XOR<Prisma.EtreDisponibleCreateWithoutFilmInput, Prisma.EtreDisponibleUncheckedCreateWithoutFilmInput> | Prisma.EtreDisponibleCreateWithoutFilmInput[] | Prisma.EtreDisponibleUncheckedCreateWithoutFilmInput[]
-  connectOrCreate?: Prisma.EtreDisponibleCreateOrConnectWithoutFilmInput | Prisma.EtreDisponibleCreateOrConnectWithoutFilmInput[]
-  upsert?: Prisma.EtreDisponibleUpsertWithWhereUniqueWithoutFilmInput | Prisma.EtreDisponibleUpsertWithWhereUniqueWithoutFilmInput[]
-  createMany?: Prisma.EtreDisponibleCreateManyFilmInputEnvelope
-  set?: Prisma.EtreDisponibleWhereUniqueInput | Prisma.EtreDisponibleWhereUniqueInput[]
-  disconnect?: Prisma.EtreDisponibleWhereUniqueInput | Prisma.EtreDisponibleWhereUniqueInput[]
-  delete?: Prisma.EtreDisponibleWhereUniqueInput | Prisma.EtreDisponibleWhereUniqueInput[]
-  connect?: Prisma.EtreDisponibleWhereUniqueInput | Prisma.EtreDisponibleWhereUniqueInput[]
-  update?: Prisma.EtreDisponibleUpdateWithWhereUniqueWithoutFilmInput | Prisma.EtreDisponibleUpdateWithWhereUniqueWithoutFilmInput[]
-  updateMany?: Prisma.EtreDisponibleUpdateManyWithWhereWithoutFilmInput | Prisma.EtreDisponibleUpdateManyWithWhereWithoutFilmInput[]
-  deleteMany?: Prisma.EtreDisponibleScalarWhereInput | Prisma.EtreDisponibleScalarWhereInput[]
+  idFilm?: Prisma.SortOrder
+  idPlateforme?: Prisma.SortOrder
 }
 
 export type EtreDisponibleCreateNestedManyWithoutPlateformeInput = {
@@ -416,59 +374,60 @@ export type EtreDisponibleUncheckedUpdateManyWithoutPlateformeNestedInput = {
   deleteMany?: Prisma.EtreDisponibleScalarWhereInput | Prisma.EtreDisponibleScalarWhereInput[]
 }
 
-export type EtreDisponibleCreateWithoutFilmInput = {
-  typeOffre: string
-  plateforme: Prisma.PlateformeCreateNestedOneWithoutDisponibilitesInput
+export type EtreDisponibleCreateNestedManyWithoutFilmInput = {
+  create?: Prisma.XOR<Prisma.EtreDisponibleCreateWithoutFilmInput, Prisma.EtreDisponibleUncheckedCreateWithoutFilmInput> | Prisma.EtreDisponibleCreateWithoutFilmInput[] | Prisma.EtreDisponibleUncheckedCreateWithoutFilmInput[]
+  connectOrCreate?: Prisma.EtreDisponibleCreateOrConnectWithoutFilmInput | Prisma.EtreDisponibleCreateOrConnectWithoutFilmInput[]
+  createMany?: Prisma.EtreDisponibleCreateManyFilmInputEnvelope
+  connect?: Prisma.EtreDisponibleWhereUniqueInput | Prisma.EtreDisponibleWhereUniqueInput[]
 }
 
-export type EtreDisponibleUncheckedCreateWithoutFilmInput = {
-  plateformeId: number
-  typeOffre: string
+export type EtreDisponibleUncheckedCreateNestedManyWithoutFilmInput = {
+  create?: Prisma.XOR<Prisma.EtreDisponibleCreateWithoutFilmInput, Prisma.EtreDisponibleUncheckedCreateWithoutFilmInput> | Prisma.EtreDisponibleCreateWithoutFilmInput[] | Prisma.EtreDisponibleUncheckedCreateWithoutFilmInput[]
+  connectOrCreate?: Prisma.EtreDisponibleCreateOrConnectWithoutFilmInput | Prisma.EtreDisponibleCreateOrConnectWithoutFilmInput[]
+  createMany?: Prisma.EtreDisponibleCreateManyFilmInputEnvelope
+  connect?: Prisma.EtreDisponibleWhereUniqueInput | Prisma.EtreDisponibleWhereUniqueInput[]
 }
 
-export type EtreDisponibleCreateOrConnectWithoutFilmInput = {
-  where: Prisma.EtreDisponibleWhereUniqueInput
-  create: Prisma.XOR<Prisma.EtreDisponibleCreateWithoutFilmInput, Prisma.EtreDisponibleUncheckedCreateWithoutFilmInput>
+export type EtreDisponibleUpdateManyWithoutFilmNestedInput = {
+  create?: Prisma.XOR<Prisma.EtreDisponibleCreateWithoutFilmInput, Prisma.EtreDisponibleUncheckedCreateWithoutFilmInput> | Prisma.EtreDisponibleCreateWithoutFilmInput[] | Prisma.EtreDisponibleUncheckedCreateWithoutFilmInput[]
+  connectOrCreate?: Prisma.EtreDisponibleCreateOrConnectWithoutFilmInput | Prisma.EtreDisponibleCreateOrConnectWithoutFilmInput[]
+  upsert?: Prisma.EtreDisponibleUpsertWithWhereUniqueWithoutFilmInput | Prisma.EtreDisponibleUpsertWithWhereUniqueWithoutFilmInput[]
+  createMany?: Prisma.EtreDisponibleCreateManyFilmInputEnvelope
+  set?: Prisma.EtreDisponibleWhereUniqueInput | Prisma.EtreDisponibleWhereUniqueInput[]
+  disconnect?: Prisma.EtreDisponibleWhereUniqueInput | Prisma.EtreDisponibleWhereUniqueInput[]
+  delete?: Prisma.EtreDisponibleWhereUniqueInput | Prisma.EtreDisponibleWhereUniqueInput[]
+  connect?: Prisma.EtreDisponibleWhereUniqueInput | Prisma.EtreDisponibleWhereUniqueInput[]
+  update?: Prisma.EtreDisponibleUpdateWithWhereUniqueWithoutFilmInput | Prisma.EtreDisponibleUpdateWithWhereUniqueWithoutFilmInput[]
+  updateMany?: Prisma.EtreDisponibleUpdateManyWithWhereWithoutFilmInput | Prisma.EtreDisponibleUpdateManyWithWhereWithoutFilmInput[]
+  deleteMany?: Prisma.EtreDisponibleScalarWhereInput | Prisma.EtreDisponibleScalarWhereInput[]
 }
 
-export type EtreDisponibleCreateManyFilmInputEnvelope = {
-  data: Prisma.EtreDisponibleCreateManyFilmInput | Prisma.EtreDisponibleCreateManyFilmInput[]
-  skipDuplicates?: boolean
+export type EtreDisponibleUncheckedUpdateManyWithoutFilmNestedInput = {
+  create?: Prisma.XOR<Prisma.EtreDisponibleCreateWithoutFilmInput, Prisma.EtreDisponibleUncheckedCreateWithoutFilmInput> | Prisma.EtreDisponibleCreateWithoutFilmInput[] | Prisma.EtreDisponibleUncheckedCreateWithoutFilmInput[]
+  connectOrCreate?: Prisma.EtreDisponibleCreateOrConnectWithoutFilmInput | Prisma.EtreDisponibleCreateOrConnectWithoutFilmInput[]
+  upsert?: Prisma.EtreDisponibleUpsertWithWhereUniqueWithoutFilmInput | Prisma.EtreDisponibleUpsertWithWhereUniqueWithoutFilmInput[]
+  createMany?: Prisma.EtreDisponibleCreateManyFilmInputEnvelope
+  set?: Prisma.EtreDisponibleWhereUniqueInput | Prisma.EtreDisponibleWhereUniqueInput[]
+  disconnect?: Prisma.EtreDisponibleWhereUniqueInput | Prisma.EtreDisponibleWhereUniqueInput[]
+  delete?: Prisma.EtreDisponibleWhereUniqueInput | Prisma.EtreDisponibleWhereUniqueInput[]
+  connect?: Prisma.EtreDisponibleWhereUniqueInput | Prisma.EtreDisponibleWhereUniqueInput[]
+  update?: Prisma.EtreDisponibleUpdateWithWhereUniqueWithoutFilmInput | Prisma.EtreDisponibleUpdateWithWhereUniqueWithoutFilmInput[]
+  updateMany?: Prisma.EtreDisponibleUpdateManyWithWhereWithoutFilmInput | Prisma.EtreDisponibleUpdateManyWithWhereWithoutFilmInput[]
+  deleteMany?: Prisma.EtreDisponibleScalarWhereInput | Prisma.EtreDisponibleScalarWhereInput[]
 }
 
-export type EtreDisponibleUpsertWithWhereUniqueWithoutFilmInput = {
-  where: Prisma.EtreDisponibleWhereUniqueInput
-  update: Prisma.XOR<Prisma.EtreDisponibleUpdateWithoutFilmInput, Prisma.EtreDisponibleUncheckedUpdateWithoutFilmInput>
-  create: Prisma.XOR<Prisma.EtreDisponibleCreateWithoutFilmInput, Prisma.EtreDisponibleUncheckedCreateWithoutFilmInput>
-}
-
-export type EtreDisponibleUpdateWithWhereUniqueWithoutFilmInput = {
-  where: Prisma.EtreDisponibleWhereUniqueInput
-  data: Prisma.XOR<Prisma.EtreDisponibleUpdateWithoutFilmInput, Prisma.EtreDisponibleUncheckedUpdateWithoutFilmInput>
-}
-
-export type EtreDisponibleUpdateManyWithWhereWithoutFilmInput = {
-  where: Prisma.EtreDisponibleScalarWhereInput
-  data: Prisma.XOR<Prisma.EtreDisponibleUpdateManyMutationInput, Prisma.EtreDisponibleUncheckedUpdateManyWithoutFilmInput>
-}
-
-export type EtreDisponibleScalarWhereInput = {
-  AND?: Prisma.EtreDisponibleScalarWhereInput | Prisma.EtreDisponibleScalarWhereInput[]
-  OR?: Prisma.EtreDisponibleScalarWhereInput[]
-  NOT?: Prisma.EtreDisponibleScalarWhereInput | Prisma.EtreDisponibleScalarWhereInput[]
-  filmId?: Prisma.IntFilter<"EtreDisponible"> | number
-  plateformeId?: Prisma.IntFilter<"EtreDisponible"> | number
-  typeOffre?: Prisma.StringFilter<"EtreDisponible"> | string
+export type EnumTypeOffreFieldUpdateOperationsInput = {
+  set?: $Enums.TypeOffre
 }
 
 export type EtreDisponibleCreateWithoutPlateformeInput = {
-  typeOffre: string
+  typeOffre: $Enums.TypeOffre
   film: Prisma.FilmCreateNestedOneWithoutDisponibilitesInput
 }
 
 export type EtreDisponibleUncheckedCreateWithoutPlateformeInput = {
-  filmId: number
-  typeOffre: string
+  idFilm: number
+  typeOffre: $Enums.TypeOffre
 }
 
 export type EtreDisponibleCreateOrConnectWithoutPlateformeInput = {
@@ -497,79 +456,124 @@ export type EtreDisponibleUpdateManyWithWhereWithoutPlateformeInput = {
   data: Prisma.XOR<Prisma.EtreDisponibleUpdateManyMutationInput, Prisma.EtreDisponibleUncheckedUpdateManyWithoutPlateformeInput>
 }
 
-export type EtreDisponibleCreateManyFilmInput = {
-  plateformeId: number
-  typeOffre: string
+export type EtreDisponibleScalarWhereInput = {
+  AND?: Prisma.EtreDisponibleScalarWhereInput | Prisma.EtreDisponibleScalarWhereInput[]
+  OR?: Prisma.EtreDisponibleScalarWhereInput[]
+  NOT?: Prisma.EtreDisponibleScalarWhereInput | Prisma.EtreDisponibleScalarWhereInput[]
+  idFilm?: Prisma.IntFilter<"EtreDisponible"> | number
+  idPlateforme?: Prisma.IntFilter<"EtreDisponible"> | number
+  typeOffre?: Prisma.EnumTypeOffreFilter<"EtreDisponible"> | $Enums.TypeOffre
 }
 
-export type EtreDisponibleUpdateWithoutFilmInput = {
-  typeOffre?: Prisma.StringFieldUpdateOperationsInput | string
-  plateforme?: Prisma.PlateformeUpdateOneRequiredWithoutDisponibilitesNestedInput
+export type EtreDisponibleCreateWithoutFilmInput = {
+  typeOffre: $Enums.TypeOffre
+  plateforme: Prisma.PlateformeCreateNestedOneWithoutDisponibilitesInput
 }
 
-export type EtreDisponibleUncheckedUpdateWithoutFilmInput = {
-  plateformeId?: Prisma.IntFieldUpdateOperationsInput | number
-  typeOffre?: Prisma.StringFieldUpdateOperationsInput | string
+export type EtreDisponibleUncheckedCreateWithoutFilmInput = {
+  idPlateforme: number
+  typeOffre: $Enums.TypeOffre
 }
 
-export type EtreDisponibleUncheckedUpdateManyWithoutFilmInput = {
-  plateformeId?: Prisma.IntFieldUpdateOperationsInput | number
-  typeOffre?: Prisma.StringFieldUpdateOperationsInput | string
+export type EtreDisponibleCreateOrConnectWithoutFilmInput = {
+  where: Prisma.EtreDisponibleWhereUniqueInput
+  create: Prisma.XOR<Prisma.EtreDisponibleCreateWithoutFilmInput, Prisma.EtreDisponibleUncheckedCreateWithoutFilmInput>
+}
+
+export type EtreDisponibleCreateManyFilmInputEnvelope = {
+  data: Prisma.EtreDisponibleCreateManyFilmInput | Prisma.EtreDisponibleCreateManyFilmInput[]
+  skipDuplicates?: boolean
+}
+
+export type EtreDisponibleUpsertWithWhereUniqueWithoutFilmInput = {
+  where: Prisma.EtreDisponibleWhereUniqueInput
+  update: Prisma.XOR<Prisma.EtreDisponibleUpdateWithoutFilmInput, Prisma.EtreDisponibleUncheckedUpdateWithoutFilmInput>
+  create: Prisma.XOR<Prisma.EtreDisponibleCreateWithoutFilmInput, Prisma.EtreDisponibleUncheckedCreateWithoutFilmInput>
+}
+
+export type EtreDisponibleUpdateWithWhereUniqueWithoutFilmInput = {
+  where: Prisma.EtreDisponibleWhereUniqueInput
+  data: Prisma.XOR<Prisma.EtreDisponibleUpdateWithoutFilmInput, Prisma.EtreDisponibleUncheckedUpdateWithoutFilmInput>
+}
+
+export type EtreDisponibleUpdateManyWithWhereWithoutFilmInput = {
+  where: Prisma.EtreDisponibleScalarWhereInput
+  data: Prisma.XOR<Prisma.EtreDisponibleUpdateManyMutationInput, Prisma.EtreDisponibleUncheckedUpdateManyWithoutFilmInput>
 }
 
 export type EtreDisponibleCreateManyPlateformeInput = {
-  filmId: number
-  typeOffre: string
+  idFilm: number
+  typeOffre: $Enums.TypeOffre
 }
 
 export type EtreDisponibleUpdateWithoutPlateformeInput = {
-  typeOffre?: Prisma.StringFieldUpdateOperationsInput | string
+  typeOffre?: Prisma.EnumTypeOffreFieldUpdateOperationsInput | $Enums.TypeOffre
   film?: Prisma.FilmUpdateOneRequiredWithoutDisponibilitesNestedInput
 }
 
 export type EtreDisponibleUncheckedUpdateWithoutPlateformeInput = {
-  filmId?: Prisma.IntFieldUpdateOperationsInput | number
-  typeOffre?: Prisma.StringFieldUpdateOperationsInput | string
+  idFilm?: Prisma.IntFieldUpdateOperationsInput | number
+  typeOffre?: Prisma.EnumTypeOffreFieldUpdateOperationsInput | $Enums.TypeOffre
 }
 
 export type EtreDisponibleUncheckedUpdateManyWithoutPlateformeInput = {
-  filmId?: Prisma.IntFieldUpdateOperationsInput | number
-  typeOffre?: Prisma.StringFieldUpdateOperationsInput | string
+  idFilm?: Prisma.IntFieldUpdateOperationsInput | number
+  typeOffre?: Prisma.EnumTypeOffreFieldUpdateOperationsInput | $Enums.TypeOffre
+}
+
+export type EtreDisponibleCreateManyFilmInput = {
+  idPlateforme: number
+  typeOffre: $Enums.TypeOffre
+}
+
+export type EtreDisponibleUpdateWithoutFilmInput = {
+  typeOffre?: Prisma.EnumTypeOffreFieldUpdateOperationsInput | $Enums.TypeOffre
+  plateforme?: Prisma.PlateformeUpdateOneRequiredWithoutDisponibilitesNestedInput
+}
+
+export type EtreDisponibleUncheckedUpdateWithoutFilmInput = {
+  idPlateforme?: Prisma.IntFieldUpdateOperationsInput | number
+  typeOffre?: Prisma.EnumTypeOffreFieldUpdateOperationsInput | $Enums.TypeOffre
+}
+
+export type EtreDisponibleUncheckedUpdateManyWithoutFilmInput = {
+  idPlateforme?: Prisma.IntFieldUpdateOperationsInput | number
+  typeOffre?: Prisma.EnumTypeOffreFieldUpdateOperationsInput | $Enums.TypeOffre
 }
 
 
 
 export type EtreDisponibleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  filmId?: boolean
-  plateformeId?: boolean
+  idFilm?: boolean
+  idPlateforme?: boolean
   typeOffre?: boolean
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
   plateforme?: boolean | Prisma.PlateformeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["etreDisponible"]>
 
 export type EtreDisponibleSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  filmId?: boolean
-  plateformeId?: boolean
+  idFilm?: boolean
+  idPlateforme?: boolean
   typeOffre?: boolean
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
   plateforme?: boolean | Prisma.PlateformeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["etreDisponible"]>
 
 export type EtreDisponibleSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  filmId?: boolean
-  plateformeId?: boolean
+  idFilm?: boolean
+  idPlateforme?: boolean
   typeOffre?: boolean
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
   plateforme?: boolean | Prisma.PlateformeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["etreDisponible"]>
 
 export type EtreDisponibleSelectScalar = {
-  filmId?: boolean
-  plateformeId?: boolean
+  idFilm?: boolean
+  idPlateforme?: boolean
   typeOffre?: boolean
 }
 
-export type EtreDisponibleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"filmId" | "plateformeId" | "typeOffre", ExtArgs["result"]["etreDisponible"]>
+export type EtreDisponibleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"idFilm" | "idPlateforme" | "typeOffre", ExtArgs["result"]["etreDisponible"]>
 export type EtreDisponibleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
   plateforme?: boolean | Prisma.PlateformeDefaultArgs<ExtArgs>
@@ -590,9 +594,9 @@ export type $EtreDisponiblePayload<ExtArgs extends runtime.Types.Extensions.Inte
     plateforme: Prisma.$PlateformePayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    filmId: number
-    plateformeId: number
-    typeOffre: string
+    idFilm: number
+    idPlateforme: number
+    typeOffre: $Enums.TypeOffre
   }, ExtArgs["result"]["etreDisponible"]>
   composites: {}
 }
@@ -676,8 +680,8 @@ export interface EtreDisponibleDelegate<ExtArgs extends runtime.Types.Extensions
    * // Get first 10 EtreDisponibles
    * const etreDisponibles = await prisma.etreDisponible.findMany({ take: 10 })
    * 
-   * // Only select the `filmId`
-   * const etreDisponibleWithFilmIdOnly = await prisma.etreDisponible.findMany({ select: { filmId: true } })
+   * // Only select the `idFilm`
+   * const etreDisponibleWithIdFilmOnly = await prisma.etreDisponible.findMany({ select: { idFilm: true } })
    * 
    */
   findMany<T extends EtreDisponibleFindManyArgs>(args?: Prisma.SelectSubset<T, EtreDisponibleFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EtreDisponiblePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -721,9 +725,9 @@ export interface EtreDisponibleDelegate<ExtArgs extends runtime.Types.Extensions
    *   ]
    * })
    * 
-   * // Create many EtreDisponibles and only return the `filmId`
-   * const etreDisponibleWithFilmIdOnly = await prisma.etreDisponible.createManyAndReturn({
-   *   select: { filmId: true },
+   * // Create many EtreDisponibles and only return the `idFilm`
+   * const etreDisponibleWithIdFilmOnly = await prisma.etreDisponible.createManyAndReturn({
+   *   select: { idFilm: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -812,9 +816,9 @@ export interface EtreDisponibleDelegate<ExtArgs extends runtime.Types.Extensions
    *   ]
    * })
    * 
-   * // Update zero or more EtreDisponibles and only return the `filmId`
-   * const etreDisponibleWithFilmIdOnly = await prisma.etreDisponible.updateManyAndReturn({
-   *   select: { filmId: true },
+   * // Update zero or more EtreDisponibles and only return the `idFilm`
+   * const etreDisponibleWithIdFilmOnly = await prisma.etreDisponible.updateManyAndReturn({
+   *   select: { idFilm: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -1018,9 +1022,9 @@ export interface Prisma__EtreDisponibleClient<T, Null = never, ExtArgs extends r
  * Fields of the EtreDisponible model
  */
 export interface EtreDisponibleFieldRefs {
-  readonly filmId: Prisma.FieldRef<"EtreDisponible", 'Int'>
-  readonly plateformeId: Prisma.FieldRef<"EtreDisponible", 'Int'>
-  readonly typeOffre: Prisma.FieldRef<"EtreDisponible", 'String'>
+  readonly idFilm: Prisma.FieldRef<"EtreDisponible", 'Int'>
+  readonly idPlateforme: Prisma.FieldRef<"EtreDisponible", 'Int'>
+  readonly typeOffre: Prisma.FieldRef<"EtreDisponible", 'TypeOffre'>
 }
     
 

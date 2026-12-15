@@ -1,4 +1,13 @@
-≥generator client {
+// Schéma Prisma de CinéFile, aligné sur le MPD v3 (docs/merise/04-mpd.md).
+//
+// Conventions :
+// - En base, les noms suivent le MPD (snake_case) grâce à @@map et @map.
+// - Côté TypeScript, les champs sont en camelCase sans suffixe de table,
+//   comme les champs JSON de l'API (doc API, section 2) : titre_film → titre.
+// - Les contraintes que Prisma ne sait pas écrire (CHECK, index unique partiel,
+//   IDENTITY) sont ajoutées à la main dans le SQL de la migration.
+
+generator client {
   provider = "prisma-client"
   output   = "../generated/prisma"
 }
@@ -7,229 +16,290 @@ datasource db {
   provider = "postgresql"
 }
 
+// ─── Types ENUM ────────────────────────────────────────────────────────────
+
+enum TypeOffre {
+  abonnement
+  location
+  achat
+
+  @@map("type_offre")
+}
+
+enum StatutSignalement {
+  enAttente       @map("en attente")
+  traite          @map("traité")
+  classeSansSuite @map("classé sans suite")
+
+  @@map("statut_signalement")
+}
+
+// ─── Tables issues des entités ─────────────────────────────────────────────
+
 model Role {
-  id      Int      @id @default(autoincrement())
-  nom     String   @unique
+  id  Int    @id @default(autoincrement()) @map("id_role")
+  nom String @unique @map("nom_role") @db.VarChar(20)
+
   membres Membre[]
-}
 
-model Membre {
-  id              Int      @id @default(autoincrement())
-  pseudo          String   @unique
-  nom             String
-  prenom          String
-  email           String   @unique
-  motDePasse      String
-  avatar          String?
-  dateInscription DateTime @default(now())
-  biographie      String?
-
-  roleId       Int
-  role         Role          @relation(fields: [roleId], references: [id])
-  avis         Avis[]
-  listes       Liste[]
-  signalements Signalement[]
-  historiques  Historique[]
-  abonnements  Suivre[]      @relation("Suiveur")
-  abonnes      Suivre[]      @relation("Suivi")
-  favoris      Favori[]
-  podiums      Podium[]
-}
-
-model Film {
-  idFilm           Int      @id @default(autoincrement())
-  idTmdbFilm       Int      @unique
-  titreFilm        String
-  dateSortieFilm   DateTime
-  resumeFilm       String
-  bandeAnnonceFilm String?
-  afficheFilm      String
-
-  avis           Avis[]
-  acteurs        FilmActeur[]
-  realisateurs   FilmRealisateur[]
-  contenus       Contenir[]
-  genres         Appartenir[]
-  disponibilites EtreDisponible[]
-  historiques    Historique[]
-  favoris        Favori[]
-  podiums        Podium[]
-}
-
-model Liste {
-  idListe           Int      @id @default(autoincrement())
-  nomListe          String
-  visibiliteListe   Boolean  @default(true)
-  parDefautListe    Boolean  @default(false)
-  dateCreationListe DateTime @default(now())
-
-  membreId Int
-  membre   Membre @relation(fields: [membreId], references: [id], onDelete: Cascade)
-
-  films Contenir[]
-}
-
-model Contenir {
-  listeId           Int
-  filmId            Int
-  positionFilmListe Int
-  dateAjoutListe    DateTime @default(now())
-
-  liste Liste @relation(fields: [listeId], references: [idListe], onDelete: Cascade)
-  film  Film  @relation(fields: [filmId], references: [idFilm])
-
-  @@id([listeId, filmId])
-  @@unique([listeId, positionFilmListe])
-}
-
-model Signalement {
-  idSignalement     Int      @id @default(autoincrement())
-  motifSignalement  String
-  dateSignalement   DateTime @default(now())
-  statutSignalement String   @default("en attente")
-
-  membreId Int
-  avisId   Int
-
-  membre Membre @relation(fields: [membreId], references: [id], onDelete: Cascade)
-  avis   Avis   @relation(fields: [avisId], references: [idAvis], onDelete: Cascade)
+  @@map("role")
 }
 
 model Genre {
-  idGenre  Int    @id @default(autoincrement())
-  nomGenre String @unique
+  id  Int    @id @default(autoincrement()) @map("id_genre")
+  nom String @unique @map("nom_genre") @db.VarChar(50)
 
   films Appartenir[]
+
+  @@map("genre")
 }
 
 model Plateforme {
-  idPlateforme     Int    @id @default(autoincrement())
-  idTmdbPlateforme Int    @unique
-  nomPlateforme    String @unique
-  logoPlateforme   String
+  id     Int    @id @default(autoincrement()) @map("id_plateforme")
+  idTmdb Int    @unique @map("id_tmdb_plateforme")
+  nom    String @unique @map("nom_plateforme") @db.VarChar(50)
+  logo   String @map("logo_plateforme") @db.VarChar(255)
 
   disponibilites EtreDisponible[]
+
+  @@map("plateforme")
 }
 
-model Acteur {
-  idActeur     Int     @id @default(autoincrement())
-  idTmdbActeur Int     @unique
-  nomActeur    String
-  imageActeur  String?
+/// Acteurs et réalisateurs réunis : le rôle est donné par Jouer et Realiser.
+model Personne {
+  id     Int     @id @default(autoincrement()) @map("id_personne")
+  idTmdb Int     @unique @map("id_tmdb_personne")
+  nom    String  @map("nom_personne") @db.VarChar(200)
+  image  String? @map("image_personne") @db.VarChar(255)
 
-  films FilmActeur[]
+  roles        Jouer[]
+  realisations Realiser[]
+
+  @@map("personne")
 }
 
-model Realisateur {
-  idRealisateur     Int     @id @default(autoincrement())
-  idTmdbRealisateur Int     @unique
-  nomRealisateur    String
-  imageRealisateur  String?
+model Film {
+  id           Int      @id @default(autoincrement()) @map("id_film")
+  idTmdb       Int      @unique @map("id_tmdb_film")
+  titre        String   @map("titre_film") @db.VarChar(100)
+  dateSortie   DateTime @map("date_sortie_film") @db.Date
+  resume       String   @map("resume_film") @db.VarChar(2000)
+  /// Clé YouTube de la bande-annonce.
+  bandeAnnonce String?  @map("bandeannonce_film") @db.VarChar(20)
+  affiche      String   @map("affiche_film") @db.VarChar(255)
 
-  films FilmRealisateur[]
+  genres         Appartenir[]
+  disponibilites EtreDisponible[]
+  acteurs        Jouer[]
+  realisateurs   Realiser[]
+  avis           Avis[]
+  listes         Contenir[]
+  favoris        MettreEnFavori[]
+  podiums        Podium[]
+  historiques    Historique[]
+
+  @@map("film")
 }
 
-model FilmActeur {
-  filmId   Int
-  acteurId Int
+model Membre {
+  id              Int      @id @default(autoincrement()) @map("id_membre")
+  pseudo          String   @unique @map("pseudo_membre") @db.VarChar(50)
+  nom             String   @map("nom_membre") @db.VarChar(100)
+  prenom          String   @map("prenom_membre") @db.VarChar(100)
+  email           String   @unique @map("email_membre") @db.VarChar(255)
+  /// Hash bcrypt : jamais renvoyé par l'API.
+  motDePasse      String   @map("mdp_membre") @db.Char(60)
+  avatar          String?  @map("avatar_membre") @db.VarChar(255)
+  dateInscription DateTime @default(now()) @map("date_inscription_membre")
+  /// V2 (profils enrichis).
+  biographie      String?  @map("biographie_membre") @db.VarChar(500)
 
-  film   Film   @relation(fields: [filmId], references: [idFilm])
-  acteur Acteur @relation(fields: [acteurId], references: [idActeur])
+  /// 1 = rôle « membre » (voir le seed).
+  idRole Int  @default(1) @map("id_role")
+  role   Role @relation(fields: [idRole], references: [id])
 
-  @@id([filmId, acteurId])
-}
+  avis         Avis[]
+  listes       Liste[]
+  abonnements  Suivre[]         @relation("Suiveur")
+  abonnes      Suivre[]         @relation("Suivi")
+  signalements Signalement[]
+  favoris      MettreEnFavori[]
+  podium       Podium[]
+  historiques  Historique[]
 
-model FilmRealisateur {
-  filmId        Int
-  realisateurId Int
-
-  film        Film        @relation(fields: [filmId], references: [idFilm])
-  realisateur Realisateur @relation(fields: [realisateurId], references: [idRealisateur])
-
-  @@id([filmId, realisateurId])
+  @@map("membre")
 }
 
 model Avis {
-  idAvis               Int       @id @default(autoincrement())
-  noteAvis             Float
-  critiqueAvis         String?
-  dateCreationAvis     DateTime  @default(now())
-  dateModificationAvis DateTime?
-  masqueAvis           Boolean   @default(false)
+  id               Int       @id @default(autoincrement()) @map("id_avis")
+  /// De 0,5 à 5 par pas de 0,5 (CHECK dans la migration).
+  note             Decimal   @map("note_avis") @db.Decimal(2, 1)
+  critique         String?   @map("critique_avis") @db.VarChar(2000)
+  dateCreation     DateTime  @default(now()) @map("date_creation_avis")
+  dateModification DateTime? @map("date_modification_avis")
+  masque           Boolean   @default(false) @map("masque_avis")
 
-  membreId Int
-  filmId   Int
-
-  membre Membre @relation(fields: [membreId], references: [id], onDelete: Cascade)
-  film   Film   @relation(fields: [filmId], references: [idFilm])
+  idMembre Int    @map("id_membre")
+  idFilm   Int    @map("id_film")
+  membre   Membre @relation(fields: [idMembre], references: [id], onDelete: Cascade)
+  film     Film   @relation(fields: [idFilm], references: [id])
 
   signalements Signalement[]
 
-  @@unique([membreId, filmId])
+  // Un seul avis par membre et par film.
+  @@unique([idMembre, idFilm])
+  @@map("avis")
 }
 
+model Liste {
+  id           Int      @id @default(autoincrement()) @map("id_liste")
+  nom          String   @map("nom_liste") @db.VarChar(100)
+  /// true = publique.
+  publique     Boolean  @default(true) @map("visibilite_liste")
+  /// true = liste « À voir » créée à l'inscription (une seule par membre : index partiel dans la migration).
+  parDefaut    Boolean  @default(false) @map("par_defaut_liste")
+  dateCreation DateTime @default(now()) @map("date_creation_liste")
+
+  idMembre Int    @map("id_membre")
+  membre   Membre @relation(fields: [idMembre], references: [id], onDelete: Cascade)
+
+  films Contenir[]
+
+  @@map("liste")
+}
+
+/// V2.
+model Signalement {
+  id     Int               @id @default(autoincrement()) @map("id_signalement")
+  motif  String            @map("motif_signalement") @db.VarChar(255)
+  date   DateTime          @default(now()) @map("date_signalement")
+  statut StatutSignalement @default(enAttente) @map("statut_signalement")
+
+  idAvis   Int    @map("id_avis")
+  idMembre Int    @map("id_membre")
+  avis     Avis   @relation(fields: [idAvis], references: [id], onDelete: Cascade)
+  membre   Membre @relation(fields: [idMembre], references: [id], onDelete: Cascade)
+
+  // Un membre ne signale qu'une fois le même avis.
+  @@unique([idMembre, idAvis])
+  @@map("signalement")
+}
+
+/// Journal de visionnage (V2) : plusieurs visionnages possibles d'un même film.
+model Historique {
+  id             Int      @id @default(autoincrement()) @map("id_historique")
+  dateVisionnage DateTime @map("date_visionnage") @db.Date
+
+  idMembre Int    @map("id_membre")
+  idFilm   Int    @map("id_film")
+  membre   Membre @relation(fields: [idMembre], references: [id], onDelete: Cascade)
+  film     Film   @relation(fields: [idFilm], references: [id])
+
+  @@map("historique")
+}
+
+// ─── Tables issues des associations ────────────────────────────────────────
+
 model Appartenir {
-  filmId  Int
-  genreId Int
+  idFilm  Int @map("id_film")
+  idGenre Int @map("id_genre")
 
-  film  Film  @relation(fields: [filmId], references: [idFilm])
-  genre Genre @relation(fields: [genreId], references: [idGenre])
+  film  Film  @relation(fields: [idFilm], references: [id])
+  genre Genre @relation(fields: [idGenre], references: [id])
 
-  @@id([filmId, genreId])
+  @@id([idFilm, idGenre])
+  @@map("appartenir")
 }
 
 model EtreDisponible {
-  filmId       Int
-  plateformeId Int
-  typeOffre    String
+  idFilm       Int       @map("id_film")
+  idPlateforme Int       @map("id_plateforme")
+  typeOffre    TypeOffre @map("type_offre")
 
-  film       Film       @relation(fields: [filmId], references: [idFilm])
-  plateforme Plateforme @relation(fields: [plateformeId], references: [idPlateforme])
+  film       Film       @relation(fields: [idFilm], references: [id])
+  plateforme Plateforme @relation(fields: [idPlateforme], references: [id])
 
-  @@id([filmId, plateformeId, typeOffre])
+  // Une plateforme peut proposer un même film en location ET en achat.
+  @@id([idFilm, idPlateforme, typeOffre])
+  @@map("etre_disponible")
 }
 
-model Historique {
-  idHistorique   Int      @id @default(autoincrement())
-  dateVisionnage DateTime
+model Jouer {
+  idFilm     Int @map("id_film")
+  idPersonne Int @map("id_personne")
 
-  membreId Int
-  filmId   Int
+  film     Film     @relation(fields: [idFilm], references: [id])
+  personne Personne @relation(fields: [idPersonne], references: [id])
 
-  membre Membre @relation(fields: [membreId], references: [id], onDelete: Cascade)
-  film   Film   @relation(fields: [filmId], references: [idFilm])
+  @@id([idFilm, idPersonne])
+  @@map("jouer")
 }
 
+model Realiser {
+  idFilm     Int @map("id_film")
+  idPersonne Int @map("id_personne")
+
+  film     Film     @relation(fields: [idFilm], references: [id])
+  personne Personne @relation(fields: [idPersonne], references: [id])
+
+  @@id([idFilm, idPersonne])
+  @@map("realiser")
+}
+
+model Contenir {
+  idListe   Int      @map("id_liste")
+  idFilm    Int      @map("id_film")
+  /// Entier ≥ 1 (CHECK dans la migration).
+  position  Int      @map("position_film_liste")
+  dateAjout DateTime @default(now()) @map("date_ajout_liste")
+
+  liste Liste @relation(fields: [idListe], references: [id], onDelete: Cascade)
+  film  Film  @relation(fields: [idFilm], references: [id])
+
+  @@id([idListe, idFilm])
+  // Deux films ne peuvent pas avoir la même position dans une liste.
+  @@unique([idListe, position])
+  @@map("contenir")
+}
+
+/// Association réflexive : un membre ne peut pas se suivre lui-même (CHECK dans la migration).
 model Suivre {
-  suiveurId Int
-  suiviId   Int
+  idSuiveur Int      @map("id_membre_suiveur")
+  idSuivi   Int      @map("id_membre_suivi")
+  dateSuivi DateTime @default(now()) @map("date_suivi")
 
-  dateSuivi DateTime @default(now())
+  suiveur Membre @relation("Suiveur", fields: [idSuiveur], references: [id], onDelete: Cascade)
+  suivi   Membre @relation("Suivi", fields: [idSuivi], references: [id], onDelete: Cascade)
 
-  suiveur Membre @relation("Suiveur", fields: [suiveurId], references: [id], onDelete: Cascade)
-  suivi   Membre @relation("Suivi", fields: [suiviId], references: [id], onDelete: Cascade)
-
-  @@id([suiveurId, suiviId])
+  @@id([idSuiveur, idSuivi])
+  @@map("suivre")
 }
 
-model Favori {
-  membreId        Int
-  filmId          Int
-  dateAjoutFavori DateTime @default(now())
+/// V2.
+model MettreEnFavori {
+  idMembre  Int      @map("id_membre")
+  idFilm    Int      @map("id_film")
+  dateAjout DateTime @default(now()) @map("date_ajout_favori")
 
-  membre Membre @relation(fields: [membreId], references: [id], onDelete: Cascade)
-  film   Film   @relation(fields: [filmId], references: [idFilm])
+  membre Membre @relation(fields: [idMembre], references: [id], onDelete: Cascade)
+  film   Film   @relation(fields: [idFilm], references: [id])
 
-  @@id([membreId, filmId])
+  @@id([idMembre, idFilm])
+  @@map("mettre_en_favori")
 }
 
+/// V2 : top 3 d'un membre.
 model Podium {
-  membreId   Int
-  filmId     Int
-  rangPodium Int
+  idMembre Int @map("id_membre")
+  idFilm   Int @map("id_film")
+  /// De 1 à 3 (CHECK dans la migration).
+  rang     Int @map("rang_podium") @db.SmallInt
 
-  membre Membre @relation(fields: [membreId], references: [id], onDelete: Cascade)
-  film   Film   @relation(fields: [filmId], references: [idFilm])
+  membre Membre @relation(fields: [idMembre], references: [id], onDelete: Cascade)
+  film   Film   @relation(fields: [idFilm], references: [id])
 
-  @@id([membreId, rangPodium])
+  @@id([idMembre, idFilm])
+  // Un seul film par rang.
+  @@unique([idMembre, rang])
+  @@map("podium")
 }

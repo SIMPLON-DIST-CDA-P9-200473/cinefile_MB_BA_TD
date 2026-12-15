@@ -27,85 +27,85 @@ export type AggregateFilm = {
 }
 
 export type FilmAvgAggregateOutputType = {
-  idFilm: number | null
-  idTmdbFilm: number | null
+  id: number | null
+  idTmdb: number | null
 }
 
 export type FilmSumAggregateOutputType = {
-  idFilm: number | null
-  idTmdbFilm: number | null
+  id: number | null
+  idTmdb: number | null
 }
 
 export type FilmMinAggregateOutputType = {
-  idFilm: number | null
-  idTmdbFilm: number | null
-  titreFilm: string | null
-  dateSortieFilm: Date | null
-  resumeFilm: string | null
-  bandeAnnonceFilm: string | null
-  afficheFilm: string | null
+  id: number | null
+  idTmdb: number | null
+  titre: string | null
+  dateSortie: Date | null
+  resume: string | null
+  bandeAnnonce: string | null
+  affiche: string | null
 }
 
 export type FilmMaxAggregateOutputType = {
-  idFilm: number | null
-  idTmdbFilm: number | null
-  titreFilm: string | null
-  dateSortieFilm: Date | null
-  resumeFilm: string | null
-  bandeAnnonceFilm: string | null
-  afficheFilm: string | null
+  id: number | null
+  idTmdb: number | null
+  titre: string | null
+  dateSortie: Date | null
+  resume: string | null
+  bandeAnnonce: string | null
+  affiche: string | null
 }
 
 export type FilmCountAggregateOutputType = {
-  idFilm: number
-  idTmdbFilm: number
-  titreFilm: number
-  dateSortieFilm: number
-  resumeFilm: number
-  bandeAnnonceFilm: number
-  afficheFilm: number
+  id: number
+  idTmdb: number
+  titre: number
+  dateSortie: number
+  resume: number
+  bandeAnnonce: number
+  affiche: number
   _all: number
 }
 
 
 export type FilmAvgAggregateInputType = {
-  idFilm?: true
-  idTmdbFilm?: true
+  id?: true
+  idTmdb?: true
 }
 
 export type FilmSumAggregateInputType = {
-  idFilm?: true
-  idTmdbFilm?: true
+  id?: true
+  idTmdb?: true
 }
 
 export type FilmMinAggregateInputType = {
-  idFilm?: true
-  idTmdbFilm?: true
-  titreFilm?: true
-  dateSortieFilm?: true
-  resumeFilm?: true
-  bandeAnnonceFilm?: true
-  afficheFilm?: true
+  id?: true
+  idTmdb?: true
+  titre?: true
+  dateSortie?: true
+  resume?: true
+  bandeAnnonce?: true
+  affiche?: true
 }
 
 export type FilmMaxAggregateInputType = {
-  idFilm?: true
-  idTmdbFilm?: true
-  titreFilm?: true
-  dateSortieFilm?: true
-  resumeFilm?: true
-  bandeAnnonceFilm?: true
-  afficheFilm?: true
+  id?: true
+  idTmdb?: true
+  titre?: true
+  dateSortie?: true
+  resume?: true
+  bandeAnnonce?: true
+  affiche?: true
 }
 
 export type FilmCountAggregateInputType = {
-  idFilm?: true
-  idTmdbFilm?: true
-  titreFilm?: true
-  dateSortieFilm?: true
-  resumeFilm?: true
-  bandeAnnonceFilm?: true
-  afficheFilm?: true
+  id?: true
+  idTmdb?: true
+  titre?: true
+  dateSortie?: true
+  resume?: true
+  bandeAnnonce?: true
+  affiche?: true
   _all?: true
 }
 
@@ -196,13 +196,13 @@ export type FilmGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
 }
 
 export type FilmGroupByOutputType = {
-  idFilm: number
-  idTmdbFilm: number
-  titreFilm: string
-  dateSortieFilm: Date
-  resumeFilm: string
-  bandeAnnonceFilm: string | null
-  afficheFilm: string
+  id: number
+  idTmdb: number
+  titre: string
+  dateSortie: Date
+  resume: string
+  bandeAnnonce: string | null
+  affiche: string
   _count: FilmCountAggregateOutputType | null
   _avg: FilmAvgAggregateOutputType | null
   _sum: FilmSumAggregateOutputType | null
@@ -229,73 +229,73 @@ export type FilmWhereInput = {
   AND?: Prisma.FilmWhereInput | Prisma.FilmWhereInput[]
   OR?: Prisma.FilmWhereInput[]
   NOT?: Prisma.FilmWhereInput | Prisma.FilmWhereInput[]
-  idFilm?: Prisma.IntFilter<"Film"> | number
-  idTmdbFilm?: Prisma.IntFilter<"Film"> | number
-  titreFilm?: Prisma.StringFilter<"Film"> | string
-  dateSortieFilm?: Prisma.DateTimeFilter<"Film"> | Date | string
-  resumeFilm?: Prisma.StringFilter<"Film"> | string
-  bandeAnnonceFilm?: Prisma.StringNullableFilter<"Film"> | string | null
-  afficheFilm?: Prisma.StringFilter<"Film"> | string
-  avis?: Prisma.AvisListRelationFilter
-  acteurs?: Prisma.FilmActeurListRelationFilter
-  realisateurs?: Prisma.FilmRealisateurListRelationFilter
-  contenus?: Prisma.ContenirListRelationFilter
+  id?: Prisma.IntFilter<"Film"> | number
+  idTmdb?: Prisma.IntFilter<"Film"> | number
+  titre?: Prisma.StringFilter<"Film"> | string
+  dateSortie?: Prisma.DateTimeFilter<"Film"> | Date | string
+  resume?: Prisma.StringFilter<"Film"> | string
+  bandeAnnonce?: Prisma.StringNullableFilter<"Film"> | string | null
+  affiche?: Prisma.StringFilter<"Film"> | string
   genres?: Prisma.AppartenirListRelationFilter
   disponibilites?: Prisma.EtreDisponibleListRelationFilter
-  historiques?: Prisma.HistoriqueListRelationFilter
-  favoris?: Prisma.FavoriListRelationFilter
+  acteurs?: Prisma.JouerListRelationFilter
+  realisateurs?: Prisma.RealiserListRelationFilter
+  avis?: Prisma.AvisListRelationFilter
+  listes?: Prisma.ContenirListRelationFilter
+  favoris?: Prisma.MettreEnFavoriListRelationFilter
   podiums?: Prisma.PodiumListRelationFilter
+  historiques?: Prisma.HistoriqueListRelationFilter
 }
 
 export type FilmOrderByWithRelationInput = {
-  idFilm?: Prisma.SortOrder
-  idTmdbFilm?: Prisma.SortOrder
-  titreFilm?: Prisma.SortOrder
-  dateSortieFilm?: Prisma.SortOrder
-  resumeFilm?: Prisma.SortOrder
-  bandeAnnonceFilm?: Prisma.SortOrderInput | Prisma.SortOrder
-  afficheFilm?: Prisma.SortOrder
-  avis?: Prisma.AvisOrderByRelationAggregateInput
-  acteurs?: Prisma.FilmActeurOrderByRelationAggregateInput
-  realisateurs?: Prisma.FilmRealisateurOrderByRelationAggregateInput
-  contenus?: Prisma.ContenirOrderByRelationAggregateInput
+  id?: Prisma.SortOrder
+  idTmdb?: Prisma.SortOrder
+  titre?: Prisma.SortOrder
+  dateSortie?: Prisma.SortOrder
+  resume?: Prisma.SortOrder
+  bandeAnnonce?: Prisma.SortOrderInput | Prisma.SortOrder
+  affiche?: Prisma.SortOrder
   genres?: Prisma.AppartenirOrderByRelationAggregateInput
   disponibilites?: Prisma.EtreDisponibleOrderByRelationAggregateInput
-  historiques?: Prisma.HistoriqueOrderByRelationAggregateInput
-  favoris?: Prisma.FavoriOrderByRelationAggregateInput
+  acteurs?: Prisma.JouerOrderByRelationAggregateInput
+  realisateurs?: Prisma.RealiserOrderByRelationAggregateInput
+  avis?: Prisma.AvisOrderByRelationAggregateInput
+  listes?: Prisma.ContenirOrderByRelationAggregateInput
+  favoris?: Prisma.MettreEnFavoriOrderByRelationAggregateInput
   podiums?: Prisma.PodiumOrderByRelationAggregateInput
+  historiques?: Prisma.HistoriqueOrderByRelationAggregateInput
 }
 
 export type FilmWhereUniqueInput = Prisma.AtLeast<{
-  idFilm?: number
-  idTmdbFilm?: number
+  id?: number
+  idTmdb?: number
   AND?: Prisma.FilmWhereInput | Prisma.FilmWhereInput[]
   OR?: Prisma.FilmWhereInput[]
   NOT?: Prisma.FilmWhereInput | Prisma.FilmWhereInput[]
-  titreFilm?: Prisma.StringFilter<"Film"> | string
-  dateSortieFilm?: Prisma.DateTimeFilter<"Film"> | Date | string
-  resumeFilm?: Prisma.StringFilter<"Film"> | string
-  bandeAnnonceFilm?: Prisma.StringNullableFilter<"Film"> | string | null
-  afficheFilm?: Prisma.StringFilter<"Film"> | string
-  avis?: Prisma.AvisListRelationFilter
-  acteurs?: Prisma.FilmActeurListRelationFilter
-  realisateurs?: Prisma.FilmRealisateurListRelationFilter
-  contenus?: Prisma.ContenirListRelationFilter
+  titre?: Prisma.StringFilter<"Film"> | string
+  dateSortie?: Prisma.DateTimeFilter<"Film"> | Date | string
+  resume?: Prisma.StringFilter<"Film"> | string
+  bandeAnnonce?: Prisma.StringNullableFilter<"Film"> | string | null
+  affiche?: Prisma.StringFilter<"Film"> | string
   genres?: Prisma.AppartenirListRelationFilter
   disponibilites?: Prisma.EtreDisponibleListRelationFilter
-  historiques?: Prisma.HistoriqueListRelationFilter
-  favoris?: Prisma.FavoriListRelationFilter
+  acteurs?: Prisma.JouerListRelationFilter
+  realisateurs?: Prisma.RealiserListRelationFilter
+  avis?: Prisma.AvisListRelationFilter
+  listes?: Prisma.ContenirListRelationFilter
+  favoris?: Prisma.MettreEnFavoriListRelationFilter
   podiums?: Prisma.PodiumListRelationFilter
-}, "idFilm" | "idTmdbFilm">
+  historiques?: Prisma.HistoriqueListRelationFilter
+}, "id" | "idTmdb">
 
 export type FilmOrderByWithAggregationInput = {
-  idFilm?: Prisma.SortOrder
-  idTmdbFilm?: Prisma.SortOrder
-  titreFilm?: Prisma.SortOrder
-  dateSortieFilm?: Prisma.SortOrder
-  resumeFilm?: Prisma.SortOrder
-  bandeAnnonceFilm?: Prisma.SortOrderInput | Prisma.SortOrder
-  afficheFilm?: Prisma.SortOrder
+  id?: Prisma.SortOrder
+  idTmdb?: Prisma.SortOrder
+  titre?: Prisma.SortOrder
+  dateSortie?: Prisma.SortOrder
+  resume?: Prisma.SortOrder
+  bandeAnnonce?: Prisma.SortOrderInput | Prisma.SortOrder
+  affiche?: Prisma.SortOrder
   _count?: Prisma.FilmCountOrderByAggregateInput
   _avg?: Prisma.FilmAvgOrderByAggregateInput
   _max?: Prisma.FilmMaxOrderByAggregateInput
@@ -307,156 +307,156 @@ export type FilmScalarWhereWithAggregatesInput = {
   AND?: Prisma.FilmScalarWhereWithAggregatesInput | Prisma.FilmScalarWhereWithAggregatesInput[]
   OR?: Prisma.FilmScalarWhereWithAggregatesInput[]
   NOT?: Prisma.FilmScalarWhereWithAggregatesInput | Prisma.FilmScalarWhereWithAggregatesInput[]
-  idFilm?: Prisma.IntWithAggregatesFilter<"Film"> | number
-  idTmdbFilm?: Prisma.IntWithAggregatesFilter<"Film"> | number
-  titreFilm?: Prisma.StringWithAggregatesFilter<"Film"> | string
-  dateSortieFilm?: Prisma.DateTimeWithAggregatesFilter<"Film"> | Date | string
-  resumeFilm?: Prisma.StringWithAggregatesFilter<"Film"> | string
-  bandeAnnonceFilm?: Prisma.StringNullableWithAggregatesFilter<"Film"> | string | null
-  afficheFilm?: Prisma.StringWithAggregatesFilter<"Film"> | string
+  id?: Prisma.IntWithAggregatesFilter<"Film"> | number
+  idTmdb?: Prisma.IntWithAggregatesFilter<"Film"> | number
+  titre?: Prisma.StringWithAggregatesFilter<"Film"> | string
+  dateSortie?: Prisma.DateTimeWithAggregatesFilter<"Film"> | Date | string
+  resume?: Prisma.StringWithAggregatesFilter<"Film"> | string
+  bandeAnnonce?: Prisma.StringNullableWithAggregatesFilter<"Film"> | string | null
+  affiche?: Prisma.StringWithAggregatesFilter<"Film"> | string
 }
 
 export type FilmCreateInput = {
-  idTmdbFilm: number
-  titreFilm: string
-  dateSortieFilm: Date | string
-  resumeFilm: string
-  bandeAnnonceFilm?: string | null
-  afficheFilm: string
-  avis?: Prisma.AvisCreateNestedManyWithoutFilmInput
-  acteurs?: Prisma.FilmActeurCreateNestedManyWithoutFilmInput
-  realisateurs?: Prisma.FilmRealisateurCreateNestedManyWithoutFilmInput
-  contenus?: Prisma.ContenirCreateNestedManyWithoutFilmInput
+  idTmdb: number
+  titre: string
+  dateSortie: Date | string
+  resume: string
+  bandeAnnonce?: string | null
+  affiche: string
   genres?: Prisma.AppartenirCreateNestedManyWithoutFilmInput
   disponibilites?: Prisma.EtreDisponibleCreateNestedManyWithoutFilmInput
-  historiques?: Prisma.HistoriqueCreateNestedManyWithoutFilmInput
-  favoris?: Prisma.FavoriCreateNestedManyWithoutFilmInput
+  acteurs?: Prisma.JouerCreateNestedManyWithoutFilmInput
+  realisateurs?: Prisma.RealiserCreateNestedManyWithoutFilmInput
+  avis?: Prisma.AvisCreateNestedManyWithoutFilmInput
+  listes?: Prisma.ContenirCreateNestedManyWithoutFilmInput
+  favoris?: Prisma.MettreEnFavoriCreateNestedManyWithoutFilmInput
   podiums?: Prisma.PodiumCreateNestedManyWithoutFilmInput
+  historiques?: Prisma.HistoriqueCreateNestedManyWithoutFilmInput
 }
 
 export type FilmUncheckedCreateInput = {
-  idFilm?: number
-  idTmdbFilm: number
-  titreFilm: string
-  dateSortieFilm: Date | string
-  resumeFilm: string
-  bandeAnnonceFilm?: string | null
-  afficheFilm: string
-  avis?: Prisma.AvisUncheckedCreateNestedManyWithoutFilmInput
-  acteurs?: Prisma.FilmActeurUncheckedCreateNestedManyWithoutFilmInput
-  realisateurs?: Prisma.FilmRealisateurUncheckedCreateNestedManyWithoutFilmInput
-  contenus?: Prisma.ContenirUncheckedCreateNestedManyWithoutFilmInput
+  id?: number
+  idTmdb: number
+  titre: string
+  dateSortie: Date | string
+  resume: string
+  bandeAnnonce?: string | null
+  affiche: string
   genres?: Prisma.AppartenirUncheckedCreateNestedManyWithoutFilmInput
   disponibilites?: Prisma.EtreDisponibleUncheckedCreateNestedManyWithoutFilmInput
-  historiques?: Prisma.HistoriqueUncheckedCreateNestedManyWithoutFilmInput
-  favoris?: Prisma.FavoriUncheckedCreateNestedManyWithoutFilmInput
+  acteurs?: Prisma.JouerUncheckedCreateNestedManyWithoutFilmInput
+  realisateurs?: Prisma.RealiserUncheckedCreateNestedManyWithoutFilmInput
+  avis?: Prisma.AvisUncheckedCreateNestedManyWithoutFilmInput
+  listes?: Prisma.ContenirUncheckedCreateNestedManyWithoutFilmInput
+  favoris?: Prisma.MettreEnFavoriUncheckedCreateNestedManyWithoutFilmInput
   podiums?: Prisma.PodiumUncheckedCreateNestedManyWithoutFilmInput
+  historiques?: Prisma.HistoriqueUncheckedCreateNestedManyWithoutFilmInput
 }
 
 export type FilmUpdateInput = {
-  idTmdbFilm?: Prisma.IntFieldUpdateOperationsInput | number
-  titreFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  dateSortieFilm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  resumeFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  bandeAnnonceFilm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  afficheFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  avis?: Prisma.AvisUpdateManyWithoutFilmNestedInput
-  acteurs?: Prisma.FilmActeurUpdateManyWithoutFilmNestedInput
-  realisateurs?: Prisma.FilmRealisateurUpdateManyWithoutFilmNestedInput
-  contenus?: Prisma.ContenirUpdateManyWithoutFilmNestedInput
+  idTmdb?: Prisma.IntFieldUpdateOperationsInput | number
+  titre?: Prisma.StringFieldUpdateOperationsInput | string
+  dateSortie?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resume?: Prisma.StringFieldUpdateOperationsInput | string
+  bandeAnnonce?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  affiche?: Prisma.StringFieldUpdateOperationsInput | string
   genres?: Prisma.AppartenirUpdateManyWithoutFilmNestedInput
   disponibilites?: Prisma.EtreDisponibleUpdateManyWithoutFilmNestedInput
-  historiques?: Prisma.HistoriqueUpdateManyWithoutFilmNestedInput
-  favoris?: Prisma.FavoriUpdateManyWithoutFilmNestedInput
+  acteurs?: Prisma.JouerUpdateManyWithoutFilmNestedInput
+  realisateurs?: Prisma.RealiserUpdateManyWithoutFilmNestedInput
+  avis?: Prisma.AvisUpdateManyWithoutFilmNestedInput
+  listes?: Prisma.ContenirUpdateManyWithoutFilmNestedInput
+  favoris?: Prisma.MettreEnFavoriUpdateManyWithoutFilmNestedInput
   podiums?: Prisma.PodiumUpdateManyWithoutFilmNestedInput
+  historiques?: Prisma.HistoriqueUpdateManyWithoutFilmNestedInput
 }
 
 export type FilmUncheckedUpdateInput = {
-  idFilm?: Prisma.IntFieldUpdateOperationsInput | number
-  idTmdbFilm?: Prisma.IntFieldUpdateOperationsInput | number
-  titreFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  dateSortieFilm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  resumeFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  bandeAnnonceFilm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  afficheFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  avis?: Prisma.AvisUncheckedUpdateManyWithoutFilmNestedInput
-  acteurs?: Prisma.FilmActeurUncheckedUpdateManyWithoutFilmNestedInput
-  realisateurs?: Prisma.FilmRealisateurUncheckedUpdateManyWithoutFilmNestedInput
-  contenus?: Prisma.ContenirUncheckedUpdateManyWithoutFilmNestedInput
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  idTmdb?: Prisma.IntFieldUpdateOperationsInput | number
+  titre?: Prisma.StringFieldUpdateOperationsInput | string
+  dateSortie?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resume?: Prisma.StringFieldUpdateOperationsInput | string
+  bandeAnnonce?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  affiche?: Prisma.StringFieldUpdateOperationsInput | string
   genres?: Prisma.AppartenirUncheckedUpdateManyWithoutFilmNestedInput
   disponibilites?: Prisma.EtreDisponibleUncheckedUpdateManyWithoutFilmNestedInput
-  historiques?: Prisma.HistoriqueUncheckedUpdateManyWithoutFilmNestedInput
-  favoris?: Prisma.FavoriUncheckedUpdateManyWithoutFilmNestedInput
+  acteurs?: Prisma.JouerUncheckedUpdateManyWithoutFilmNestedInput
+  realisateurs?: Prisma.RealiserUncheckedUpdateManyWithoutFilmNestedInput
+  avis?: Prisma.AvisUncheckedUpdateManyWithoutFilmNestedInput
+  listes?: Prisma.ContenirUncheckedUpdateManyWithoutFilmNestedInput
+  favoris?: Prisma.MettreEnFavoriUncheckedUpdateManyWithoutFilmNestedInput
   podiums?: Prisma.PodiumUncheckedUpdateManyWithoutFilmNestedInput
+  historiques?: Prisma.HistoriqueUncheckedUpdateManyWithoutFilmNestedInput
 }
 
 export type FilmCreateManyInput = {
-  idFilm?: number
-  idTmdbFilm: number
-  titreFilm: string
-  dateSortieFilm: Date | string
-  resumeFilm: string
-  bandeAnnonceFilm?: string | null
-  afficheFilm: string
+  id?: number
+  idTmdb: number
+  titre: string
+  dateSortie: Date | string
+  resume: string
+  bandeAnnonce?: string | null
+  affiche: string
 }
 
 export type FilmUpdateManyMutationInput = {
-  idTmdbFilm?: Prisma.IntFieldUpdateOperationsInput | number
-  titreFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  dateSortieFilm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  resumeFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  bandeAnnonceFilm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  afficheFilm?: Prisma.StringFieldUpdateOperationsInput | string
+  idTmdb?: Prisma.IntFieldUpdateOperationsInput | number
+  titre?: Prisma.StringFieldUpdateOperationsInput | string
+  dateSortie?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resume?: Prisma.StringFieldUpdateOperationsInput | string
+  bandeAnnonce?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  affiche?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type FilmUncheckedUpdateManyInput = {
-  idFilm?: Prisma.IntFieldUpdateOperationsInput | number
-  idTmdbFilm?: Prisma.IntFieldUpdateOperationsInput | number
-  titreFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  dateSortieFilm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  resumeFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  bandeAnnonceFilm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  afficheFilm?: Prisma.StringFieldUpdateOperationsInput | string
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  idTmdb?: Prisma.IntFieldUpdateOperationsInput | number
+  titre?: Prisma.StringFieldUpdateOperationsInput | string
+  dateSortie?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resume?: Prisma.StringFieldUpdateOperationsInput | string
+  bandeAnnonce?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  affiche?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type FilmCountOrderByAggregateInput = {
-  idFilm?: Prisma.SortOrder
-  idTmdbFilm?: Prisma.SortOrder
-  titreFilm?: Prisma.SortOrder
-  dateSortieFilm?: Prisma.SortOrder
-  resumeFilm?: Prisma.SortOrder
-  bandeAnnonceFilm?: Prisma.SortOrder
-  afficheFilm?: Prisma.SortOrder
+  id?: Prisma.SortOrder
+  idTmdb?: Prisma.SortOrder
+  titre?: Prisma.SortOrder
+  dateSortie?: Prisma.SortOrder
+  resume?: Prisma.SortOrder
+  bandeAnnonce?: Prisma.SortOrder
+  affiche?: Prisma.SortOrder
 }
 
 export type FilmAvgOrderByAggregateInput = {
-  idFilm?: Prisma.SortOrder
-  idTmdbFilm?: Prisma.SortOrder
+  id?: Prisma.SortOrder
+  idTmdb?: Prisma.SortOrder
 }
 
 export type FilmMaxOrderByAggregateInput = {
-  idFilm?: Prisma.SortOrder
-  idTmdbFilm?: Prisma.SortOrder
-  titreFilm?: Prisma.SortOrder
-  dateSortieFilm?: Prisma.SortOrder
-  resumeFilm?: Prisma.SortOrder
-  bandeAnnonceFilm?: Prisma.SortOrder
-  afficheFilm?: Prisma.SortOrder
+  id?: Prisma.SortOrder
+  idTmdb?: Prisma.SortOrder
+  titre?: Prisma.SortOrder
+  dateSortie?: Prisma.SortOrder
+  resume?: Prisma.SortOrder
+  bandeAnnonce?: Prisma.SortOrder
+  affiche?: Prisma.SortOrder
 }
 
 export type FilmMinOrderByAggregateInput = {
-  idFilm?: Prisma.SortOrder
-  idTmdbFilm?: Prisma.SortOrder
-  titreFilm?: Prisma.SortOrder
-  dateSortieFilm?: Prisma.SortOrder
-  resumeFilm?: Prisma.SortOrder
-  bandeAnnonceFilm?: Prisma.SortOrder
-  afficheFilm?: Prisma.SortOrder
+  id?: Prisma.SortOrder
+  idTmdb?: Prisma.SortOrder
+  titre?: Prisma.SortOrder
+  dateSortie?: Prisma.SortOrder
+  resume?: Prisma.SortOrder
+  bandeAnnonce?: Prisma.SortOrder
+  affiche?: Prisma.SortOrder
 }
 
 export type FilmSumOrderByAggregateInput = {
-  idFilm?: Prisma.SortOrder
-  idTmdbFilm?: Prisma.SortOrder
+  id?: Prisma.SortOrder
+  idTmdb?: Prisma.SortOrder
 }
 
 export type FilmScalarRelationFilter = {
@@ -464,46 +464,8 @@ export type FilmScalarRelationFilter = {
   isNot?: Prisma.FilmWhereInput
 }
 
-export type FilmCreateNestedOneWithoutContenusInput = {
-  create?: Prisma.XOR<Prisma.FilmCreateWithoutContenusInput, Prisma.FilmUncheckedCreateWithoutContenusInput>
-  connectOrCreate?: Prisma.FilmCreateOrConnectWithoutContenusInput
-  connect?: Prisma.FilmWhereUniqueInput
-}
-
-export type FilmUpdateOneRequiredWithoutContenusNestedInput = {
-  create?: Prisma.XOR<Prisma.FilmCreateWithoutContenusInput, Prisma.FilmUncheckedCreateWithoutContenusInput>
-  connectOrCreate?: Prisma.FilmCreateOrConnectWithoutContenusInput
-  upsert?: Prisma.FilmUpsertWithoutContenusInput
-  connect?: Prisma.FilmWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.FilmUpdateToOneWithWhereWithoutContenusInput, Prisma.FilmUpdateWithoutContenusInput>, Prisma.FilmUncheckedUpdateWithoutContenusInput>
-}
-
-export type FilmCreateNestedOneWithoutActeursInput = {
-  create?: Prisma.XOR<Prisma.FilmCreateWithoutActeursInput, Prisma.FilmUncheckedCreateWithoutActeursInput>
-  connectOrCreate?: Prisma.FilmCreateOrConnectWithoutActeursInput
-  connect?: Prisma.FilmWhereUniqueInput
-}
-
-export type FilmUpdateOneRequiredWithoutActeursNestedInput = {
-  create?: Prisma.XOR<Prisma.FilmCreateWithoutActeursInput, Prisma.FilmUncheckedCreateWithoutActeursInput>
-  connectOrCreate?: Prisma.FilmCreateOrConnectWithoutActeursInput
-  upsert?: Prisma.FilmUpsertWithoutActeursInput
-  connect?: Prisma.FilmWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.FilmUpdateToOneWithWhereWithoutActeursInput, Prisma.FilmUpdateWithoutActeursInput>, Prisma.FilmUncheckedUpdateWithoutActeursInput>
-}
-
-export type FilmCreateNestedOneWithoutRealisateursInput = {
-  create?: Prisma.XOR<Prisma.FilmCreateWithoutRealisateursInput, Prisma.FilmUncheckedCreateWithoutRealisateursInput>
-  connectOrCreate?: Prisma.FilmCreateOrConnectWithoutRealisateursInput
-  connect?: Prisma.FilmWhereUniqueInput
-}
-
-export type FilmUpdateOneRequiredWithoutRealisateursNestedInput = {
-  create?: Prisma.XOR<Prisma.FilmCreateWithoutRealisateursInput, Prisma.FilmUncheckedCreateWithoutRealisateursInput>
-  connectOrCreate?: Prisma.FilmCreateOrConnectWithoutRealisateursInput
-  upsert?: Prisma.FilmUpsertWithoutRealisateursInput
-  connect?: Prisma.FilmWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.FilmUpdateToOneWithWhereWithoutRealisateursInput, Prisma.FilmUpdateWithoutRealisateursInput>, Prisma.FilmUncheckedUpdateWithoutRealisateursInput>
+export type DateTimeFieldUpdateOperationsInput = {
+  set?: Date | string
 }
 
 export type FilmCreateNestedOneWithoutAvisInput = {
@@ -518,6 +480,20 @@ export type FilmUpdateOneRequiredWithoutAvisNestedInput = {
   upsert?: Prisma.FilmUpsertWithoutAvisInput
   connect?: Prisma.FilmWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.FilmUpdateToOneWithWhereWithoutAvisInput, Prisma.FilmUpdateWithoutAvisInput>, Prisma.FilmUncheckedUpdateWithoutAvisInput>
+}
+
+export type FilmCreateNestedOneWithoutHistoriquesInput = {
+  create?: Prisma.XOR<Prisma.FilmCreateWithoutHistoriquesInput, Prisma.FilmUncheckedCreateWithoutHistoriquesInput>
+  connectOrCreate?: Prisma.FilmCreateOrConnectWithoutHistoriquesInput
+  connect?: Prisma.FilmWhereUniqueInput
+}
+
+export type FilmUpdateOneRequiredWithoutHistoriquesNestedInput = {
+  create?: Prisma.XOR<Prisma.FilmCreateWithoutHistoriquesInput, Prisma.FilmUncheckedCreateWithoutHistoriquesInput>
+  connectOrCreate?: Prisma.FilmCreateOrConnectWithoutHistoriquesInput
+  upsert?: Prisma.FilmUpsertWithoutHistoriquesInput
+  connect?: Prisma.FilmWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.FilmUpdateToOneWithWhereWithoutHistoriquesInput, Prisma.FilmUpdateWithoutHistoriquesInput>, Prisma.FilmUncheckedUpdateWithoutHistoriquesInput>
 }
 
 export type FilmCreateNestedOneWithoutGenresInput = {
@@ -548,18 +524,46 @@ export type FilmUpdateOneRequiredWithoutDisponibilitesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.FilmUpdateToOneWithWhereWithoutDisponibilitesInput, Prisma.FilmUpdateWithoutDisponibilitesInput>, Prisma.FilmUncheckedUpdateWithoutDisponibilitesInput>
 }
 
-export type FilmCreateNestedOneWithoutHistoriquesInput = {
-  create?: Prisma.XOR<Prisma.FilmCreateWithoutHistoriquesInput, Prisma.FilmUncheckedCreateWithoutHistoriquesInput>
-  connectOrCreate?: Prisma.FilmCreateOrConnectWithoutHistoriquesInput
+export type FilmCreateNestedOneWithoutActeursInput = {
+  create?: Prisma.XOR<Prisma.FilmCreateWithoutActeursInput, Prisma.FilmUncheckedCreateWithoutActeursInput>
+  connectOrCreate?: Prisma.FilmCreateOrConnectWithoutActeursInput
   connect?: Prisma.FilmWhereUniqueInput
 }
 
-export type FilmUpdateOneRequiredWithoutHistoriquesNestedInput = {
-  create?: Prisma.XOR<Prisma.FilmCreateWithoutHistoriquesInput, Prisma.FilmUncheckedCreateWithoutHistoriquesInput>
-  connectOrCreate?: Prisma.FilmCreateOrConnectWithoutHistoriquesInput
-  upsert?: Prisma.FilmUpsertWithoutHistoriquesInput
+export type FilmUpdateOneRequiredWithoutActeursNestedInput = {
+  create?: Prisma.XOR<Prisma.FilmCreateWithoutActeursInput, Prisma.FilmUncheckedCreateWithoutActeursInput>
+  connectOrCreate?: Prisma.FilmCreateOrConnectWithoutActeursInput
+  upsert?: Prisma.FilmUpsertWithoutActeursInput
   connect?: Prisma.FilmWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.FilmUpdateToOneWithWhereWithoutHistoriquesInput, Prisma.FilmUpdateWithoutHistoriquesInput>, Prisma.FilmUncheckedUpdateWithoutHistoriquesInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.FilmUpdateToOneWithWhereWithoutActeursInput, Prisma.FilmUpdateWithoutActeursInput>, Prisma.FilmUncheckedUpdateWithoutActeursInput>
+}
+
+export type FilmCreateNestedOneWithoutRealisateursInput = {
+  create?: Prisma.XOR<Prisma.FilmCreateWithoutRealisateursInput, Prisma.FilmUncheckedCreateWithoutRealisateursInput>
+  connectOrCreate?: Prisma.FilmCreateOrConnectWithoutRealisateursInput
+  connect?: Prisma.FilmWhereUniqueInput
+}
+
+export type FilmUpdateOneRequiredWithoutRealisateursNestedInput = {
+  create?: Prisma.XOR<Prisma.FilmCreateWithoutRealisateursInput, Prisma.FilmUncheckedCreateWithoutRealisateursInput>
+  connectOrCreate?: Prisma.FilmCreateOrConnectWithoutRealisateursInput
+  upsert?: Prisma.FilmUpsertWithoutRealisateursInput
+  connect?: Prisma.FilmWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.FilmUpdateToOneWithWhereWithoutRealisateursInput, Prisma.FilmUpdateWithoutRealisateursInput>, Prisma.FilmUncheckedUpdateWithoutRealisateursInput>
+}
+
+export type FilmCreateNestedOneWithoutListesInput = {
+  create?: Prisma.XOR<Prisma.FilmCreateWithoutListesInput, Prisma.FilmUncheckedCreateWithoutListesInput>
+  connectOrCreate?: Prisma.FilmCreateOrConnectWithoutListesInput
+  connect?: Prisma.FilmWhereUniqueInput
+}
+
+export type FilmUpdateOneRequiredWithoutListesNestedInput = {
+  create?: Prisma.XOR<Prisma.FilmCreateWithoutListesInput, Prisma.FilmUncheckedCreateWithoutListesInput>
+  connectOrCreate?: Prisma.FilmCreateOrConnectWithoutListesInput
+  upsert?: Prisma.FilmUpsertWithoutListesInput
+  connect?: Prisma.FilmWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.FilmUpdateToOneWithWhereWithoutListesInput, Prisma.FilmUpdateWithoutListesInput>, Prisma.FilmUncheckedUpdateWithoutListesInput>
 }
 
 export type FilmCreateNestedOneWithoutFavorisInput = {
@@ -590,297 +594,39 @@ export type FilmUpdateOneRequiredWithoutPodiumsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.FilmUpdateToOneWithWhereWithoutPodiumsInput, Prisma.FilmUpdateWithoutPodiumsInput>, Prisma.FilmUncheckedUpdateWithoutPodiumsInput>
 }
 
-export type FilmCreateWithoutContenusInput = {
-  idTmdbFilm: number
-  titreFilm: string
-  dateSortieFilm: Date | string
-  resumeFilm: string
-  bandeAnnonceFilm?: string | null
-  afficheFilm: string
-  avis?: Prisma.AvisCreateNestedManyWithoutFilmInput
-  acteurs?: Prisma.FilmActeurCreateNestedManyWithoutFilmInput
-  realisateurs?: Prisma.FilmRealisateurCreateNestedManyWithoutFilmInput
-  genres?: Prisma.AppartenirCreateNestedManyWithoutFilmInput
-  disponibilites?: Prisma.EtreDisponibleCreateNestedManyWithoutFilmInput
-  historiques?: Prisma.HistoriqueCreateNestedManyWithoutFilmInput
-  favoris?: Prisma.FavoriCreateNestedManyWithoutFilmInput
-  podiums?: Prisma.PodiumCreateNestedManyWithoutFilmInput
-}
-
-export type FilmUncheckedCreateWithoutContenusInput = {
-  idFilm?: number
-  idTmdbFilm: number
-  titreFilm: string
-  dateSortieFilm: Date | string
-  resumeFilm: string
-  bandeAnnonceFilm?: string | null
-  afficheFilm: string
-  avis?: Prisma.AvisUncheckedCreateNestedManyWithoutFilmInput
-  acteurs?: Prisma.FilmActeurUncheckedCreateNestedManyWithoutFilmInput
-  realisateurs?: Prisma.FilmRealisateurUncheckedCreateNestedManyWithoutFilmInput
-  genres?: Prisma.AppartenirUncheckedCreateNestedManyWithoutFilmInput
-  disponibilites?: Prisma.EtreDisponibleUncheckedCreateNestedManyWithoutFilmInput
-  historiques?: Prisma.HistoriqueUncheckedCreateNestedManyWithoutFilmInput
-  favoris?: Prisma.FavoriUncheckedCreateNestedManyWithoutFilmInput
-  podiums?: Prisma.PodiumUncheckedCreateNestedManyWithoutFilmInput
-}
-
-export type FilmCreateOrConnectWithoutContenusInput = {
-  where: Prisma.FilmWhereUniqueInput
-  create: Prisma.XOR<Prisma.FilmCreateWithoutContenusInput, Prisma.FilmUncheckedCreateWithoutContenusInput>
-}
-
-export type FilmUpsertWithoutContenusInput = {
-  update: Prisma.XOR<Prisma.FilmUpdateWithoutContenusInput, Prisma.FilmUncheckedUpdateWithoutContenusInput>
-  create: Prisma.XOR<Prisma.FilmCreateWithoutContenusInput, Prisma.FilmUncheckedCreateWithoutContenusInput>
-  where?: Prisma.FilmWhereInput
-}
-
-export type FilmUpdateToOneWithWhereWithoutContenusInput = {
-  where?: Prisma.FilmWhereInput
-  data: Prisma.XOR<Prisma.FilmUpdateWithoutContenusInput, Prisma.FilmUncheckedUpdateWithoutContenusInput>
-}
-
-export type FilmUpdateWithoutContenusInput = {
-  idTmdbFilm?: Prisma.IntFieldUpdateOperationsInput | number
-  titreFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  dateSortieFilm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  resumeFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  bandeAnnonceFilm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  afficheFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  avis?: Prisma.AvisUpdateManyWithoutFilmNestedInput
-  acteurs?: Prisma.FilmActeurUpdateManyWithoutFilmNestedInput
-  realisateurs?: Prisma.FilmRealisateurUpdateManyWithoutFilmNestedInput
-  genres?: Prisma.AppartenirUpdateManyWithoutFilmNestedInput
-  disponibilites?: Prisma.EtreDisponibleUpdateManyWithoutFilmNestedInput
-  historiques?: Prisma.HistoriqueUpdateManyWithoutFilmNestedInput
-  favoris?: Prisma.FavoriUpdateManyWithoutFilmNestedInput
-  podiums?: Prisma.PodiumUpdateManyWithoutFilmNestedInput
-}
-
-export type FilmUncheckedUpdateWithoutContenusInput = {
-  idFilm?: Prisma.IntFieldUpdateOperationsInput | number
-  idTmdbFilm?: Prisma.IntFieldUpdateOperationsInput | number
-  titreFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  dateSortieFilm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  resumeFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  bandeAnnonceFilm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  afficheFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  avis?: Prisma.AvisUncheckedUpdateManyWithoutFilmNestedInput
-  acteurs?: Prisma.FilmActeurUncheckedUpdateManyWithoutFilmNestedInput
-  realisateurs?: Prisma.FilmRealisateurUncheckedUpdateManyWithoutFilmNestedInput
-  genres?: Prisma.AppartenirUncheckedUpdateManyWithoutFilmNestedInput
-  disponibilites?: Prisma.EtreDisponibleUncheckedUpdateManyWithoutFilmNestedInput
-  historiques?: Prisma.HistoriqueUncheckedUpdateManyWithoutFilmNestedInput
-  favoris?: Prisma.FavoriUncheckedUpdateManyWithoutFilmNestedInput
-  podiums?: Prisma.PodiumUncheckedUpdateManyWithoutFilmNestedInput
-}
-
-export type FilmCreateWithoutActeursInput = {
-  idTmdbFilm: number
-  titreFilm: string
-  dateSortieFilm: Date | string
-  resumeFilm: string
-  bandeAnnonceFilm?: string | null
-  afficheFilm: string
-  avis?: Prisma.AvisCreateNestedManyWithoutFilmInput
-  realisateurs?: Prisma.FilmRealisateurCreateNestedManyWithoutFilmInput
-  contenus?: Prisma.ContenirCreateNestedManyWithoutFilmInput
-  genres?: Prisma.AppartenirCreateNestedManyWithoutFilmInput
-  disponibilites?: Prisma.EtreDisponibleCreateNestedManyWithoutFilmInput
-  historiques?: Prisma.HistoriqueCreateNestedManyWithoutFilmInput
-  favoris?: Prisma.FavoriCreateNestedManyWithoutFilmInput
-  podiums?: Prisma.PodiumCreateNestedManyWithoutFilmInput
-}
-
-export type FilmUncheckedCreateWithoutActeursInput = {
-  idFilm?: number
-  idTmdbFilm: number
-  titreFilm: string
-  dateSortieFilm: Date | string
-  resumeFilm: string
-  bandeAnnonceFilm?: string | null
-  afficheFilm: string
-  avis?: Prisma.AvisUncheckedCreateNestedManyWithoutFilmInput
-  realisateurs?: Prisma.FilmRealisateurUncheckedCreateNestedManyWithoutFilmInput
-  contenus?: Prisma.ContenirUncheckedCreateNestedManyWithoutFilmInput
-  genres?: Prisma.AppartenirUncheckedCreateNestedManyWithoutFilmInput
-  disponibilites?: Prisma.EtreDisponibleUncheckedCreateNestedManyWithoutFilmInput
-  historiques?: Prisma.HistoriqueUncheckedCreateNestedManyWithoutFilmInput
-  favoris?: Prisma.FavoriUncheckedCreateNestedManyWithoutFilmInput
-  podiums?: Prisma.PodiumUncheckedCreateNestedManyWithoutFilmInput
-}
-
-export type FilmCreateOrConnectWithoutActeursInput = {
-  where: Prisma.FilmWhereUniqueInput
-  create: Prisma.XOR<Prisma.FilmCreateWithoutActeursInput, Prisma.FilmUncheckedCreateWithoutActeursInput>
-}
-
-export type FilmUpsertWithoutActeursInput = {
-  update: Prisma.XOR<Prisma.FilmUpdateWithoutActeursInput, Prisma.FilmUncheckedUpdateWithoutActeursInput>
-  create: Prisma.XOR<Prisma.FilmCreateWithoutActeursInput, Prisma.FilmUncheckedCreateWithoutActeursInput>
-  where?: Prisma.FilmWhereInput
-}
-
-export type FilmUpdateToOneWithWhereWithoutActeursInput = {
-  where?: Prisma.FilmWhereInput
-  data: Prisma.XOR<Prisma.FilmUpdateWithoutActeursInput, Prisma.FilmUncheckedUpdateWithoutActeursInput>
-}
-
-export type FilmUpdateWithoutActeursInput = {
-  idTmdbFilm?: Prisma.IntFieldUpdateOperationsInput | number
-  titreFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  dateSortieFilm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  resumeFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  bandeAnnonceFilm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  afficheFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  avis?: Prisma.AvisUpdateManyWithoutFilmNestedInput
-  realisateurs?: Prisma.FilmRealisateurUpdateManyWithoutFilmNestedInput
-  contenus?: Prisma.ContenirUpdateManyWithoutFilmNestedInput
-  genres?: Prisma.AppartenirUpdateManyWithoutFilmNestedInput
-  disponibilites?: Prisma.EtreDisponibleUpdateManyWithoutFilmNestedInput
-  historiques?: Prisma.HistoriqueUpdateManyWithoutFilmNestedInput
-  favoris?: Prisma.FavoriUpdateManyWithoutFilmNestedInput
-  podiums?: Prisma.PodiumUpdateManyWithoutFilmNestedInput
-}
-
-export type FilmUncheckedUpdateWithoutActeursInput = {
-  idFilm?: Prisma.IntFieldUpdateOperationsInput | number
-  idTmdbFilm?: Prisma.IntFieldUpdateOperationsInput | number
-  titreFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  dateSortieFilm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  resumeFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  bandeAnnonceFilm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  afficheFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  avis?: Prisma.AvisUncheckedUpdateManyWithoutFilmNestedInput
-  realisateurs?: Prisma.FilmRealisateurUncheckedUpdateManyWithoutFilmNestedInput
-  contenus?: Prisma.ContenirUncheckedUpdateManyWithoutFilmNestedInput
-  genres?: Prisma.AppartenirUncheckedUpdateManyWithoutFilmNestedInput
-  disponibilites?: Prisma.EtreDisponibleUncheckedUpdateManyWithoutFilmNestedInput
-  historiques?: Prisma.HistoriqueUncheckedUpdateManyWithoutFilmNestedInput
-  favoris?: Prisma.FavoriUncheckedUpdateManyWithoutFilmNestedInput
-  podiums?: Prisma.PodiumUncheckedUpdateManyWithoutFilmNestedInput
-}
-
-export type FilmCreateWithoutRealisateursInput = {
-  idTmdbFilm: number
-  titreFilm: string
-  dateSortieFilm: Date | string
-  resumeFilm: string
-  bandeAnnonceFilm?: string | null
-  afficheFilm: string
-  avis?: Prisma.AvisCreateNestedManyWithoutFilmInput
-  acteurs?: Prisma.FilmActeurCreateNestedManyWithoutFilmInput
-  contenus?: Prisma.ContenirCreateNestedManyWithoutFilmInput
-  genres?: Prisma.AppartenirCreateNestedManyWithoutFilmInput
-  disponibilites?: Prisma.EtreDisponibleCreateNestedManyWithoutFilmInput
-  historiques?: Prisma.HistoriqueCreateNestedManyWithoutFilmInput
-  favoris?: Prisma.FavoriCreateNestedManyWithoutFilmInput
-  podiums?: Prisma.PodiumCreateNestedManyWithoutFilmInput
-}
-
-export type FilmUncheckedCreateWithoutRealisateursInput = {
-  idFilm?: number
-  idTmdbFilm: number
-  titreFilm: string
-  dateSortieFilm: Date | string
-  resumeFilm: string
-  bandeAnnonceFilm?: string | null
-  afficheFilm: string
-  avis?: Prisma.AvisUncheckedCreateNestedManyWithoutFilmInput
-  acteurs?: Prisma.FilmActeurUncheckedCreateNestedManyWithoutFilmInput
-  contenus?: Prisma.ContenirUncheckedCreateNestedManyWithoutFilmInput
-  genres?: Prisma.AppartenirUncheckedCreateNestedManyWithoutFilmInput
-  disponibilites?: Prisma.EtreDisponibleUncheckedCreateNestedManyWithoutFilmInput
-  historiques?: Prisma.HistoriqueUncheckedCreateNestedManyWithoutFilmInput
-  favoris?: Prisma.FavoriUncheckedCreateNestedManyWithoutFilmInput
-  podiums?: Prisma.PodiumUncheckedCreateNestedManyWithoutFilmInput
-}
-
-export type FilmCreateOrConnectWithoutRealisateursInput = {
-  where: Prisma.FilmWhereUniqueInput
-  create: Prisma.XOR<Prisma.FilmCreateWithoutRealisateursInput, Prisma.FilmUncheckedCreateWithoutRealisateursInput>
-}
-
-export type FilmUpsertWithoutRealisateursInput = {
-  update: Prisma.XOR<Prisma.FilmUpdateWithoutRealisateursInput, Prisma.FilmUncheckedUpdateWithoutRealisateursInput>
-  create: Prisma.XOR<Prisma.FilmCreateWithoutRealisateursInput, Prisma.FilmUncheckedCreateWithoutRealisateursInput>
-  where?: Prisma.FilmWhereInput
-}
-
-export type FilmUpdateToOneWithWhereWithoutRealisateursInput = {
-  where?: Prisma.FilmWhereInput
-  data: Prisma.XOR<Prisma.FilmUpdateWithoutRealisateursInput, Prisma.FilmUncheckedUpdateWithoutRealisateursInput>
-}
-
-export type FilmUpdateWithoutRealisateursInput = {
-  idTmdbFilm?: Prisma.IntFieldUpdateOperationsInput | number
-  titreFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  dateSortieFilm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  resumeFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  bandeAnnonceFilm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  afficheFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  avis?: Prisma.AvisUpdateManyWithoutFilmNestedInput
-  acteurs?: Prisma.FilmActeurUpdateManyWithoutFilmNestedInput
-  contenus?: Prisma.ContenirUpdateManyWithoutFilmNestedInput
-  genres?: Prisma.AppartenirUpdateManyWithoutFilmNestedInput
-  disponibilites?: Prisma.EtreDisponibleUpdateManyWithoutFilmNestedInput
-  historiques?: Prisma.HistoriqueUpdateManyWithoutFilmNestedInput
-  favoris?: Prisma.FavoriUpdateManyWithoutFilmNestedInput
-  podiums?: Prisma.PodiumUpdateManyWithoutFilmNestedInput
-}
-
-export type FilmUncheckedUpdateWithoutRealisateursInput = {
-  idFilm?: Prisma.IntFieldUpdateOperationsInput | number
-  idTmdbFilm?: Prisma.IntFieldUpdateOperationsInput | number
-  titreFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  dateSortieFilm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  resumeFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  bandeAnnonceFilm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  afficheFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  avis?: Prisma.AvisUncheckedUpdateManyWithoutFilmNestedInput
-  acteurs?: Prisma.FilmActeurUncheckedUpdateManyWithoutFilmNestedInput
-  contenus?: Prisma.ContenirUncheckedUpdateManyWithoutFilmNestedInput
-  genres?: Prisma.AppartenirUncheckedUpdateManyWithoutFilmNestedInput
-  disponibilites?: Prisma.EtreDisponibleUncheckedUpdateManyWithoutFilmNestedInput
-  historiques?: Prisma.HistoriqueUncheckedUpdateManyWithoutFilmNestedInput
-  favoris?: Prisma.FavoriUncheckedUpdateManyWithoutFilmNestedInput
-  podiums?: Prisma.PodiumUncheckedUpdateManyWithoutFilmNestedInput
-}
-
 export type FilmCreateWithoutAvisInput = {
-  idTmdbFilm: number
-  titreFilm: string
-  dateSortieFilm: Date | string
-  resumeFilm: string
-  bandeAnnonceFilm?: string | null
-  afficheFilm: string
-  acteurs?: Prisma.FilmActeurCreateNestedManyWithoutFilmInput
-  realisateurs?: Prisma.FilmRealisateurCreateNestedManyWithoutFilmInput
-  contenus?: Prisma.ContenirCreateNestedManyWithoutFilmInput
+  idTmdb: number
+  titre: string
+  dateSortie: Date | string
+  resume: string
+  bandeAnnonce?: string | null
+  affiche: string
   genres?: Prisma.AppartenirCreateNestedManyWithoutFilmInput
   disponibilites?: Prisma.EtreDisponibleCreateNestedManyWithoutFilmInput
-  historiques?: Prisma.HistoriqueCreateNestedManyWithoutFilmInput
-  favoris?: Prisma.FavoriCreateNestedManyWithoutFilmInput
+  acteurs?: Prisma.JouerCreateNestedManyWithoutFilmInput
+  realisateurs?: Prisma.RealiserCreateNestedManyWithoutFilmInput
+  listes?: Prisma.ContenirCreateNestedManyWithoutFilmInput
+  favoris?: Prisma.MettreEnFavoriCreateNestedManyWithoutFilmInput
   podiums?: Prisma.PodiumCreateNestedManyWithoutFilmInput
+  historiques?: Prisma.HistoriqueCreateNestedManyWithoutFilmInput
 }
 
 export type FilmUncheckedCreateWithoutAvisInput = {
-  idFilm?: number
-  idTmdbFilm: number
-  titreFilm: string
-  dateSortieFilm: Date | string
-  resumeFilm: string
-  bandeAnnonceFilm?: string | null
-  afficheFilm: string
-  acteurs?: Prisma.FilmActeurUncheckedCreateNestedManyWithoutFilmInput
-  realisateurs?: Prisma.FilmRealisateurUncheckedCreateNestedManyWithoutFilmInput
-  contenus?: Prisma.ContenirUncheckedCreateNestedManyWithoutFilmInput
+  id?: number
+  idTmdb: number
+  titre: string
+  dateSortie: Date | string
+  resume: string
+  bandeAnnonce?: string | null
+  affiche: string
   genres?: Prisma.AppartenirUncheckedCreateNestedManyWithoutFilmInput
   disponibilites?: Prisma.EtreDisponibleUncheckedCreateNestedManyWithoutFilmInput
-  historiques?: Prisma.HistoriqueUncheckedCreateNestedManyWithoutFilmInput
-  favoris?: Prisma.FavoriUncheckedCreateNestedManyWithoutFilmInput
+  acteurs?: Prisma.JouerUncheckedCreateNestedManyWithoutFilmInput
+  realisateurs?: Prisma.RealiserUncheckedCreateNestedManyWithoutFilmInput
+  listes?: Prisma.ContenirUncheckedCreateNestedManyWithoutFilmInput
+  favoris?: Prisma.MettreEnFavoriUncheckedCreateNestedManyWithoutFilmInput
   podiums?: Prisma.PodiumUncheckedCreateNestedManyWithoutFilmInput
+  historiques?: Prisma.HistoriqueUncheckedCreateNestedManyWithoutFilmInput
 }
 
 export type FilmCreateOrConnectWithoutAvisInput = {
@@ -900,244 +646,72 @@ export type FilmUpdateToOneWithWhereWithoutAvisInput = {
 }
 
 export type FilmUpdateWithoutAvisInput = {
-  idTmdbFilm?: Prisma.IntFieldUpdateOperationsInput | number
-  titreFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  dateSortieFilm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  resumeFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  bandeAnnonceFilm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  afficheFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  acteurs?: Prisma.FilmActeurUpdateManyWithoutFilmNestedInput
-  realisateurs?: Prisma.FilmRealisateurUpdateManyWithoutFilmNestedInput
-  contenus?: Prisma.ContenirUpdateManyWithoutFilmNestedInput
+  idTmdb?: Prisma.IntFieldUpdateOperationsInput | number
+  titre?: Prisma.StringFieldUpdateOperationsInput | string
+  dateSortie?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resume?: Prisma.StringFieldUpdateOperationsInput | string
+  bandeAnnonce?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  affiche?: Prisma.StringFieldUpdateOperationsInput | string
   genres?: Prisma.AppartenirUpdateManyWithoutFilmNestedInput
   disponibilites?: Prisma.EtreDisponibleUpdateManyWithoutFilmNestedInput
-  historiques?: Prisma.HistoriqueUpdateManyWithoutFilmNestedInput
-  favoris?: Prisma.FavoriUpdateManyWithoutFilmNestedInput
+  acteurs?: Prisma.JouerUpdateManyWithoutFilmNestedInput
+  realisateurs?: Prisma.RealiserUpdateManyWithoutFilmNestedInput
+  listes?: Prisma.ContenirUpdateManyWithoutFilmNestedInput
+  favoris?: Prisma.MettreEnFavoriUpdateManyWithoutFilmNestedInput
   podiums?: Prisma.PodiumUpdateManyWithoutFilmNestedInput
+  historiques?: Prisma.HistoriqueUpdateManyWithoutFilmNestedInput
 }
 
 export type FilmUncheckedUpdateWithoutAvisInput = {
-  idFilm?: Prisma.IntFieldUpdateOperationsInput | number
-  idTmdbFilm?: Prisma.IntFieldUpdateOperationsInput | number
-  titreFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  dateSortieFilm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  resumeFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  bandeAnnonceFilm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  afficheFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  acteurs?: Prisma.FilmActeurUncheckedUpdateManyWithoutFilmNestedInput
-  realisateurs?: Prisma.FilmRealisateurUncheckedUpdateManyWithoutFilmNestedInput
-  contenus?: Prisma.ContenirUncheckedUpdateManyWithoutFilmNestedInput
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  idTmdb?: Prisma.IntFieldUpdateOperationsInput | number
+  titre?: Prisma.StringFieldUpdateOperationsInput | string
+  dateSortie?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resume?: Prisma.StringFieldUpdateOperationsInput | string
+  bandeAnnonce?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  affiche?: Prisma.StringFieldUpdateOperationsInput | string
   genres?: Prisma.AppartenirUncheckedUpdateManyWithoutFilmNestedInput
   disponibilites?: Prisma.EtreDisponibleUncheckedUpdateManyWithoutFilmNestedInput
-  historiques?: Prisma.HistoriqueUncheckedUpdateManyWithoutFilmNestedInput
-  favoris?: Prisma.FavoriUncheckedUpdateManyWithoutFilmNestedInput
+  acteurs?: Prisma.JouerUncheckedUpdateManyWithoutFilmNestedInput
+  realisateurs?: Prisma.RealiserUncheckedUpdateManyWithoutFilmNestedInput
+  listes?: Prisma.ContenirUncheckedUpdateManyWithoutFilmNestedInput
+  favoris?: Prisma.MettreEnFavoriUncheckedUpdateManyWithoutFilmNestedInput
   podiums?: Prisma.PodiumUncheckedUpdateManyWithoutFilmNestedInput
-}
-
-export type FilmCreateWithoutGenresInput = {
-  idTmdbFilm: number
-  titreFilm: string
-  dateSortieFilm: Date | string
-  resumeFilm: string
-  bandeAnnonceFilm?: string | null
-  afficheFilm: string
-  avis?: Prisma.AvisCreateNestedManyWithoutFilmInput
-  acteurs?: Prisma.FilmActeurCreateNestedManyWithoutFilmInput
-  realisateurs?: Prisma.FilmRealisateurCreateNestedManyWithoutFilmInput
-  contenus?: Prisma.ContenirCreateNestedManyWithoutFilmInput
-  disponibilites?: Prisma.EtreDisponibleCreateNestedManyWithoutFilmInput
-  historiques?: Prisma.HistoriqueCreateNestedManyWithoutFilmInput
-  favoris?: Prisma.FavoriCreateNestedManyWithoutFilmInput
-  podiums?: Prisma.PodiumCreateNestedManyWithoutFilmInput
-}
-
-export type FilmUncheckedCreateWithoutGenresInput = {
-  idFilm?: number
-  idTmdbFilm: number
-  titreFilm: string
-  dateSortieFilm: Date | string
-  resumeFilm: string
-  bandeAnnonceFilm?: string | null
-  afficheFilm: string
-  avis?: Prisma.AvisUncheckedCreateNestedManyWithoutFilmInput
-  acteurs?: Prisma.FilmActeurUncheckedCreateNestedManyWithoutFilmInput
-  realisateurs?: Prisma.FilmRealisateurUncheckedCreateNestedManyWithoutFilmInput
-  contenus?: Prisma.ContenirUncheckedCreateNestedManyWithoutFilmInput
-  disponibilites?: Prisma.EtreDisponibleUncheckedCreateNestedManyWithoutFilmInput
-  historiques?: Prisma.HistoriqueUncheckedCreateNestedManyWithoutFilmInput
-  favoris?: Prisma.FavoriUncheckedCreateNestedManyWithoutFilmInput
-  podiums?: Prisma.PodiumUncheckedCreateNestedManyWithoutFilmInput
-}
-
-export type FilmCreateOrConnectWithoutGenresInput = {
-  where: Prisma.FilmWhereUniqueInput
-  create: Prisma.XOR<Prisma.FilmCreateWithoutGenresInput, Prisma.FilmUncheckedCreateWithoutGenresInput>
-}
-
-export type FilmUpsertWithoutGenresInput = {
-  update: Prisma.XOR<Prisma.FilmUpdateWithoutGenresInput, Prisma.FilmUncheckedUpdateWithoutGenresInput>
-  create: Prisma.XOR<Prisma.FilmCreateWithoutGenresInput, Prisma.FilmUncheckedCreateWithoutGenresInput>
-  where?: Prisma.FilmWhereInput
-}
-
-export type FilmUpdateToOneWithWhereWithoutGenresInput = {
-  where?: Prisma.FilmWhereInput
-  data: Prisma.XOR<Prisma.FilmUpdateWithoutGenresInput, Prisma.FilmUncheckedUpdateWithoutGenresInput>
-}
-
-export type FilmUpdateWithoutGenresInput = {
-  idTmdbFilm?: Prisma.IntFieldUpdateOperationsInput | number
-  titreFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  dateSortieFilm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  resumeFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  bandeAnnonceFilm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  afficheFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  avis?: Prisma.AvisUpdateManyWithoutFilmNestedInput
-  acteurs?: Prisma.FilmActeurUpdateManyWithoutFilmNestedInput
-  realisateurs?: Prisma.FilmRealisateurUpdateManyWithoutFilmNestedInput
-  contenus?: Prisma.ContenirUpdateManyWithoutFilmNestedInput
-  disponibilites?: Prisma.EtreDisponibleUpdateManyWithoutFilmNestedInput
-  historiques?: Prisma.HistoriqueUpdateManyWithoutFilmNestedInput
-  favoris?: Prisma.FavoriUpdateManyWithoutFilmNestedInput
-  podiums?: Prisma.PodiumUpdateManyWithoutFilmNestedInput
-}
-
-export type FilmUncheckedUpdateWithoutGenresInput = {
-  idFilm?: Prisma.IntFieldUpdateOperationsInput | number
-  idTmdbFilm?: Prisma.IntFieldUpdateOperationsInput | number
-  titreFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  dateSortieFilm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  resumeFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  bandeAnnonceFilm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  afficheFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  avis?: Prisma.AvisUncheckedUpdateManyWithoutFilmNestedInput
-  acteurs?: Prisma.FilmActeurUncheckedUpdateManyWithoutFilmNestedInput
-  realisateurs?: Prisma.FilmRealisateurUncheckedUpdateManyWithoutFilmNestedInput
-  contenus?: Prisma.ContenirUncheckedUpdateManyWithoutFilmNestedInput
-  disponibilites?: Prisma.EtreDisponibleUncheckedUpdateManyWithoutFilmNestedInput
   historiques?: Prisma.HistoriqueUncheckedUpdateManyWithoutFilmNestedInput
-  favoris?: Prisma.FavoriUncheckedUpdateManyWithoutFilmNestedInput
-  podiums?: Prisma.PodiumUncheckedUpdateManyWithoutFilmNestedInput
-}
-
-export type FilmCreateWithoutDisponibilitesInput = {
-  idTmdbFilm: number
-  titreFilm: string
-  dateSortieFilm: Date | string
-  resumeFilm: string
-  bandeAnnonceFilm?: string | null
-  afficheFilm: string
-  avis?: Prisma.AvisCreateNestedManyWithoutFilmInput
-  acteurs?: Prisma.FilmActeurCreateNestedManyWithoutFilmInput
-  realisateurs?: Prisma.FilmRealisateurCreateNestedManyWithoutFilmInput
-  contenus?: Prisma.ContenirCreateNestedManyWithoutFilmInput
-  genres?: Prisma.AppartenirCreateNestedManyWithoutFilmInput
-  historiques?: Prisma.HistoriqueCreateNestedManyWithoutFilmInput
-  favoris?: Prisma.FavoriCreateNestedManyWithoutFilmInput
-  podiums?: Prisma.PodiumCreateNestedManyWithoutFilmInput
-}
-
-export type FilmUncheckedCreateWithoutDisponibilitesInput = {
-  idFilm?: number
-  idTmdbFilm: number
-  titreFilm: string
-  dateSortieFilm: Date | string
-  resumeFilm: string
-  bandeAnnonceFilm?: string | null
-  afficheFilm: string
-  avis?: Prisma.AvisUncheckedCreateNestedManyWithoutFilmInput
-  acteurs?: Prisma.FilmActeurUncheckedCreateNestedManyWithoutFilmInput
-  realisateurs?: Prisma.FilmRealisateurUncheckedCreateNestedManyWithoutFilmInput
-  contenus?: Prisma.ContenirUncheckedCreateNestedManyWithoutFilmInput
-  genres?: Prisma.AppartenirUncheckedCreateNestedManyWithoutFilmInput
-  historiques?: Prisma.HistoriqueUncheckedCreateNestedManyWithoutFilmInput
-  favoris?: Prisma.FavoriUncheckedCreateNestedManyWithoutFilmInput
-  podiums?: Prisma.PodiumUncheckedCreateNestedManyWithoutFilmInput
-}
-
-export type FilmCreateOrConnectWithoutDisponibilitesInput = {
-  where: Prisma.FilmWhereUniqueInput
-  create: Prisma.XOR<Prisma.FilmCreateWithoutDisponibilitesInput, Prisma.FilmUncheckedCreateWithoutDisponibilitesInput>
-}
-
-export type FilmUpsertWithoutDisponibilitesInput = {
-  update: Prisma.XOR<Prisma.FilmUpdateWithoutDisponibilitesInput, Prisma.FilmUncheckedUpdateWithoutDisponibilitesInput>
-  create: Prisma.XOR<Prisma.FilmCreateWithoutDisponibilitesInput, Prisma.FilmUncheckedCreateWithoutDisponibilitesInput>
-  where?: Prisma.FilmWhereInput
-}
-
-export type FilmUpdateToOneWithWhereWithoutDisponibilitesInput = {
-  where?: Prisma.FilmWhereInput
-  data: Prisma.XOR<Prisma.FilmUpdateWithoutDisponibilitesInput, Prisma.FilmUncheckedUpdateWithoutDisponibilitesInput>
-}
-
-export type FilmUpdateWithoutDisponibilitesInput = {
-  idTmdbFilm?: Prisma.IntFieldUpdateOperationsInput | number
-  titreFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  dateSortieFilm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  resumeFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  bandeAnnonceFilm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  afficheFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  avis?: Prisma.AvisUpdateManyWithoutFilmNestedInput
-  acteurs?: Prisma.FilmActeurUpdateManyWithoutFilmNestedInput
-  realisateurs?: Prisma.FilmRealisateurUpdateManyWithoutFilmNestedInput
-  contenus?: Prisma.ContenirUpdateManyWithoutFilmNestedInput
-  genres?: Prisma.AppartenirUpdateManyWithoutFilmNestedInput
-  historiques?: Prisma.HistoriqueUpdateManyWithoutFilmNestedInput
-  favoris?: Prisma.FavoriUpdateManyWithoutFilmNestedInput
-  podiums?: Prisma.PodiumUpdateManyWithoutFilmNestedInput
-}
-
-export type FilmUncheckedUpdateWithoutDisponibilitesInput = {
-  idFilm?: Prisma.IntFieldUpdateOperationsInput | number
-  idTmdbFilm?: Prisma.IntFieldUpdateOperationsInput | number
-  titreFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  dateSortieFilm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  resumeFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  bandeAnnonceFilm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  afficheFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  avis?: Prisma.AvisUncheckedUpdateManyWithoutFilmNestedInput
-  acteurs?: Prisma.FilmActeurUncheckedUpdateManyWithoutFilmNestedInput
-  realisateurs?: Prisma.FilmRealisateurUncheckedUpdateManyWithoutFilmNestedInput
-  contenus?: Prisma.ContenirUncheckedUpdateManyWithoutFilmNestedInput
-  genres?: Prisma.AppartenirUncheckedUpdateManyWithoutFilmNestedInput
-  historiques?: Prisma.HistoriqueUncheckedUpdateManyWithoutFilmNestedInput
-  favoris?: Prisma.FavoriUncheckedUpdateManyWithoutFilmNestedInput
-  podiums?: Prisma.PodiumUncheckedUpdateManyWithoutFilmNestedInput
 }
 
 export type FilmCreateWithoutHistoriquesInput = {
-  idTmdbFilm: number
-  titreFilm: string
-  dateSortieFilm: Date | string
-  resumeFilm: string
-  bandeAnnonceFilm?: string | null
-  afficheFilm: string
-  avis?: Prisma.AvisCreateNestedManyWithoutFilmInput
-  acteurs?: Prisma.FilmActeurCreateNestedManyWithoutFilmInput
-  realisateurs?: Prisma.FilmRealisateurCreateNestedManyWithoutFilmInput
-  contenus?: Prisma.ContenirCreateNestedManyWithoutFilmInput
+  idTmdb: number
+  titre: string
+  dateSortie: Date | string
+  resume: string
+  bandeAnnonce?: string | null
+  affiche: string
   genres?: Prisma.AppartenirCreateNestedManyWithoutFilmInput
   disponibilites?: Prisma.EtreDisponibleCreateNestedManyWithoutFilmInput
-  favoris?: Prisma.FavoriCreateNestedManyWithoutFilmInput
+  acteurs?: Prisma.JouerCreateNestedManyWithoutFilmInput
+  realisateurs?: Prisma.RealiserCreateNestedManyWithoutFilmInput
+  avis?: Prisma.AvisCreateNestedManyWithoutFilmInput
+  listes?: Prisma.ContenirCreateNestedManyWithoutFilmInput
+  favoris?: Prisma.MettreEnFavoriCreateNestedManyWithoutFilmInput
   podiums?: Prisma.PodiumCreateNestedManyWithoutFilmInput
 }
 
 export type FilmUncheckedCreateWithoutHistoriquesInput = {
-  idFilm?: number
-  idTmdbFilm: number
-  titreFilm: string
-  dateSortieFilm: Date | string
-  resumeFilm: string
-  bandeAnnonceFilm?: string | null
-  afficheFilm: string
-  avis?: Prisma.AvisUncheckedCreateNestedManyWithoutFilmInput
-  acteurs?: Prisma.FilmActeurUncheckedCreateNestedManyWithoutFilmInput
-  realisateurs?: Prisma.FilmRealisateurUncheckedCreateNestedManyWithoutFilmInput
-  contenus?: Prisma.ContenirUncheckedCreateNestedManyWithoutFilmInput
+  id?: number
+  idTmdb: number
+  titre: string
+  dateSortie: Date | string
+  resume: string
+  bandeAnnonce?: string | null
+  affiche: string
   genres?: Prisma.AppartenirUncheckedCreateNestedManyWithoutFilmInput
   disponibilites?: Prisma.EtreDisponibleUncheckedCreateNestedManyWithoutFilmInput
-  favoris?: Prisma.FavoriUncheckedCreateNestedManyWithoutFilmInput
+  acteurs?: Prisma.JouerUncheckedCreateNestedManyWithoutFilmInput
+  realisateurs?: Prisma.RealiserUncheckedCreateNestedManyWithoutFilmInput
+  avis?: Prisma.AvisUncheckedCreateNestedManyWithoutFilmInput
+  listes?: Prisma.ContenirUncheckedCreateNestedManyWithoutFilmInput
+  favoris?: Prisma.MettreEnFavoriUncheckedCreateNestedManyWithoutFilmInput
   podiums?: Prisma.PodiumUncheckedCreateNestedManyWithoutFilmInput
 }
 
@@ -1158,73 +732,503 @@ export type FilmUpdateToOneWithWhereWithoutHistoriquesInput = {
 }
 
 export type FilmUpdateWithoutHistoriquesInput = {
-  idTmdbFilm?: Prisma.IntFieldUpdateOperationsInput | number
-  titreFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  dateSortieFilm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  resumeFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  bandeAnnonceFilm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  afficheFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  avis?: Prisma.AvisUpdateManyWithoutFilmNestedInput
-  acteurs?: Prisma.FilmActeurUpdateManyWithoutFilmNestedInput
-  realisateurs?: Prisma.FilmRealisateurUpdateManyWithoutFilmNestedInput
-  contenus?: Prisma.ContenirUpdateManyWithoutFilmNestedInput
+  idTmdb?: Prisma.IntFieldUpdateOperationsInput | number
+  titre?: Prisma.StringFieldUpdateOperationsInput | string
+  dateSortie?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resume?: Prisma.StringFieldUpdateOperationsInput | string
+  bandeAnnonce?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  affiche?: Prisma.StringFieldUpdateOperationsInput | string
   genres?: Prisma.AppartenirUpdateManyWithoutFilmNestedInput
   disponibilites?: Prisma.EtreDisponibleUpdateManyWithoutFilmNestedInput
-  favoris?: Prisma.FavoriUpdateManyWithoutFilmNestedInput
+  acteurs?: Prisma.JouerUpdateManyWithoutFilmNestedInput
+  realisateurs?: Prisma.RealiserUpdateManyWithoutFilmNestedInput
+  avis?: Prisma.AvisUpdateManyWithoutFilmNestedInput
+  listes?: Prisma.ContenirUpdateManyWithoutFilmNestedInput
+  favoris?: Prisma.MettreEnFavoriUpdateManyWithoutFilmNestedInput
   podiums?: Prisma.PodiumUpdateManyWithoutFilmNestedInput
 }
 
 export type FilmUncheckedUpdateWithoutHistoriquesInput = {
-  idFilm?: Prisma.IntFieldUpdateOperationsInput | number
-  idTmdbFilm?: Prisma.IntFieldUpdateOperationsInput | number
-  titreFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  dateSortieFilm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  resumeFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  bandeAnnonceFilm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  afficheFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  avis?: Prisma.AvisUncheckedUpdateManyWithoutFilmNestedInput
-  acteurs?: Prisma.FilmActeurUncheckedUpdateManyWithoutFilmNestedInput
-  realisateurs?: Prisma.FilmRealisateurUncheckedUpdateManyWithoutFilmNestedInput
-  contenus?: Prisma.ContenirUncheckedUpdateManyWithoutFilmNestedInput
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  idTmdb?: Prisma.IntFieldUpdateOperationsInput | number
+  titre?: Prisma.StringFieldUpdateOperationsInput | string
+  dateSortie?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resume?: Prisma.StringFieldUpdateOperationsInput | string
+  bandeAnnonce?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  affiche?: Prisma.StringFieldUpdateOperationsInput | string
   genres?: Prisma.AppartenirUncheckedUpdateManyWithoutFilmNestedInput
   disponibilites?: Prisma.EtreDisponibleUncheckedUpdateManyWithoutFilmNestedInput
-  favoris?: Prisma.FavoriUncheckedUpdateManyWithoutFilmNestedInput
+  acteurs?: Prisma.JouerUncheckedUpdateManyWithoutFilmNestedInput
+  realisateurs?: Prisma.RealiserUncheckedUpdateManyWithoutFilmNestedInput
+  avis?: Prisma.AvisUncheckedUpdateManyWithoutFilmNestedInput
+  listes?: Prisma.ContenirUncheckedUpdateManyWithoutFilmNestedInput
+  favoris?: Prisma.MettreEnFavoriUncheckedUpdateManyWithoutFilmNestedInput
   podiums?: Prisma.PodiumUncheckedUpdateManyWithoutFilmNestedInput
 }
 
-export type FilmCreateWithoutFavorisInput = {
-  idTmdbFilm: number
-  titreFilm: string
-  dateSortieFilm: Date | string
-  resumeFilm: string
-  bandeAnnonceFilm?: string | null
-  afficheFilm: string
+export type FilmCreateWithoutGenresInput = {
+  idTmdb: number
+  titre: string
+  dateSortie: Date | string
+  resume: string
+  bandeAnnonce?: string | null
+  affiche: string
+  disponibilites?: Prisma.EtreDisponibleCreateNestedManyWithoutFilmInput
+  acteurs?: Prisma.JouerCreateNestedManyWithoutFilmInput
+  realisateurs?: Prisma.RealiserCreateNestedManyWithoutFilmInput
   avis?: Prisma.AvisCreateNestedManyWithoutFilmInput
-  acteurs?: Prisma.FilmActeurCreateNestedManyWithoutFilmInput
-  realisateurs?: Prisma.FilmRealisateurCreateNestedManyWithoutFilmInput
-  contenus?: Prisma.ContenirCreateNestedManyWithoutFilmInput
+  listes?: Prisma.ContenirCreateNestedManyWithoutFilmInput
+  favoris?: Prisma.MettreEnFavoriCreateNestedManyWithoutFilmInput
+  podiums?: Prisma.PodiumCreateNestedManyWithoutFilmInput
+  historiques?: Prisma.HistoriqueCreateNestedManyWithoutFilmInput
+}
+
+export type FilmUncheckedCreateWithoutGenresInput = {
+  id?: number
+  idTmdb: number
+  titre: string
+  dateSortie: Date | string
+  resume: string
+  bandeAnnonce?: string | null
+  affiche: string
+  disponibilites?: Prisma.EtreDisponibleUncheckedCreateNestedManyWithoutFilmInput
+  acteurs?: Prisma.JouerUncheckedCreateNestedManyWithoutFilmInput
+  realisateurs?: Prisma.RealiserUncheckedCreateNestedManyWithoutFilmInput
+  avis?: Prisma.AvisUncheckedCreateNestedManyWithoutFilmInput
+  listes?: Prisma.ContenirUncheckedCreateNestedManyWithoutFilmInput
+  favoris?: Prisma.MettreEnFavoriUncheckedCreateNestedManyWithoutFilmInput
+  podiums?: Prisma.PodiumUncheckedCreateNestedManyWithoutFilmInput
+  historiques?: Prisma.HistoriqueUncheckedCreateNestedManyWithoutFilmInput
+}
+
+export type FilmCreateOrConnectWithoutGenresInput = {
+  where: Prisma.FilmWhereUniqueInput
+  create: Prisma.XOR<Prisma.FilmCreateWithoutGenresInput, Prisma.FilmUncheckedCreateWithoutGenresInput>
+}
+
+export type FilmUpsertWithoutGenresInput = {
+  update: Prisma.XOR<Prisma.FilmUpdateWithoutGenresInput, Prisma.FilmUncheckedUpdateWithoutGenresInput>
+  create: Prisma.XOR<Prisma.FilmCreateWithoutGenresInput, Prisma.FilmUncheckedCreateWithoutGenresInput>
+  where?: Prisma.FilmWhereInput
+}
+
+export type FilmUpdateToOneWithWhereWithoutGenresInput = {
+  where?: Prisma.FilmWhereInput
+  data: Prisma.XOR<Prisma.FilmUpdateWithoutGenresInput, Prisma.FilmUncheckedUpdateWithoutGenresInput>
+}
+
+export type FilmUpdateWithoutGenresInput = {
+  idTmdb?: Prisma.IntFieldUpdateOperationsInput | number
+  titre?: Prisma.StringFieldUpdateOperationsInput | string
+  dateSortie?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resume?: Prisma.StringFieldUpdateOperationsInput | string
+  bandeAnnonce?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  affiche?: Prisma.StringFieldUpdateOperationsInput | string
+  disponibilites?: Prisma.EtreDisponibleUpdateManyWithoutFilmNestedInput
+  acteurs?: Prisma.JouerUpdateManyWithoutFilmNestedInput
+  realisateurs?: Prisma.RealiserUpdateManyWithoutFilmNestedInput
+  avis?: Prisma.AvisUpdateManyWithoutFilmNestedInput
+  listes?: Prisma.ContenirUpdateManyWithoutFilmNestedInput
+  favoris?: Prisma.MettreEnFavoriUpdateManyWithoutFilmNestedInput
+  podiums?: Prisma.PodiumUpdateManyWithoutFilmNestedInput
+  historiques?: Prisma.HistoriqueUpdateManyWithoutFilmNestedInput
+}
+
+export type FilmUncheckedUpdateWithoutGenresInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  idTmdb?: Prisma.IntFieldUpdateOperationsInput | number
+  titre?: Prisma.StringFieldUpdateOperationsInput | string
+  dateSortie?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resume?: Prisma.StringFieldUpdateOperationsInput | string
+  bandeAnnonce?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  affiche?: Prisma.StringFieldUpdateOperationsInput | string
+  disponibilites?: Prisma.EtreDisponibleUncheckedUpdateManyWithoutFilmNestedInput
+  acteurs?: Prisma.JouerUncheckedUpdateManyWithoutFilmNestedInput
+  realisateurs?: Prisma.RealiserUncheckedUpdateManyWithoutFilmNestedInput
+  avis?: Prisma.AvisUncheckedUpdateManyWithoutFilmNestedInput
+  listes?: Prisma.ContenirUncheckedUpdateManyWithoutFilmNestedInput
+  favoris?: Prisma.MettreEnFavoriUncheckedUpdateManyWithoutFilmNestedInput
+  podiums?: Prisma.PodiumUncheckedUpdateManyWithoutFilmNestedInput
+  historiques?: Prisma.HistoriqueUncheckedUpdateManyWithoutFilmNestedInput
+}
+
+export type FilmCreateWithoutDisponibilitesInput = {
+  idTmdb: number
+  titre: string
+  dateSortie: Date | string
+  resume: string
+  bandeAnnonce?: string | null
+  affiche: string
+  genres?: Prisma.AppartenirCreateNestedManyWithoutFilmInput
+  acteurs?: Prisma.JouerCreateNestedManyWithoutFilmInput
+  realisateurs?: Prisma.RealiserCreateNestedManyWithoutFilmInput
+  avis?: Prisma.AvisCreateNestedManyWithoutFilmInput
+  listes?: Prisma.ContenirCreateNestedManyWithoutFilmInput
+  favoris?: Prisma.MettreEnFavoriCreateNestedManyWithoutFilmInput
+  podiums?: Prisma.PodiumCreateNestedManyWithoutFilmInput
+  historiques?: Prisma.HistoriqueCreateNestedManyWithoutFilmInput
+}
+
+export type FilmUncheckedCreateWithoutDisponibilitesInput = {
+  id?: number
+  idTmdb: number
+  titre: string
+  dateSortie: Date | string
+  resume: string
+  bandeAnnonce?: string | null
+  affiche: string
+  genres?: Prisma.AppartenirUncheckedCreateNestedManyWithoutFilmInput
+  acteurs?: Prisma.JouerUncheckedCreateNestedManyWithoutFilmInput
+  realisateurs?: Prisma.RealiserUncheckedCreateNestedManyWithoutFilmInput
+  avis?: Prisma.AvisUncheckedCreateNestedManyWithoutFilmInput
+  listes?: Prisma.ContenirUncheckedCreateNestedManyWithoutFilmInput
+  favoris?: Prisma.MettreEnFavoriUncheckedCreateNestedManyWithoutFilmInput
+  podiums?: Prisma.PodiumUncheckedCreateNestedManyWithoutFilmInput
+  historiques?: Prisma.HistoriqueUncheckedCreateNestedManyWithoutFilmInput
+}
+
+export type FilmCreateOrConnectWithoutDisponibilitesInput = {
+  where: Prisma.FilmWhereUniqueInput
+  create: Prisma.XOR<Prisma.FilmCreateWithoutDisponibilitesInput, Prisma.FilmUncheckedCreateWithoutDisponibilitesInput>
+}
+
+export type FilmUpsertWithoutDisponibilitesInput = {
+  update: Prisma.XOR<Prisma.FilmUpdateWithoutDisponibilitesInput, Prisma.FilmUncheckedUpdateWithoutDisponibilitesInput>
+  create: Prisma.XOR<Prisma.FilmCreateWithoutDisponibilitesInput, Prisma.FilmUncheckedCreateWithoutDisponibilitesInput>
+  where?: Prisma.FilmWhereInput
+}
+
+export type FilmUpdateToOneWithWhereWithoutDisponibilitesInput = {
+  where?: Prisma.FilmWhereInput
+  data: Prisma.XOR<Prisma.FilmUpdateWithoutDisponibilitesInput, Prisma.FilmUncheckedUpdateWithoutDisponibilitesInput>
+}
+
+export type FilmUpdateWithoutDisponibilitesInput = {
+  idTmdb?: Prisma.IntFieldUpdateOperationsInput | number
+  titre?: Prisma.StringFieldUpdateOperationsInput | string
+  dateSortie?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resume?: Prisma.StringFieldUpdateOperationsInput | string
+  bandeAnnonce?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  affiche?: Prisma.StringFieldUpdateOperationsInput | string
+  genres?: Prisma.AppartenirUpdateManyWithoutFilmNestedInput
+  acteurs?: Prisma.JouerUpdateManyWithoutFilmNestedInput
+  realisateurs?: Prisma.RealiserUpdateManyWithoutFilmNestedInput
+  avis?: Prisma.AvisUpdateManyWithoutFilmNestedInput
+  listes?: Prisma.ContenirUpdateManyWithoutFilmNestedInput
+  favoris?: Prisma.MettreEnFavoriUpdateManyWithoutFilmNestedInput
+  podiums?: Prisma.PodiumUpdateManyWithoutFilmNestedInput
+  historiques?: Prisma.HistoriqueUpdateManyWithoutFilmNestedInput
+}
+
+export type FilmUncheckedUpdateWithoutDisponibilitesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  idTmdb?: Prisma.IntFieldUpdateOperationsInput | number
+  titre?: Prisma.StringFieldUpdateOperationsInput | string
+  dateSortie?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resume?: Prisma.StringFieldUpdateOperationsInput | string
+  bandeAnnonce?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  affiche?: Prisma.StringFieldUpdateOperationsInput | string
+  genres?: Prisma.AppartenirUncheckedUpdateManyWithoutFilmNestedInput
+  acteurs?: Prisma.JouerUncheckedUpdateManyWithoutFilmNestedInput
+  realisateurs?: Prisma.RealiserUncheckedUpdateManyWithoutFilmNestedInput
+  avis?: Prisma.AvisUncheckedUpdateManyWithoutFilmNestedInput
+  listes?: Prisma.ContenirUncheckedUpdateManyWithoutFilmNestedInput
+  favoris?: Prisma.MettreEnFavoriUncheckedUpdateManyWithoutFilmNestedInput
+  podiums?: Prisma.PodiumUncheckedUpdateManyWithoutFilmNestedInput
+  historiques?: Prisma.HistoriqueUncheckedUpdateManyWithoutFilmNestedInput
+}
+
+export type FilmCreateWithoutActeursInput = {
+  idTmdb: number
+  titre: string
+  dateSortie: Date | string
+  resume: string
+  bandeAnnonce?: string | null
+  affiche: string
   genres?: Prisma.AppartenirCreateNestedManyWithoutFilmInput
   disponibilites?: Prisma.EtreDisponibleCreateNestedManyWithoutFilmInput
-  historiques?: Prisma.HistoriqueCreateNestedManyWithoutFilmInput
+  realisateurs?: Prisma.RealiserCreateNestedManyWithoutFilmInput
+  avis?: Prisma.AvisCreateNestedManyWithoutFilmInput
+  listes?: Prisma.ContenirCreateNestedManyWithoutFilmInput
+  favoris?: Prisma.MettreEnFavoriCreateNestedManyWithoutFilmInput
   podiums?: Prisma.PodiumCreateNestedManyWithoutFilmInput
+  historiques?: Prisma.HistoriqueCreateNestedManyWithoutFilmInput
+}
+
+export type FilmUncheckedCreateWithoutActeursInput = {
+  id?: number
+  idTmdb: number
+  titre: string
+  dateSortie: Date | string
+  resume: string
+  bandeAnnonce?: string | null
+  affiche: string
+  genres?: Prisma.AppartenirUncheckedCreateNestedManyWithoutFilmInput
+  disponibilites?: Prisma.EtreDisponibleUncheckedCreateNestedManyWithoutFilmInput
+  realisateurs?: Prisma.RealiserUncheckedCreateNestedManyWithoutFilmInput
+  avis?: Prisma.AvisUncheckedCreateNestedManyWithoutFilmInput
+  listes?: Prisma.ContenirUncheckedCreateNestedManyWithoutFilmInput
+  favoris?: Prisma.MettreEnFavoriUncheckedCreateNestedManyWithoutFilmInput
+  podiums?: Prisma.PodiumUncheckedCreateNestedManyWithoutFilmInput
+  historiques?: Prisma.HistoriqueUncheckedCreateNestedManyWithoutFilmInput
+}
+
+export type FilmCreateOrConnectWithoutActeursInput = {
+  where: Prisma.FilmWhereUniqueInput
+  create: Prisma.XOR<Prisma.FilmCreateWithoutActeursInput, Prisma.FilmUncheckedCreateWithoutActeursInput>
+}
+
+export type FilmUpsertWithoutActeursInput = {
+  update: Prisma.XOR<Prisma.FilmUpdateWithoutActeursInput, Prisma.FilmUncheckedUpdateWithoutActeursInput>
+  create: Prisma.XOR<Prisma.FilmCreateWithoutActeursInput, Prisma.FilmUncheckedCreateWithoutActeursInput>
+  where?: Prisma.FilmWhereInput
+}
+
+export type FilmUpdateToOneWithWhereWithoutActeursInput = {
+  where?: Prisma.FilmWhereInput
+  data: Prisma.XOR<Prisma.FilmUpdateWithoutActeursInput, Prisma.FilmUncheckedUpdateWithoutActeursInput>
+}
+
+export type FilmUpdateWithoutActeursInput = {
+  idTmdb?: Prisma.IntFieldUpdateOperationsInput | number
+  titre?: Prisma.StringFieldUpdateOperationsInput | string
+  dateSortie?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resume?: Prisma.StringFieldUpdateOperationsInput | string
+  bandeAnnonce?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  affiche?: Prisma.StringFieldUpdateOperationsInput | string
+  genres?: Prisma.AppartenirUpdateManyWithoutFilmNestedInput
+  disponibilites?: Prisma.EtreDisponibleUpdateManyWithoutFilmNestedInput
+  realisateurs?: Prisma.RealiserUpdateManyWithoutFilmNestedInput
+  avis?: Prisma.AvisUpdateManyWithoutFilmNestedInput
+  listes?: Prisma.ContenirUpdateManyWithoutFilmNestedInput
+  favoris?: Prisma.MettreEnFavoriUpdateManyWithoutFilmNestedInput
+  podiums?: Prisma.PodiumUpdateManyWithoutFilmNestedInput
+  historiques?: Prisma.HistoriqueUpdateManyWithoutFilmNestedInput
+}
+
+export type FilmUncheckedUpdateWithoutActeursInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  idTmdb?: Prisma.IntFieldUpdateOperationsInput | number
+  titre?: Prisma.StringFieldUpdateOperationsInput | string
+  dateSortie?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resume?: Prisma.StringFieldUpdateOperationsInput | string
+  bandeAnnonce?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  affiche?: Prisma.StringFieldUpdateOperationsInput | string
+  genres?: Prisma.AppartenirUncheckedUpdateManyWithoutFilmNestedInput
+  disponibilites?: Prisma.EtreDisponibleUncheckedUpdateManyWithoutFilmNestedInput
+  realisateurs?: Prisma.RealiserUncheckedUpdateManyWithoutFilmNestedInput
+  avis?: Prisma.AvisUncheckedUpdateManyWithoutFilmNestedInput
+  listes?: Prisma.ContenirUncheckedUpdateManyWithoutFilmNestedInput
+  favoris?: Prisma.MettreEnFavoriUncheckedUpdateManyWithoutFilmNestedInput
+  podiums?: Prisma.PodiumUncheckedUpdateManyWithoutFilmNestedInput
+  historiques?: Prisma.HistoriqueUncheckedUpdateManyWithoutFilmNestedInput
+}
+
+export type FilmCreateWithoutRealisateursInput = {
+  idTmdb: number
+  titre: string
+  dateSortie: Date | string
+  resume: string
+  bandeAnnonce?: string | null
+  affiche: string
+  genres?: Prisma.AppartenirCreateNestedManyWithoutFilmInput
+  disponibilites?: Prisma.EtreDisponibleCreateNestedManyWithoutFilmInput
+  acteurs?: Prisma.JouerCreateNestedManyWithoutFilmInput
+  avis?: Prisma.AvisCreateNestedManyWithoutFilmInput
+  listes?: Prisma.ContenirCreateNestedManyWithoutFilmInput
+  favoris?: Prisma.MettreEnFavoriCreateNestedManyWithoutFilmInput
+  podiums?: Prisma.PodiumCreateNestedManyWithoutFilmInput
+  historiques?: Prisma.HistoriqueCreateNestedManyWithoutFilmInput
+}
+
+export type FilmUncheckedCreateWithoutRealisateursInput = {
+  id?: number
+  idTmdb: number
+  titre: string
+  dateSortie: Date | string
+  resume: string
+  bandeAnnonce?: string | null
+  affiche: string
+  genres?: Prisma.AppartenirUncheckedCreateNestedManyWithoutFilmInput
+  disponibilites?: Prisma.EtreDisponibleUncheckedCreateNestedManyWithoutFilmInput
+  acteurs?: Prisma.JouerUncheckedCreateNestedManyWithoutFilmInput
+  avis?: Prisma.AvisUncheckedCreateNestedManyWithoutFilmInput
+  listes?: Prisma.ContenirUncheckedCreateNestedManyWithoutFilmInput
+  favoris?: Prisma.MettreEnFavoriUncheckedCreateNestedManyWithoutFilmInput
+  podiums?: Prisma.PodiumUncheckedCreateNestedManyWithoutFilmInput
+  historiques?: Prisma.HistoriqueUncheckedCreateNestedManyWithoutFilmInput
+}
+
+export type FilmCreateOrConnectWithoutRealisateursInput = {
+  where: Prisma.FilmWhereUniqueInput
+  create: Prisma.XOR<Prisma.FilmCreateWithoutRealisateursInput, Prisma.FilmUncheckedCreateWithoutRealisateursInput>
+}
+
+export type FilmUpsertWithoutRealisateursInput = {
+  update: Prisma.XOR<Prisma.FilmUpdateWithoutRealisateursInput, Prisma.FilmUncheckedUpdateWithoutRealisateursInput>
+  create: Prisma.XOR<Prisma.FilmCreateWithoutRealisateursInput, Prisma.FilmUncheckedCreateWithoutRealisateursInput>
+  where?: Prisma.FilmWhereInput
+}
+
+export type FilmUpdateToOneWithWhereWithoutRealisateursInput = {
+  where?: Prisma.FilmWhereInput
+  data: Prisma.XOR<Prisma.FilmUpdateWithoutRealisateursInput, Prisma.FilmUncheckedUpdateWithoutRealisateursInput>
+}
+
+export type FilmUpdateWithoutRealisateursInput = {
+  idTmdb?: Prisma.IntFieldUpdateOperationsInput | number
+  titre?: Prisma.StringFieldUpdateOperationsInput | string
+  dateSortie?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resume?: Prisma.StringFieldUpdateOperationsInput | string
+  bandeAnnonce?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  affiche?: Prisma.StringFieldUpdateOperationsInput | string
+  genres?: Prisma.AppartenirUpdateManyWithoutFilmNestedInput
+  disponibilites?: Prisma.EtreDisponibleUpdateManyWithoutFilmNestedInput
+  acteurs?: Prisma.JouerUpdateManyWithoutFilmNestedInput
+  avis?: Prisma.AvisUpdateManyWithoutFilmNestedInput
+  listes?: Prisma.ContenirUpdateManyWithoutFilmNestedInput
+  favoris?: Prisma.MettreEnFavoriUpdateManyWithoutFilmNestedInput
+  podiums?: Prisma.PodiumUpdateManyWithoutFilmNestedInput
+  historiques?: Prisma.HistoriqueUpdateManyWithoutFilmNestedInput
+}
+
+export type FilmUncheckedUpdateWithoutRealisateursInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  idTmdb?: Prisma.IntFieldUpdateOperationsInput | number
+  titre?: Prisma.StringFieldUpdateOperationsInput | string
+  dateSortie?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resume?: Prisma.StringFieldUpdateOperationsInput | string
+  bandeAnnonce?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  affiche?: Prisma.StringFieldUpdateOperationsInput | string
+  genres?: Prisma.AppartenirUncheckedUpdateManyWithoutFilmNestedInput
+  disponibilites?: Prisma.EtreDisponibleUncheckedUpdateManyWithoutFilmNestedInput
+  acteurs?: Prisma.JouerUncheckedUpdateManyWithoutFilmNestedInput
+  avis?: Prisma.AvisUncheckedUpdateManyWithoutFilmNestedInput
+  listes?: Prisma.ContenirUncheckedUpdateManyWithoutFilmNestedInput
+  favoris?: Prisma.MettreEnFavoriUncheckedUpdateManyWithoutFilmNestedInput
+  podiums?: Prisma.PodiumUncheckedUpdateManyWithoutFilmNestedInput
+  historiques?: Prisma.HistoriqueUncheckedUpdateManyWithoutFilmNestedInput
+}
+
+export type FilmCreateWithoutListesInput = {
+  idTmdb: number
+  titre: string
+  dateSortie: Date | string
+  resume: string
+  bandeAnnonce?: string | null
+  affiche: string
+  genres?: Prisma.AppartenirCreateNestedManyWithoutFilmInput
+  disponibilites?: Prisma.EtreDisponibleCreateNestedManyWithoutFilmInput
+  acteurs?: Prisma.JouerCreateNestedManyWithoutFilmInput
+  realisateurs?: Prisma.RealiserCreateNestedManyWithoutFilmInput
+  avis?: Prisma.AvisCreateNestedManyWithoutFilmInput
+  favoris?: Prisma.MettreEnFavoriCreateNestedManyWithoutFilmInput
+  podiums?: Prisma.PodiumCreateNestedManyWithoutFilmInput
+  historiques?: Prisma.HistoriqueCreateNestedManyWithoutFilmInput
+}
+
+export type FilmUncheckedCreateWithoutListesInput = {
+  id?: number
+  idTmdb: number
+  titre: string
+  dateSortie: Date | string
+  resume: string
+  bandeAnnonce?: string | null
+  affiche: string
+  genres?: Prisma.AppartenirUncheckedCreateNestedManyWithoutFilmInput
+  disponibilites?: Prisma.EtreDisponibleUncheckedCreateNestedManyWithoutFilmInput
+  acteurs?: Prisma.JouerUncheckedCreateNestedManyWithoutFilmInput
+  realisateurs?: Prisma.RealiserUncheckedCreateNestedManyWithoutFilmInput
+  avis?: Prisma.AvisUncheckedCreateNestedManyWithoutFilmInput
+  favoris?: Prisma.MettreEnFavoriUncheckedCreateNestedManyWithoutFilmInput
+  podiums?: Prisma.PodiumUncheckedCreateNestedManyWithoutFilmInput
+  historiques?: Prisma.HistoriqueUncheckedCreateNestedManyWithoutFilmInput
+}
+
+export type FilmCreateOrConnectWithoutListesInput = {
+  where: Prisma.FilmWhereUniqueInput
+  create: Prisma.XOR<Prisma.FilmCreateWithoutListesInput, Prisma.FilmUncheckedCreateWithoutListesInput>
+}
+
+export type FilmUpsertWithoutListesInput = {
+  update: Prisma.XOR<Prisma.FilmUpdateWithoutListesInput, Prisma.FilmUncheckedUpdateWithoutListesInput>
+  create: Prisma.XOR<Prisma.FilmCreateWithoutListesInput, Prisma.FilmUncheckedCreateWithoutListesInput>
+  where?: Prisma.FilmWhereInput
+}
+
+export type FilmUpdateToOneWithWhereWithoutListesInput = {
+  where?: Prisma.FilmWhereInput
+  data: Prisma.XOR<Prisma.FilmUpdateWithoutListesInput, Prisma.FilmUncheckedUpdateWithoutListesInput>
+}
+
+export type FilmUpdateWithoutListesInput = {
+  idTmdb?: Prisma.IntFieldUpdateOperationsInput | number
+  titre?: Prisma.StringFieldUpdateOperationsInput | string
+  dateSortie?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resume?: Prisma.StringFieldUpdateOperationsInput | string
+  bandeAnnonce?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  affiche?: Prisma.StringFieldUpdateOperationsInput | string
+  genres?: Prisma.AppartenirUpdateManyWithoutFilmNestedInput
+  disponibilites?: Prisma.EtreDisponibleUpdateManyWithoutFilmNestedInput
+  acteurs?: Prisma.JouerUpdateManyWithoutFilmNestedInput
+  realisateurs?: Prisma.RealiserUpdateManyWithoutFilmNestedInput
+  avis?: Prisma.AvisUpdateManyWithoutFilmNestedInput
+  favoris?: Prisma.MettreEnFavoriUpdateManyWithoutFilmNestedInput
+  podiums?: Prisma.PodiumUpdateManyWithoutFilmNestedInput
+  historiques?: Prisma.HistoriqueUpdateManyWithoutFilmNestedInput
+}
+
+export type FilmUncheckedUpdateWithoutListesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  idTmdb?: Prisma.IntFieldUpdateOperationsInput | number
+  titre?: Prisma.StringFieldUpdateOperationsInput | string
+  dateSortie?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resume?: Prisma.StringFieldUpdateOperationsInput | string
+  bandeAnnonce?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  affiche?: Prisma.StringFieldUpdateOperationsInput | string
+  genres?: Prisma.AppartenirUncheckedUpdateManyWithoutFilmNestedInput
+  disponibilites?: Prisma.EtreDisponibleUncheckedUpdateManyWithoutFilmNestedInput
+  acteurs?: Prisma.JouerUncheckedUpdateManyWithoutFilmNestedInput
+  realisateurs?: Prisma.RealiserUncheckedUpdateManyWithoutFilmNestedInput
+  avis?: Prisma.AvisUncheckedUpdateManyWithoutFilmNestedInput
+  favoris?: Prisma.MettreEnFavoriUncheckedUpdateManyWithoutFilmNestedInput
+  podiums?: Prisma.PodiumUncheckedUpdateManyWithoutFilmNestedInput
+  historiques?: Prisma.HistoriqueUncheckedUpdateManyWithoutFilmNestedInput
+}
+
+export type FilmCreateWithoutFavorisInput = {
+  idTmdb: number
+  titre: string
+  dateSortie: Date | string
+  resume: string
+  bandeAnnonce?: string | null
+  affiche: string
+  genres?: Prisma.AppartenirCreateNestedManyWithoutFilmInput
+  disponibilites?: Prisma.EtreDisponibleCreateNestedManyWithoutFilmInput
+  acteurs?: Prisma.JouerCreateNestedManyWithoutFilmInput
+  realisateurs?: Prisma.RealiserCreateNestedManyWithoutFilmInput
+  avis?: Prisma.AvisCreateNestedManyWithoutFilmInput
+  listes?: Prisma.ContenirCreateNestedManyWithoutFilmInput
+  podiums?: Prisma.PodiumCreateNestedManyWithoutFilmInput
+  historiques?: Prisma.HistoriqueCreateNestedManyWithoutFilmInput
 }
 
 export type FilmUncheckedCreateWithoutFavorisInput = {
-  idFilm?: number
-  idTmdbFilm: number
-  titreFilm: string
-  dateSortieFilm: Date | string
-  resumeFilm: string
-  bandeAnnonceFilm?: string | null
-  afficheFilm: string
-  avis?: Prisma.AvisUncheckedCreateNestedManyWithoutFilmInput
-  acteurs?: Prisma.FilmActeurUncheckedCreateNestedManyWithoutFilmInput
-  realisateurs?: Prisma.FilmRealisateurUncheckedCreateNestedManyWithoutFilmInput
-  contenus?: Prisma.ContenirUncheckedCreateNestedManyWithoutFilmInput
+  id?: number
+  idTmdb: number
+  titre: string
+  dateSortie: Date | string
+  resume: string
+  bandeAnnonce?: string | null
+  affiche: string
   genres?: Prisma.AppartenirUncheckedCreateNestedManyWithoutFilmInput
   disponibilites?: Prisma.EtreDisponibleUncheckedCreateNestedManyWithoutFilmInput
-  historiques?: Prisma.HistoriqueUncheckedCreateNestedManyWithoutFilmInput
+  acteurs?: Prisma.JouerUncheckedCreateNestedManyWithoutFilmInput
+  realisateurs?: Prisma.RealiserUncheckedCreateNestedManyWithoutFilmInput
+  avis?: Prisma.AvisUncheckedCreateNestedManyWithoutFilmInput
+  listes?: Prisma.ContenirUncheckedCreateNestedManyWithoutFilmInput
   podiums?: Prisma.PodiumUncheckedCreateNestedManyWithoutFilmInput
+  historiques?: Prisma.HistoriqueUncheckedCreateNestedManyWithoutFilmInput
 }
 
 export type FilmCreateOrConnectWithoutFavorisInput = {
@@ -1244,73 +1248,73 @@ export type FilmUpdateToOneWithWhereWithoutFavorisInput = {
 }
 
 export type FilmUpdateWithoutFavorisInput = {
-  idTmdbFilm?: Prisma.IntFieldUpdateOperationsInput | number
-  titreFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  dateSortieFilm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  resumeFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  bandeAnnonceFilm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  afficheFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  avis?: Prisma.AvisUpdateManyWithoutFilmNestedInput
-  acteurs?: Prisma.FilmActeurUpdateManyWithoutFilmNestedInput
-  realisateurs?: Prisma.FilmRealisateurUpdateManyWithoutFilmNestedInput
-  contenus?: Prisma.ContenirUpdateManyWithoutFilmNestedInput
+  idTmdb?: Prisma.IntFieldUpdateOperationsInput | number
+  titre?: Prisma.StringFieldUpdateOperationsInput | string
+  dateSortie?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resume?: Prisma.StringFieldUpdateOperationsInput | string
+  bandeAnnonce?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  affiche?: Prisma.StringFieldUpdateOperationsInput | string
   genres?: Prisma.AppartenirUpdateManyWithoutFilmNestedInput
   disponibilites?: Prisma.EtreDisponibleUpdateManyWithoutFilmNestedInput
-  historiques?: Prisma.HistoriqueUpdateManyWithoutFilmNestedInput
+  acteurs?: Prisma.JouerUpdateManyWithoutFilmNestedInput
+  realisateurs?: Prisma.RealiserUpdateManyWithoutFilmNestedInput
+  avis?: Prisma.AvisUpdateManyWithoutFilmNestedInput
+  listes?: Prisma.ContenirUpdateManyWithoutFilmNestedInput
   podiums?: Prisma.PodiumUpdateManyWithoutFilmNestedInput
+  historiques?: Prisma.HistoriqueUpdateManyWithoutFilmNestedInput
 }
 
 export type FilmUncheckedUpdateWithoutFavorisInput = {
-  idFilm?: Prisma.IntFieldUpdateOperationsInput | number
-  idTmdbFilm?: Prisma.IntFieldUpdateOperationsInput | number
-  titreFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  dateSortieFilm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  resumeFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  bandeAnnonceFilm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  afficheFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  avis?: Prisma.AvisUncheckedUpdateManyWithoutFilmNestedInput
-  acteurs?: Prisma.FilmActeurUncheckedUpdateManyWithoutFilmNestedInput
-  realisateurs?: Prisma.FilmRealisateurUncheckedUpdateManyWithoutFilmNestedInput
-  contenus?: Prisma.ContenirUncheckedUpdateManyWithoutFilmNestedInput
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  idTmdb?: Prisma.IntFieldUpdateOperationsInput | number
+  titre?: Prisma.StringFieldUpdateOperationsInput | string
+  dateSortie?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resume?: Prisma.StringFieldUpdateOperationsInput | string
+  bandeAnnonce?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  affiche?: Prisma.StringFieldUpdateOperationsInput | string
   genres?: Prisma.AppartenirUncheckedUpdateManyWithoutFilmNestedInput
   disponibilites?: Prisma.EtreDisponibleUncheckedUpdateManyWithoutFilmNestedInput
-  historiques?: Prisma.HistoriqueUncheckedUpdateManyWithoutFilmNestedInput
+  acteurs?: Prisma.JouerUncheckedUpdateManyWithoutFilmNestedInput
+  realisateurs?: Prisma.RealiserUncheckedUpdateManyWithoutFilmNestedInput
+  avis?: Prisma.AvisUncheckedUpdateManyWithoutFilmNestedInput
+  listes?: Prisma.ContenirUncheckedUpdateManyWithoutFilmNestedInput
   podiums?: Prisma.PodiumUncheckedUpdateManyWithoutFilmNestedInput
+  historiques?: Prisma.HistoriqueUncheckedUpdateManyWithoutFilmNestedInput
 }
 
 export type FilmCreateWithoutPodiumsInput = {
-  idTmdbFilm: number
-  titreFilm: string
-  dateSortieFilm: Date | string
-  resumeFilm: string
-  bandeAnnonceFilm?: string | null
-  afficheFilm: string
-  avis?: Prisma.AvisCreateNestedManyWithoutFilmInput
-  acteurs?: Prisma.FilmActeurCreateNestedManyWithoutFilmInput
-  realisateurs?: Prisma.FilmRealisateurCreateNestedManyWithoutFilmInput
-  contenus?: Prisma.ContenirCreateNestedManyWithoutFilmInput
+  idTmdb: number
+  titre: string
+  dateSortie: Date | string
+  resume: string
+  bandeAnnonce?: string | null
+  affiche: string
   genres?: Prisma.AppartenirCreateNestedManyWithoutFilmInput
   disponibilites?: Prisma.EtreDisponibleCreateNestedManyWithoutFilmInput
+  acteurs?: Prisma.JouerCreateNestedManyWithoutFilmInput
+  realisateurs?: Prisma.RealiserCreateNestedManyWithoutFilmInput
+  avis?: Prisma.AvisCreateNestedManyWithoutFilmInput
+  listes?: Prisma.ContenirCreateNestedManyWithoutFilmInput
+  favoris?: Prisma.MettreEnFavoriCreateNestedManyWithoutFilmInput
   historiques?: Prisma.HistoriqueCreateNestedManyWithoutFilmInput
-  favoris?: Prisma.FavoriCreateNestedManyWithoutFilmInput
 }
 
 export type FilmUncheckedCreateWithoutPodiumsInput = {
-  idFilm?: number
-  idTmdbFilm: number
-  titreFilm: string
-  dateSortieFilm: Date | string
-  resumeFilm: string
-  bandeAnnonceFilm?: string | null
-  afficheFilm: string
-  avis?: Prisma.AvisUncheckedCreateNestedManyWithoutFilmInput
-  acteurs?: Prisma.FilmActeurUncheckedCreateNestedManyWithoutFilmInput
-  realisateurs?: Prisma.FilmRealisateurUncheckedCreateNestedManyWithoutFilmInput
-  contenus?: Prisma.ContenirUncheckedCreateNestedManyWithoutFilmInput
+  id?: number
+  idTmdb: number
+  titre: string
+  dateSortie: Date | string
+  resume: string
+  bandeAnnonce?: string | null
+  affiche: string
   genres?: Prisma.AppartenirUncheckedCreateNestedManyWithoutFilmInput
   disponibilites?: Prisma.EtreDisponibleUncheckedCreateNestedManyWithoutFilmInput
+  acteurs?: Prisma.JouerUncheckedCreateNestedManyWithoutFilmInput
+  realisateurs?: Prisma.RealiserUncheckedCreateNestedManyWithoutFilmInput
+  avis?: Prisma.AvisUncheckedCreateNestedManyWithoutFilmInput
+  listes?: Prisma.ContenirUncheckedCreateNestedManyWithoutFilmInput
+  favoris?: Prisma.MettreEnFavoriUncheckedCreateNestedManyWithoutFilmInput
   historiques?: Prisma.HistoriqueUncheckedCreateNestedManyWithoutFilmInput
-  favoris?: Prisma.FavoriUncheckedCreateNestedManyWithoutFilmInput
 }
 
 export type FilmCreateOrConnectWithoutPodiumsInput = {
@@ -1330,38 +1334,38 @@ export type FilmUpdateToOneWithWhereWithoutPodiumsInput = {
 }
 
 export type FilmUpdateWithoutPodiumsInput = {
-  idTmdbFilm?: Prisma.IntFieldUpdateOperationsInput | number
-  titreFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  dateSortieFilm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  resumeFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  bandeAnnonceFilm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  afficheFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  avis?: Prisma.AvisUpdateManyWithoutFilmNestedInput
-  acteurs?: Prisma.FilmActeurUpdateManyWithoutFilmNestedInput
-  realisateurs?: Prisma.FilmRealisateurUpdateManyWithoutFilmNestedInput
-  contenus?: Prisma.ContenirUpdateManyWithoutFilmNestedInput
+  idTmdb?: Prisma.IntFieldUpdateOperationsInput | number
+  titre?: Prisma.StringFieldUpdateOperationsInput | string
+  dateSortie?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resume?: Prisma.StringFieldUpdateOperationsInput | string
+  bandeAnnonce?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  affiche?: Prisma.StringFieldUpdateOperationsInput | string
   genres?: Prisma.AppartenirUpdateManyWithoutFilmNestedInput
   disponibilites?: Prisma.EtreDisponibleUpdateManyWithoutFilmNestedInput
+  acteurs?: Prisma.JouerUpdateManyWithoutFilmNestedInput
+  realisateurs?: Prisma.RealiserUpdateManyWithoutFilmNestedInput
+  avis?: Prisma.AvisUpdateManyWithoutFilmNestedInput
+  listes?: Prisma.ContenirUpdateManyWithoutFilmNestedInput
+  favoris?: Prisma.MettreEnFavoriUpdateManyWithoutFilmNestedInput
   historiques?: Prisma.HistoriqueUpdateManyWithoutFilmNestedInput
-  favoris?: Prisma.FavoriUpdateManyWithoutFilmNestedInput
 }
 
 export type FilmUncheckedUpdateWithoutPodiumsInput = {
-  idFilm?: Prisma.IntFieldUpdateOperationsInput | number
-  idTmdbFilm?: Prisma.IntFieldUpdateOperationsInput | number
-  titreFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  dateSortieFilm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  resumeFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  bandeAnnonceFilm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  afficheFilm?: Prisma.StringFieldUpdateOperationsInput | string
-  avis?: Prisma.AvisUncheckedUpdateManyWithoutFilmNestedInput
-  acteurs?: Prisma.FilmActeurUncheckedUpdateManyWithoutFilmNestedInput
-  realisateurs?: Prisma.FilmRealisateurUncheckedUpdateManyWithoutFilmNestedInput
-  contenus?: Prisma.ContenirUncheckedUpdateManyWithoutFilmNestedInput
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  idTmdb?: Prisma.IntFieldUpdateOperationsInput | number
+  titre?: Prisma.StringFieldUpdateOperationsInput | string
+  dateSortie?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resume?: Prisma.StringFieldUpdateOperationsInput | string
+  bandeAnnonce?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  affiche?: Prisma.StringFieldUpdateOperationsInput | string
   genres?: Prisma.AppartenirUncheckedUpdateManyWithoutFilmNestedInput
   disponibilites?: Prisma.EtreDisponibleUncheckedUpdateManyWithoutFilmNestedInput
+  acteurs?: Prisma.JouerUncheckedUpdateManyWithoutFilmNestedInput
+  realisateurs?: Prisma.RealiserUncheckedUpdateManyWithoutFilmNestedInput
+  avis?: Prisma.AvisUncheckedUpdateManyWithoutFilmNestedInput
+  listes?: Prisma.ContenirUncheckedUpdateManyWithoutFilmNestedInput
+  favoris?: Prisma.MettreEnFavoriUncheckedUpdateManyWithoutFilmNestedInput
   historiques?: Prisma.HistoriqueUncheckedUpdateManyWithoutFilmNestedInput
-  favoris?: Prisma.FavoriUncheckedUpdateManyWithoutFilmNestedInput
 }
 
 
@@ -1370,27 +1374,27 @@ export type FilmUncheckedUpdateWithoutPodiumsInput = {
  */
 
 export type FilmCountOutputType = {
-  avis: number
-  acteurs: number
-  realisateurs: number
-  contenus: number
   genres: number
   disponibilites: number
-  historiques: number
+  acteurs: number
+  realisateurs: number
+  avis: number
+  listes: number
   favoris: number
   podiums: number
+  historiques: number
 }
 
 export type FilmCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  avis?: boolean | FilmCountOutputTypeCountAvisArgs
-  acteurs?: boolean | FilmCountOutputTypeCountActeursArgs
-  realisateurs?: boolean | FilmCountOutputTypeCountRealisateursArgs
-  contenus?: boolean | FilmCountOutputTypeCountContenusArgs
   genres?: boolean | FilmCountOutputTypeCountGenresArgs
   disponibilites?: boolean | FilmCountOutputTypeCountDisponibilitesArgs
-  historiques?: boolean | FilmCountOutputTypeCountHistoriquesArgs
+  acteurs?: boolean | FilmCountOutputTypeCountActeursArgs
+  realisateurs?: boolean | FilmCountOutputTypeCountRealisateursArgs
+  avis?: boolean | FilmCountOutputTypeCountAvisArgs
+  listes?: boolean | FilmCountOutputTypeCountListesArgs
   favoris?: boolean | FilmCountOutputTypeCountFavorisArgs
   podiums?: boolean | FilmCountOutputTypeCountPodiumsArgs
+  historiques?: boolean | FilmCountOutputTypeCountHistoriquesArgs
 }
 
 /**
@@ -1401,34 +1405,6 @@ export type FilmCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensi
    * Select specific fields to fetch from the FilmCountOutputType
    */
   select?: Prisma.FilmCountOutputTypeSelect<ExtArgs> | null
-}
-
-/**
- * FilmCountOutputType without action
- */
-export type FilmCountOutputTypeCountAvisArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.AvisWhereInput
-}
-
-/**
- * FilmCountOutputType without action
- */
-export type FilmCountOutputTypeCountActeursArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.FilmActeurWhereInput
-}
-
-/**
- * FilmCountOutputType without action
- */
-export type FilmCountOutputTypeCountRealisateursArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.FilmRealisateurWhereInput
-}
-
-/**
- * FilmCountOutputType without action
- */
-export type FilmCountOutputTypeCountContenusArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.ContenirWhereInput
 }
 
 /**
@@ -1448,15 +1424,36 @@ export type FilmCountOutputTypeCountDisponibilitesArgs<ExtArgs extends runtime.T
 /**
  * FilmCountOutputType without action
  */
-export type FilmCountOutputTypeCountHistoriquesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.HistoriqueWhereInput
+export type FilmCountOutputTypeCountActeursArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.JouerWhereInput
+}
+
+/**
+ * FilmCountOutputType without action
+ */
+export type FilmCountOutputTypeCountRealisateursArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RealiserWhereInput
+}
+
+/**
+ * FilmCountOutputType without action
+ */
+export type FilmCountOutputTypeCountAvisArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AvisWhereInput
+}
+
+/**
+ * FilmCountOutputType without action
+ */
+export type FilmCountOutputTypeCountListesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ContenirWhereInput
 }
 
 /**
  * FilmCountOutputType without action
  */
 export type FilmCountOutputTypeCountFavorisArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.FavoriWhereInput
+  where?: Prisma.MettreEnFavoriWhereInput
 }
 
 /**
@@ -1466,68 +1463,75 @@ export type FilmCountOutputTypeCountPodiumsArgs<ExtArgs extends runtime.Types.Ex
   where?: Prisma.PodiumWhereInput
 }
 
+/**
+ * FilmCountOutputType without action
+ */
+export type FilmCountOutputTypeCountHistoriquesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.HistoriqueWhereInput
+}
+
 
 export type FilmSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  idFilm?: boolean
-  idTmdbFilm?: boolean
-  titreFilm?: boolean
-  dateSortieFilm?: boolean
-  resumeFilm?: boolean
-  bandeAnnonceFilm?: boolean
-  afficheFilm?: boolean
-  avis?: boolean | Prisma.Film$avisArgs<ExtArgs>
-  acteurs?: boolean | Prisma.Film$acteursArgs<ExtArgs>
-  realisateurs?: boolean | Prisma.Film$realisateursArgs<ExtArgs>
-  contenus?: boolean | Prisma.Film$contenusArgs<ExtArgs>
+  id?: boolean
+  idTmdb?: boolean
+  titre?: boolean
+  dateSortie?: boolean
+  resume?: boolean
+  bandeAnnonce?: boolean
+  affiche?: boolean
   genres?: boolean | Prisma.Film$genresArgs<ExtArgs>
   disponibilites?: boolean | Prisma.Film$disponibilitesArgs<ExtArgs>
-  historiques?: boolean | Prisma.Film$historiquesArgs<ExtArgs>
+  acteurs?: boolean | Prisma.Film$acteursArgs<ExtArgs>
+  realisateurs?: boolean | Prisma.Film$realisateursArgs<ExtArgs>
+  avis?: boolean | Prisma.Film$avisArgs<ExtArgs>
+  listes?: boolean | Prisma.Film$listesArgs<ExtArgs>
   favoris?: boolean | Prisma.Film$favorisArgs<ExtArgs>
   podiums?: boolean | Prisma.Film$podiumsArgs<ExtArgs>
+  historiques?: boolean | Prisma.Film$historiquesArgs<ExtArgs>
   _count?: boolean | Prisma.FilmCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["film"]>
 
 export type FilmSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  idFilm?: boolean
-  idTmdbFilm?: boolean
-  titreFilm?: boolean
-  dateSortieFilm?: boolean
-  resumeFilm?: boolean
-  bandeAnnonceFilm?: boolean
-  afficheFilm?: boolean
+  id?: boolean
+  idTmdb?: boolean
+  titre?: boolean
+  dateSortie?: boolean
+  resume?: boolean
+  bandeAnnonce?: boolean
+  affiche?: boolean
 }, ExtArgs["result"]["film"]>
 
 export type FilmSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  idFilm?: boolean
-  idTmdbFilm?: boolean
-  titreFilm?: boolean
-  dateSortieFilm?: boolean
-  resumeFilm?: boolean
-  bandeAnnonceFilm?: boolean
-  afficheFilm?: boolean
+  id?: boolean
+  idTmdb?: boolean
+  titre?: boolean
+  dateSortie?: boolean
+  resume?: boolean
+  bandeAnnonce?: boolean
+  affiche?: boolean
 }, ExtArgs["result"]["film"]>
 
 export type FilmSelectScalar = {
-  idFilm?: boolean
-  idTmdbFilm?: boolean
-  titreFilm?: boolean
-  dateSortieFilm?: boolean
-  resumeFilm?: boolean
-  bandeAnnonceFilm?: boolean
-  afficheFilm?: boolean
+  id?: boolean
+  idTmdb?: boolean
+  titre?: boolean
+  dateSortie?: boolean
+  resume?: boolean
+  bandeAnnonce?: boolean
+  affiche?: boolean
 }
 
-export type FilmOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"idFilm" | "idTmdbFilm" | "titreFilm" | "dateSortieFilm" | "resumeFilm" | "bandeAnnonceFilm" | "afficheFilm", ExtArgs["result"]["film"]>
+export type FilmOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "idTmdb" | "titre" | "dateSortie" | "resume" | "bandeAnnonce" | "affiche", ExtArgs["result"]["film"]>
 export type FilmInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  avis?: boolean | Prisma.Film$avisArgs<ExtArgs>
-  acteurs?: boolean | Prisma.Film$acteursArgs<ExtArgs>
-  realisateurs?: boolean | Prisma.Film$realisateursArgs<ExtArgs>
-  contenus?: boolean | Prisma.Film$contenusArgs<ExtArgs>
   genres?: boolean | Prisma.Film$genresArgs<ExtArgs>
   disponibilites?: boolean | Prisma.Film$disponibilitesArgs<ExtArgs>
-  historiques?: boolean | Prisma.Film$historiquesArgs<ExtArgs>
+  acteurs?: boolean | Prisma.Film$acteursArgs<ExtArgs>
+  realisateurs?: boolean | Prisma.Film$realisateursArgs<ExtArgs>
+  avis?: boolean | Prisma.Film$avisArgs<ExtArgs>
+  listes?: boolean | Prisma.Film$listesArgs<ExtArgs>
   favoris?: boolean | Prisma.Film$favorisArgs<ExtArgs>
   podiums?: boolean | Prisma.Film$podiumsArgs<ExtArgs>
+  historiques?: boolean | Prisma.Film$historiquesArgs<ExtArgs>
   _count?: boolean | Prisma.FilmCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type FilmIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1536,24 +1540,27 @@ export type FilmIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
 export type $FilmPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Film"
   objects: {
-    avis: Prisma.$AvisPayload<ExtArgs>[]
-    acteurs: Prisma.$FilmActeurPayload<ExtArgs>[]
-    realisateurs: Prisma.$FilmRealisateurPayload<ExtArgs>[]
-    contenus: Prisma.$ContenirPayload<ExtArgs>[]
     genres: Prisma.$AppartenirPayload<ExtArgs>[]
     disponibilites: Prisma.$EtreDisponiblePayload<ExtArgs>[]
-    historiques: Prisma.$HistoriquePayload<ExtArgs>[]
-    favoris: Prisma.$FavoriPayload<ExtArgs>[]
+    acteurs: Prisma.$JouerPayload<ExtArgs>[]
+    realisateurs: Prisma.$RealiserPayload<ExtArgs>[]
+    avis: Prisma.$AvisPayload<ExtArgs>[]
+    listes: Prisma.$ContenirPayload<ExtArgs>[]
+    favoris: Prisma.$MettreEnFavoriPayload<ExtArgs>[]
     podiums: Prisma.$PodiumPayload<ExtArgs>[]
+    historiques: Prisma.$HistoriquePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    idFilm: number
-    idTmdbFilm: number
-    titreFilm: string
-    dateSortieFilm: Date
-    resumeFilm: string
-    bandeAnnonceFilm: string | null
-    afficheFilm: string
+    id: number
+    idTmdb: number
+    titre: string
+    dateSortie: Date
+    resume: string
+    /**
+     * Clé YouTube de la bande-annonce.
+     */
+    bandeAnnonce: string | null
+    affiche: string
   }, ExtArgs["result"]["film"]>
   composites: {}
 }
@@ -1637,8 +1644,8 @@ export interface FilmDelegate<ExtArgs extends runtime.Types.Extensions.InternalA
    * // Get first 10 Films
    * const films = await prisma.film.findMany({ take: 10 })
    * 
-   * // Only select the `idFilm`
-   * const filmWithIdFilmOnly = await prisma.film.findMany({ select: { idFilm: true } })
+   * // Only select the `id`
+   * const filmWithIdOnly = await prisma.film.findMany({ select: { id: true } })
    * 
    */
   findMany<T extends FilmFindManyArgs>(args?: Prisma.SelectSubset<T, FilmFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FilmPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -1682,9 +1689,9 @@ export interface FilmDelegate<ExtArgs extends runtime.Types.Extensions.InternalA
    *   ]
    * })
    * 
-   * // Create many Films and only return the `idFilm`
-   * const filmWithIdFilmOnly = await prisma.film.createManyAndReturn({
-   *   select: { idFilm: true },
+   * // Create many Films and only return the `id`
+   * const filmWithIdOnly = await prisma.film.createManyAndReturn({
+   *   select: { id: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -1773,9 +1780,9 @@ export interface FilmDelegate<ExtArgs extends runtime.Types.Extensions.InternalA
    *   ]
    * })
    * 
-   * // Update zero or more Films and only return the `idFilm`
-   * const filmWithIdFilmOnly = await prisma.film.updateManyAndReturn({
-   *   select: { idFilm: true },
+   * // Update zero or more Films and only return the `id`
+   * const filmWithIdOnly = await prisma.film.updateManyAndReturn({
+   *   select: { id: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -1948,15 +1955,15 @@ readonly fields: FilmFieldRefs;
  */
 export interface Prisma__FilmClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  avis<T extends Prisma.Film$avisArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Film$avisArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AvisPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  acteurs<T extends Prisma.Film$acteursArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Film$acteursArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FilmActeurPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  realisateurs<T extends Prisma.Film$realisateursArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Film$realisateursArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FilmRealisateurPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  contenus<T extends Prisma.Film$contenusArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Film$contenusArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ContenirPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   genres<T extends Prisma.Film$genresArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Film$genresArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AppartenirPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   disponibilites<T extends Prisma.Film$disponibilitesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Film$disponibilitesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EtreDisponiblePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  historiques<T extends Prisma.Film$historiquesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Film$historiquesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$HistoriquePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  favoris<T extends Prisma.Film$favorisArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Film$favorisArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FavoriPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  acteurs<T extends Prisma.Film$acteursArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Film$acteursArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JouerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  realisateurs<T extends Prisma.Film$realisateursArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Film$realisateursArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RealiserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  avis<T extends Prisma.Film$avisArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Film$avisArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AvisPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  listes<T extends Prisma.Film$listesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Film$listesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ContenirPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  favoris<T extends Prisma.Film$favorisArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Film$favorisArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MettreEnFavoriPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   podiums<T extends Prisma.Film$podiumsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Film$podiumsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PodiumPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  historiques<T extends Prisma.Film$historiquesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Film$historiquesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$HistoriquePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1986,13 +1993,13 @@ export interface Prisma__FilmClient<T, Null = never, ExtArgs extends runtime.Typ
  * Fields of the Film model
  */
 export interface FilmFieldRefs {
-  readonly idFilm: Prisma.FieldRef<"Film", 'Int'>
-  readonly idTmdbFilm: Prisma.FieldRef<"Film", 'Int'>
-  readonly titreFilm: Prisma.FieldRef<"Film", 'String'>
-  readonly dateSortieFilm: Prisma.FieldRef<"Film", 'DateTime'>
-  readonly resumeFilm: Prisma.FieldRef<"Film", 'String'>
-  readonly bandeAnnonceFilm: Prisma.FieldRef<"Film", 'String'>
-  readonly afficheFilm: Prisma.FieldRef<"Film", 'String'>
+  readonly id: Prisma.FieldRef<"Film", 'Int'>
+  readonly idTmdb: Prisma.FieldRef<"Film", 'Int'>
+  readonly titre: Prisma.FieldRef<"Film", 'String'>
+  readonly dateSortie: Prisma.FieldRef<"Film", 'DateTime'>
+  readonly resume: Prisma.FieldRef<"Film", 'String'>
+  readonly bandeAnnonce: Prisma.FieldRef<"Film", 'String'>
+  readonly affiche: Prisma.FieldRef<"Film", 'String'>
 }
     
 
@@ -2386,102 +2393,6 @@ export type FilmDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
 }
 
 /**
- * Film.avis
- */
-export type Film$avisArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Avis
-   */
-  select?: Prisma.AvisSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Avis
-   */
-  omit?: Prisma.AvisOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.AvisInclude<ExtArgs> | null
-  where?: Prisma.AvisWhereInput
-  orderBy?: Prisma.AvisOrderByWithRelationInput | Prisma.AvisOrderByWithRelationInput[]
-  cursor?: Prisma.AvisWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.AvisScalarFieldEnum | Prisma.AvisScalarFieldEnum[]
-}
-
-/**
- * Film.acteurs
- */
-export type Film$acteursArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the FilmActeur
-   */
-  select?: Prisma.FilmActeurSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the FilmActeur
-   */
-  omit?: Prisma.FilmActeurOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.FilmActeurInclude<ExtArgs> | null
-  where?: Prisma.FilmActeurWhereInput
-  orderBy?: Prisma.FilmActeurOrderByWithRelationInput | Prisma.FilmActeurOrderByWithRelationInput[]
-  cursor?: Prisma.FilmActeurWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.FilmActeurScalarFieldEnum | Prisma.FilmActeurScalarFieldEnum[]
-}
-
-/**
- * Film.realisateurs
- */
-export type Film$realisateursArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the FilmRealisateur
-   */
-  select?: Prisma.FilmRealisateurSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the FilmRealisateur
-   */
-  omit?: Prisma.FilmRealisateurOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.FilmRealisateurInclude<ExtArgs> | null
-  where?: Prisma.FilmRealisateurWhereInput
-  orderBy?: Prisma.FilmRealisateurOrderByWithRelationInput | Prisma.FilmRealisateurOrderByWithRelationInput[]
-  cursor?: Prisma.FilmRealisateurWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.FilmRealisateurScalarFieldEnum | Prisma.FilmRealisateurScalarFieldEnum[]
-}
-
-/**
- * Film.contenus
- */
-export type Film$contenusArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Contenir
-   */
-  select?: Prisma.ContenirSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Contenir
-   */
-  omit?: Prisma.ContenirOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ContenirInclude<ExtArgs> | null
-  where?: Prisma.ContenirWhereInput
-  orderBy?: Prisma.ContenirOrderByWithRelationInput | Prisma.ContenirOrderByWithRelationInput[]
-  cursor?: Prisma.ContenirWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.ContenirScalarFieldEnum | Prisma.ContenirScalarFieldEnum[]
-}
-
-/**
  * Film.genres
  */
 export type Film$genresArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2530,27 +2441,99 @@ export type Film$disponibilitesArgs<ExtArgs extends runtime.Types.Extensions.Int
 }
 
 /**
- * Film.historiques
+ * Film.acteurs
  */
-export type Film$historiquesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Film$acteursArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Historique
+   * Select specific fields to fetch from the Jouer
    */
-  select?: Prisma.HistoriqueSelect<ExtArgs> | null
+  select?: Prisma.JouerSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Historique
+   * Omit specific fields from the Jouer
    */
-  omit?: Prisma.HistoriqueOmit<ExtArgs> | null
+  omit?: Prisma.JouerOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.HistoriqueInclude<ExtArgs> | null
-  where?: Prisma.HistoriqueWhereInput
-  orderBy?: Prisma.HistoriqueOrderByWithRelationInput | Prisma.HistoriqueOrderByWithRelationInput[]
-  cursor?: Prisma.HistoriqueWhereUniqueInput
+  include?: Prisma.JouerInclude<ExtArgs> | null
+  where?: Prisma.JouerWhereInput
+  orderBy?: Prisma.JouerOrderByWithRelationInput | Prisma.JouerOrderByWithRelationInput[]
+  cursor?: Prisma.JouerWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.HistoriqueScalarFieldEnum | Prisma.HistoriqueScalarFieldEnum[]
+  distinct?: Prisma.JouerScalarFieldEnum | Prisma.JouerScalarFieldEnum[]
+}
+
+/**
+ * Film.realisateurs
+ */
+export type Film$realisateursArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Realiser
+   */
+  select?: Prisma.RealiserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Realiser
+   */
+  omit?: Prisma.RealiserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RealiserInclude<ExtArgs> | null
+  where?: Prisma.RealiserWhereInput
+  orderBy?: Prisma.RealiserOrderByWithRelationInput | Prisma.RealiserOrderByWithRelationInput[]
+  cursor?: Prisma.RealiserWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RealiserScalarFieldEnum | Prisma.RealiserScalarFieldEnum[]
+}
+
+/**
+ * Film.avis
+ */
+export type Film$avisArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Avis
+   */
+  select?: Prisma.AvisSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Avis
+   */
+  omit?: Prisma.AvisOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AvisInclude<ExtArgs> | null
+  where?: Prisma.AvisWhereInput
+  orderBy?: Prisma.AvisOrderByWithRelationInput | Prisma.AvisOrderByWithRelationInput[]
+  cursor?: Prisma.AvisWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AvisScalarFieldEnum | Prisma.AvisScalarFieldEnum[]
+}
+
+/**
+ * Film.listes
+ */
+export type Film$listesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Contenir
+   */
+  select?: Prisma.ContenirSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Contenir
+   */
+  omit?: Prisma.ContenirOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ContenirInclude<ExtArgs> | null
+  where?: Prisma.ContenirWhereInput
+  orderBy?: Prisma.ContenirOrderByWithRelationInput | Prisma.ContenirOrderByWithRelationInput[]
+  cursor?: Prisma.ContenirWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ContenirScalarFieldEnum | Prisma.ContenirScalarFieldEnum[]
 }
 
 /**
@@ -2558,23 +2541,23 @@ export type Film$historiquesArgs<ExtArgs extends runtime.Types.Extensions.Intern
  */
 export type Film$favorisArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Favori
+   * Select specific fields to fetch from the MettreEnFavori
    */
-  select?: Prisma.FavoriSelect<ExtArgs> | null
+  select?: Prisma.MettreEnFavoriSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Favori
+   * Omit specific fields from the MettreEnFavori
    */
-  omit?: Prisma.FavoriOmit<ExtArgs> | null
+  omit?: Prisma.MettreEnFavoriOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.FavoriInclude<ExtArgs> | null
-  where?: Prisma.FavoriWhereInput
-  orderBy?: Prisma.FavoriOrderByWithRelationInput | Prisma.FavoriOrderByWithRelationInput[]
-  cursor?: Prisma.FavoriWhereUniqueInput
+  include?: Prisma.MettreEnFavoriInclude<ExtArgs> | null
+  where?: Prisma.MettreEnFavoriWhereInput
+  orderBy?: Prisma.MettreEnFavoriOrderByWithRelationInput | Prisma.MettreEnFavoriOrderByWithRelationInput[]
+  cursor?: Prisma.MettreEnFavoriWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.FavoriScalarFieldEnum | Prisma.FavoriScalarFieldEnum[]
+  distinct?: Prisma.MettreEnFavoriScalarFieldEnum | Prisma.MettreEnFavoriScalarFieldEnum[]
 }
 
 /**
@@ -2599,6 +2582,30 @@ export type Film$podiumsArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
   take?: number
   skip?: number
   distinct?: Prisma.PodiumScalarFieldEnum | Prisma.PodiumScalarFieldEnum[]
+}
+
+/**
+ * Film.historiques
+ */
+export type Film$historiquesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Historique
+   */
+  select?: Prisma.HistoriqueSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Historique
+   */
+  omit?: Prisma.HistoriqueOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.HistoriqueInclude<ExtArgs> | null
+  where?: Prisma.HistoriqueWhereInput
+  orderBy?: Prisma.HistoriqueOrderByWithRelationInput | Prisma.HistoriqueOrderByWithRelationInput[]
+  cursor?: Prisma.HistoriqueWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.HistoriqueScalarFieldEnum | Prisma.HistoriqueScalarFieldEnum[]
 }
 
 /**

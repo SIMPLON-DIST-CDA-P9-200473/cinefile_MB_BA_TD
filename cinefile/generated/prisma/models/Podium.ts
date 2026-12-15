@@ -14,7 +14,7 @@ import type * as Prisma from "../internal/prismaNamespace"
 
 /**
  * Model Podium
- * 
+ * V2 : top 3 d'un membre.
  */
 export type PodiumModel = runtime.Types.Result.DefaultSelection<Prisma.$PodiumPayload>
 
@@ -27,65 +27,65 @@ export type AggregatePodium = {
 }
 
 export type PodiumAvgAggregateOutputType = {
-  membreId: number | null
-  filmId: number | null
-  rangPodium: number | null
+  idMembre: number | null
+  idFilm: number | null
+  rang: number | null
 }
 
 export type PodiumSumAggregateOutputType = {
-  membreId: number | null
-  filmId: number | null
-  rangPodium: number | null
+  idMembre: number | null
+  idFilm: number | null
+  rang: number | null
 }
 
 export type PodiumMinAggregateOutputType = {
-  membreId: number | null
-  filmId: number | null
-  rangPodium: number | null
+  idMembre: number | null
+  idFilm: number | null
+  rang: number | null
 }
 
 export type PodiumMaxAggregateOutputType = {
-  membreId: number | null
-  filmId: number | null
-  rangPodium: number | null
+  idMembre: number | null
+  idFilm: number | null
+  rang: number | null
 }
 
 export type PodiumCountAggregateOutputType = {
-  membreId: number
-  filmId: number
-  rangPodium: number
+  idMembre: number
+  idFilm: number
+  rang: number
   _all: number
 }
 
 
 export type PodiumAvgAggregateInputType = {
-  membreId?: true
-  filmId?: true
-  rangPodium?: true
+  idMembre?: true
+  idFilm?: true
+  rang?: true
 }
 
 export type PodiumSumAggregateInputType = {
-  membreId?: true
-  filmId?: true
-  rangPodium?: true
+  idMembre?: true
+  idFilm?: true
+  rang?: true
 }
 
 export type PodiumMinAggregateInputType = {
-  membreId?: true
-  filmId?: true
-  rangPodium?: true
+  idMembre?: true
+  idFilm?: true
+  rang?: true
 }
 
 export type PodiumMaxAggregateInputType = {
-  membreId?: true
-  filmId?: true
-  rangPodium?: true
+  idMembre?: true
+  idFilm?: true
+  rang?: true
 }
 
 export type PodiumCountAggregateInputType = {
-  membreId?: true
-  filmId?: true
-  rangPodium?: true
+  idMembre?: true
+  idFilm?: true
+  rang?: true
   _all?: true
 }
 
@@ -176,9 +176,9 @@ export type PodiumGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalA
 }
 
 export type PodiumGroupByOutputType = {
-  membreId: number
-  filmId: number
-  rangPodium: number
+  idMembre: number
+  idFilm: number
+  rang: number
   _count: PodiumCountAggregateOutputType | null
   _avg: PodiumAvgAggregateOutputType | null
   _sum: PodiumSumAggregateOutputType | null
@@ -205,37 +205,38 @@ export type PodiumWhereInput = {
   AND?: Prisma.PodiumWhereInput | Prisma.PodiumWhereInput[]
   OR?: Prisma.PodiumWhereInput[]
   NOT?: Prisma.PodiumWhereInput | Prisma.PodiumWhereInput[]
-  membreId?: Prisma.IntFilter<"Podium"> | number
-  filmId?: Prisma.IntFilter<"Podium"> | number
-  rangPodium?: Prisma.IntFilter<"Podium"> | number
+  idMembre?: Prisma.IntFilter<"Podium"> | number
+  idFilm?: Prisma.IntFilter<"Podium"> | number
+  rang?: Prisma.IntFilter<"Podium"> | number
   membre?: Prisma.XOR<Prisma.MembreScalarRelationFilter, Prisma.MembreWhereInput>
   film?: Prisma.XOR<Prisma.FilmScalarRelationFilter, Prisma.FilmWhereInput>
 }
 
 export type PodiumOrderByWithRelationInput = {
-  membreId?: Prisma.SortOrder
-  filmId?: Prisma.SortOrder
-  rangPodium?: Prisma.SortOrder
+  idMembre?: Prisma.SortOrder
+  idFilm?: Prisma.SortOrder
+  rang?: Prisma.SortOrder
   membre?: Prisma.MembreOrderByWithRelationInput
   film?: Prisma.FilmOrderByWithRelationInput
 }
 
 export type PodiumWhereUniqueInput = Prisma.AtLeast<{
-  membreId_rangPodium?: Prisma.PodiumMembreIdRangPodiumCompoundUniqueInput
+  idMembre_rang?: Prisma.PodiumIdMembreRangCompoundUniqueInput
+  idMembre_idFilm?: Prisma.PodiumIdMembreIdFilmCompoundUniqueInput
   AND?: Prisma.PodiumWhereInput | Prisma.PodiumWhereInput[]
   OR?: Prisma.PodiumWhereInput[]
   NOT?: Prisma.PodiumWhereInput | Prisma.PodiumWhereInput[]
-  membreId?: Prisma.IntFilter<"Podium"> | number
-  filmId?: Prisma.IntFilter<"Podium"> | number
-  rangPodium?: Prisma.IntFilter<"Podium"> | number
+  idMembre?: Prisma.IntFilter<"Podium"> | number
+  idFilm?: Prisma.IntFilter<"Podium"> | number
+  rang?: Prisma.IntFilter<"Podium"> | number
   membre?: Prisma.XOR<Prisma.MembreScalarRelationFilter, Prisma.MembreWhereInput>
   film?: Prisma.XOR<Prisma.FilmScalarRelationFilter, Prisma.FilmWhereInput>
-}, "membreId_rangPodium">
+}, "idMembre_idFilm" | "idMembre_rang">
 
 export type PodiumOrderByWithAggregationInput = {
-  membreId?: Prisma.SortOrder
-  filmId?: Prisma.SortOrder
-  rangPodium?: Prisma.SortOrder
+  idMembre?: Prisma.SortOrder
+  idFilm?: Prisma.SortOrder
+  rang?: Prisma.SortOrder
   _count?: Prisma.PodiumCountOrderByAggregateInput
   _avg?: Prisma.PodiumAvgOrderByAggregateInput
   _max?: Prisma.PodiumMaxOrderByAggregateInput
@@ -247,49 +248,49 @@ export type PodiumScalarWhereWithAggregatesInput = {
   AND?: Prisma.PodiumScalarWhereWithAggregatesInput | Prisma.PodiumScalarWhereWithAggregatesInput[]
   OR?: Prisma.PodiumScalarWhereWithAggregatesInput[]
   NOT?: Prisma.PodiumScalarWhereWithAggregatesInput | Prisma.PodiumScalarWhereWithAggregatesInput[]
-  membreId?: Prisma.IntWithAggregatesFilter<"Podium"> | number
-  filmId?: Prisma.IntWithAggregatesFilter<"Podium"> | number
-  rangPodium?: Prisma.IntWithAggregatesFilter<"Podium"> | number
+  idMembre?: Prisma.IntWithAggregatesFilter<"Podium"> | number
+  idFilm?: Prisma.IntWithAggregatesFilter<"Podium"> | number
+  rang?: Prisma.IntWithAggregatesFilter<"Podium"> | number
 }
 
 export type PodiumCreateInput = {
-  rangPodium: number
-  membre: Prisma.MembreCreateNestedOneWithoutPodiumsInput
+  rang: number
+  membre: Prisma.MembreCreateNestedOneWithoutPodiumInput
   film: Prisma.FilmCreateNestedOneWithoutPodiumsInput
 }
 
 export type PodiumUncheckedCreateInput = {
-  membreId: number
-  filmId: number
-  rangPodium: number
+  idMembre: number
+  idFilm: number
+  rang: number
 }
 
 export type PodiumUpdateInput = {
-  rangPodium?: Prisma.IntFieldUpdateOperationsInput | number
-  membre?: Prisma.MembreUpdateOneRequiredWithoutPodiumsNestedInput
+  rang?: Prisma.IntFieldUpdateOperationsInput | number
+  membre?: Prisma.MembreUpdateOneRequiredWithoutPodiumNestedInput
   film?: Prisma.FilmUpdateOneRequiredWithoutPodiumsNestedInput
 }
 
 export type PodiumUncheckedUpdateInput = {
-  membreId?: Prisma.IntFieldUpdateOperationsInput | number
-  filmId?: Prisma.IntFieldUpdateOperationsInput | number
-  rangPodium?: Prisma.IntFieldUpdateOperationsInput | number
+  idMembre?: Prisma.IntFieldUpdateOperationsInput | number
+  idFilm?: Prisma.IntFieldUpdateOperationsInput | number
+  rang?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type PodiumCreateManyInput = {
-  membreId: number
-  filmId: number
-  rangPodium: number
+  idMembre: number
+  idFilm: number
+  rang: number
 }
 
 export type PodiumUpdateManyMutationInput = {
-  rangPodium?: Prisma.IntFieldUpdateOperationsInput | number
+  rang?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type PodiumUncheckedUpdateManyInput = {
-  membreId?: Prisma.IntFieldUpdateOperationsInput | number
-  filmId?: Prisma.IntFieldUpdateOperationsInput | number
-  rangPodium?: Prisma.IntFieldUpdateOperationsInput | number
+  idMembre?: Prisma.IntFieldUpdateOperationsInput | number
+  idFilm?: Prisma.IntFieldUpdateOperationsInput | number
+  rang?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type PodiumListRelationFilter = {
@@ -302,81 +303,44 @@ export type PodiumOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type PodiumMembreIdRangPodiumCompoundUniqueInput = {
-  membreId: number
-  rangPodium: number
+export type PodiumIdMembreRangCompoundUniqueInput = {
+  idMembre: number
+  rang: number
+}
+
+export type PodiumIdMembreIdFilmCompoundUniqueInput = {
+  idMembre: number
+  idFilm: number
 }
 
 export type PodiumCountOrderByAggregateInput = {
-  membreId?: Prisma.SortOrder
-  filmId?: Prisma.SortOrder
-  rangPodium?: Prisma.SortOrder
+  idMembre?: Prisma.SortOrder
+  idFilm?: Prisma.SortOrder
+  rang?: Prisma.SortOrder
 }
 
 export type PodiumAvgOrderByAggregateInput = {
-  membreId?: Prisma.SortOrder
-  filmId?: Prisma.SortOrder
-  rangPodium?: Prisma.SortOrder
+  idMembre?: Prisma.SortOrder
+  idFilm?: Prisma.SortOrder
+  rang?: Prisma.SortOrder
 }
 
 export type PodiumMaxOrderByAggregateInput = {
-  membreId?: Prisma.SortOrder
-  filmId?: Prisma.SortOrder
-  rangPodium?: Prisma.SortOrder
+  idMembre?: Prisma.SortOrder
+  idFilm?: Prisma.SortOrder
+  rang?: Prisma.SortOrder
 }
 
 export type PodiumMinOrderByAggregateInput = {
-  membreId?: Prisma.SortOrder
-  filmId?: Prisma.SortOrder
-  rangPodium?: Prisma.SortOrder
+  idMembre?: Prisma.SortOrder
+  idFilm?: Prisma.SortOrder
+  rang?: Prisma.SortOrder
 }
 
 export type PodiumSumOrderByAggregateInput = {
-  membreId?: Prisma.SortOrder
-  filmId?: Prisma.SortOrder
-  rangPodium?: Prisma.SortOrder
-}
-
-export type PodiumCreateNestedManyWithoutMembreInput = {
-  create?: Prisma.XOR<Prisma.PodiumCreateWithoutMembreInput, Prisma.PodiumUncheckedCreateWithoutMembreInput> | Prisma.PodiumCreateWithoutMembreInput[] | Prisma.PodiumUncheckedCreateWithoutMembreInput[]
-  connectOrCreate?: Prisma.PodiumCreateOrConnectWithoutMembreInput | Prisma.PodiumCreateOrConnectWithoutMembreInput[]
-  createMany?: Prisma.PodiumCreateManyMembreInputEnvelope
-  connect?: Prisma.PodiumWhereUniqueInput | Prisma.PodiumWhereUniqueInput[]
-}
-
-export type PodiumUncheckedCreateNestedManyWithoutMembreInput = {
-  create?: Prisma.XOR<Prisma.PodiumCreateWithoutMembreInput, Prisma.PodiumUncheckedCreateWithoutMembreInput> | Prisma.PodiumCreateWithoutMembreInput[] | Prisma.PodiumUncheckedCreateWithoutMembreInput[]
-  connectOrCreate?: Prisma.PodiumCreateOrConnectWithoutMembreInput | Prisma.PodiumCreateOrConnectWithoutMembreInput[]
-  createMany?: Prisma.PodiumCreateManyMembreInputEnvelope
-  connect?: Prisma.PodiumWhereUniqueInput | Prisma.PodiumWhereUniqueInput[]
-}
-
-export type PodiumUpdateManyWithoutMembreNestedInput = {
-  create?: Prisma.XOR<Prisma.PodiumCreateWithoutMembreInput, Prisma.PodiumUncheckedCreateWithoutMembreInput> | Prisma.PodiumCreateWithoutMembreInput[] | Prisma.PodiumUncheckedCreateWithoutMembreInput[]
-  connectOrCreate?: Prisma.PodiumCreateOrConnectWithoutMembreInput | Prisma.PodiumCreateOrConnectWithoutMembreInput[]
-  upsert?: Prisma.PodiumUpsertWithWhereUniqueWithoutMembreInput | Prisma.PodiumUpsertWithWhereUniqueWithoutMembreInput[]
-  createMany?: Prisma.PodiumCreateManyMembreInputEnvelope
-  set?: Prisma.PodiumWhereUniqueInput | Prisma.PodiumWhereUniqueInput[]
-  disconnect?: Prisma.PodiumWhereUniqueInput | Prisma.PodiumWhereUniqueInput[]
-  delete?: Prisma.PodiumWhereUniqueInput | Prisma.PodiumWhereUniqueInput[]
-  connect?: Prisma.PodiumWhereUniqueInput | Prisma.PodiumWhereUniqueInput[]
-  update?: Prisma.PodiumUpdateWithWhereUniqueWithoutMembreInput | Prisma.PodiumUpdateWithWhereUniqueWithoutMembreInput[]
-  updateMany?: Prisma.PodiumUpdateManyWithWhereWithoutMembreInput | Prisma.PodiumUpdateManyWithWhereWithoutMembreInput[]
-  deleteMany?: Prisma.PodiumScalarWhereInput | Prisma.PodiumScalarWhereInput[]
-}
-
-export type PodiumUncheckedUpdateManyWithoutMembreNestedInput = {
-  create?: Prisma.XOR<Prisma.PodiumCreateWithoutMembreInput, Prisma.PodiumUncheckedCreateWithoutMembreInput> | Prisma.PodiumCreateWithoutMembreInput[] | Prisma.PodiumUncheckedCreateWithoutMembreInput[]
-  connectOrCreate?: Prisma.PodiumCreateOrConnectWithoutMembreInput | Prisma.PodiumCreateOrConnectWithoutMembreInput[]
-  upsert?: Prisma.PodiumUpsertWithWhereUniqueWithoutMembreInput | Prisma.PodiumUpsertWithWhereUniqueWithoutMembreInput[]
-  createMany?: Prisma.PodiumCreateManyMembreInputEnvelope
-  set?: Prisma.PodiumWhereUniqueInput | Prisma.PodiumWhereUniqueInput[]
-  disconnect?: Prisma.PodiumWhereUniqueInput | Prisma.PodiumWhereUniqueInput[]
-  delete?: Prisma.PodiumWhereUniqueInput | Prisma.PodiumWhereUniqueInput[]
-  connect?: Prisma.PodiumWhereUniqueInput | Prisma.PodiumWhereUniqueInput[]
-  update?: Prisma.PodiumUpdateWithWhereUniqueWithoutMembreInput | Prisma.PodiumUpdateWithWhereUniqueWithoutMembreInput[]
-  updateMany?: Prisma.PodiumUpdateManyWithWhereWithoutMembreInput | Prisma.PodiumUpdateManyWithWhereWithoutMembreInput[]
-  deleteMany?: Prisma.PodiumScalarWhereInput | Prisma.PodiumScalarWhereInput[]
+  idMembre?: Prisma.SortOrder
+  idFilm?: Prisma.SortOrder
+  rang?: Prisma.SortOrder
 }
 
 export type PodiumCreateNestedManyWithoutFilmInput = {
@@ -421,59 +385,56 @@ export type PodiumUncheckedUpdateManyWithoutFilmNestedInput = {
   deleteMany?: Prisma.PodiumScalarWhereInput | Prisma.PodiumScalarWhereInput[]
 }
 
-export type PodiumCreateWithoutMembreInput = {
-  rangPodium: number
-  film: Prisma.FilmCreateNestedOneWithoutPodiumsInput
+export type PodiumCreateNestedManyWithoutMembreInput = {
+  create?: Prisma.XOR<Prisma.PodiumCreateWithoutMembreInput, Prisma.PodiumUncheckedCreateWithoutMembreInput> | Prisma.PodiumCreateWithoutMembreInput[] | Prisma.PodiumUncheckedCreateWithoutMembreInput[]
+  connectOrCreate?: Prisma.PodiumCreateOrConnectWithoutMembreInput | Prisma.PodiumCreateOrConnectWithoutMembreInput[]
+  createMany?: Prisma.PodiumCreateManyMembreInputEnvelope
+  connect?: Prisma.PodiumWhereUniqueInput | Prisma.PodiumWhereUniqueInput[]
 }
 
-export type PodiumUncheckedCreateWithoutMembreInput = {
-  filmId: number
-  rangPodium: number
+export type PodiumUncheckedCreateNestedManyWithoutMembreInput = {
+  create?: Prisma.XOR<Prisma.PodiumCreateWithoutMembreInput, Prisma.PodiumUncheckedCreateWithoutMembreInput> | Prisma.PodiumCreateWithoutMembreInput[] | Prisma.PodiumUncheckedCreateWithoutMembreInput[]
+  connectOrCreate?: Prisma.PodiumCreateOrConnectWithoutMembreInput | Prisma.PodiumCreateOrConnectWithoutMembreInput[]
+  createMany?: Prisma.PodiumCreateManyMembreInputEnvelope
+  connect?: Prisma.PodiumWhereUniqueInput | Prisma.PodiumWhereUniqueInput[]
 }
 
-export type PodiumCreateOrConnectWithoutMembreInput = {
-  where: Prisma.PodiumWhereUniqueInput
-  create: Prisma.XOR<Prisma.PodiumCreateWithoutMembreInput, Prisma.PodiumUncheckedCreateWithoutMembreInput>
+export type PodiumUpdateManyWithoutMembreNestedInput = {
+  create?: Prisma.XOR<Prisma.PodiumCreateWithoutMembreInput, Prisma.PodiumUncheckedCreateWithoutMembreInput> | Prisma.PodiumCreateWithoutMembreInput[] | Prisma.PodiumUncheckedCreateWithoutMembreInput[]
+  connectOrCreate?: Prisma.PodiumCreateOrConnectWithoutMembreInput | Prisma.PodiumCreateOrConnectWithoutMembreInput[]
+  upsert?: Prisma.PodiumUpsertWithWhereUniqueWithoutMembreInput | Prisma.PodiumUpsertWithWhereUniqueWithoutMembreInput[]
+  createMany?: Prisma.PodiumCreateManyMembreInputEnvelope
+  set?: Prisma.PodiumWhereUniqueInput | Prisma.PodiumWhereUniqueInput[]
+  disconnect?: Prisma.PodiumWhereUniqueInput | Prisma.PodiumWhereUniqueInput[]
+  delete?: Prisma.PodiumWhereUniqueInput | Prisma.PodiumWhereUniqueInput[]
+  connect?: Prisma.PodiumWhereUniqueInput | Prisma.PodiumWhereUniqueInput[]
+  update?: Prisma.PodiumUpdateWithWhereUniqueWithoutMembreInput | Prisma.PodiumUpdateWithWhereUniqueWithoutMembreInput[]
+  updateMany?: Prisma.PodiumUpdateManyWithWhereWithoutMembreInput | Prisma.PodiumUpdateManyWithWhereWithoutMembreInput[]
+  deleteMany?: Prisma.PodiumScalarWhereInput | Prisma.PodiumScalarWhereInput[]
 }
 
-export type PodiumCreateManyMembreInputEnvelope = {
-  data: Prisma.PodiumCreateManyMembreInput | Prisma.PodiumCreateManyMembreInput[]
-  skipDuplicates?: boolean
-}
-
-export type PodiumUpsertWithWhereUniqueWithoutMembreInput = {
-  where: Prisma.PodiumWhereUniqueInput
-  update: Prisma.XOR<Prisma.PodiumUpdateWithoutMembreInput, Prisma.PodiumUncheckedUpdateWithoutMembreInput>
-  create: Prisma.XOR<Prisma.PodiumCreateWithoutMembreInput, Prisma.PodiumUncheckedCreateWithoutMembreInput>
-}
-
-export type PodiumUpdateWithWhereUniqueWithoutMembreInput = {
-  where: Prisma.PodiumWhereUniqueInput
-  data: Prisma.XOR<Prisma.PodiumUpdateWithoutMembreInput, Prisma.PodiumUncheckedUpdateWithoutMembreInput>
-}
-
-export type PodiumUpdateManyWithWhereWithoutMembreInput = {
-  where: Prisma.PodiumScalarWhereInput
-  data: Prisma.XOR<Prisma.PodiumUpdateManyMutationInput, Prisma.PodiumUncheckedUpdateManyWithoutMembreInput>
-}
-
-export type PodiumScalarWhereInput = {
-  AND?: Prisma.PodiumScalarWhereInput | Prisma.PodiumScalarWhereInput[]
-  OR?: Prisma.PodiumScalarWhereInput[]
-  NOT?: Prisma.PodiumScalarWhereInput | Prisma.PodiumScalarWhereInput[]
-  membreId?: Prisma.IntFilter<"Podium"> | number
-  filmId?: Prisma.IntFilter<"Podium"> | number
-  rangPodium?: Prisma.IntFilter<"Podium"> | number
+export type PodiumUncheckedUpdateManyWithoutMembreNestedInput = {
+  create?: Prisma.XOR<Prisma.PodiumCreateWithoutMembreInput, Prisma.PodiumUncheckedCreateWithoutMembreInput> | Prisma.PodiumCreateWithoutMembreInput[] | Prisma.PodiumUncheckedCreateWithoutMembreInput[]
+  connectOrCreate?: Prisma.PodiumCreateOrConnectWithoutMembreInput | Prisma.PodiumCreateOrConnectWithoutMembreInput[]
+  upsert?: Prisma.PodiumUpsertWithWhereUniqueWithoutMembreInput | Prisma.PodiumUpsertWithWhereUniqueWithoutMembreInput[]
+  createMany?: Prisma.PodiumCreateManyMembreInputEnvelope
+  set?: Prisma.PodiumWhereUniqueInput | Prisma.PodiumWhereUniqueInput[]
+  disconnect?: Prisma.PodiumWhereUniqueInput | Prisma.PodiumWhereUniqueInput[]
+  delete?: Prisma.PodiumWhereUniqueInput | Prisma.PodiumWhereUniqueInput[]
+  connect?: Prisma.PodiumWhereUniqueInput | Prisma.PodiumWhereUniqueInput[]
+  update?: Prisma.PodiumUpdateWithWhereUniqueWithoutMembreInput | Prisma.PodiumUpdateWithWhereUniqueWithoutMembreInput[]
+  updateMany?: Prisma.PodiumUpdateManyWithWhereWithoutMembreInput | Prisma.PodiumUpdateManyWithWhereWithoutMembreInput[]
+  deleteMany?: Prisma.PodiumScalarWhereInput | Prisma.PodiumScalarWhereInput[]
 }
 
 export type PodiumCreateWithoutFilmInput = {
-  rangPodium: number
-  membre: Prisma.MembreCreateNestedOneWithoutPodiumsInput
+  rang: number
+  membre: Prisma.MembreCreateNestedOneWithoutPodiumInput
 }
 
 export type PodiumUncheckedCreateWithoutFilmInput = {
-  membreId: number
-  rangPodium: number
+  idMembre: number
+  rang: number
 }
 
 export type PodiumCreateOrConnectWithoutFilmInput = {
@@ -502,79 +463,124 @@ export type PodiumUpdateManyWithWhereWithoutFilmInput = {
   data: Prisma.XOR<Prisma.PodiumUpdateManyMutationInput, Prisma.PodiumUncheckedUpdateManyWithoutFilmInput>
 }
 
+export type PodiumScalarWhereInput = {
+  AND?: Prisma.PodiumScalarWhereInput | Prisma.PodiumScalarWhereInput[]
+  OR?: Prisma.PodiumScalarWhereInput[]
+  NOT?: Prisma.PodiumScalarWhereInput | Prisma.PodiumScalarWhereInput[]
+  idMembre?: Prisma.IntFilter<"Podium"> | number
+  idFilm?: Prisma.IntFilter<"Podium"> | number
+  rang?: Prisma.IntFilter<"Podium"> | number
+}
+
+export type PodiumCreateWithoutMembreInput = {
+  rang: number
+  film: Prisma.FilmCreateNestedOneWithoutPodiumsInput
+}
+
+export type PodiumUncheckedCreateWithoutMembreInput = {
+  idFilm: number
+  rang: number
+}
+
+export type PodiumCreateOrConnectWithoutMembreInput = {
+  where: Prisma.PodiumWhereUniqueInput
+  create: Prisma.XOR<Prisma.PodiumCreateWithoutMembreInput, Prisma.PodiumUncheckedCreateWithoutMembreInput>
+}
+
+export type PodiumCreateManyMembreInputEnvelope = {
+  data: Prisma.PodiumCreateManyMembreInput | Prisma.PodiumCreateManyMembreInput[]
+  skipDuplicates?: boolean
+}
+
+export type PodiumUpsertWithWhereUniqueWithoutMembreInput = {
+  where: Prisma.PodiumWhereUniqueInput
+  update: Prisma.XOR<Prisma.PodiumUpdateWithoutMembreInput, Prisma.PodiumUncheckedUpdateWithoutMembreInput>
+  create: Prisma.XOR<Prisma.PodiumCreateWithoutMembreInput, Prisma.PodiumUncheckedCreateWithoutMembreInput>
+}
+
+export type PodiumUpdateWithWhereUniqueWithoutMembreInput = {
+  where: Prisma.PodiumWhereUniqueInput
+  data: Prisma.XOR<Prisma.PodiumUpdateWithoutMembreInput, Prisma.PodiumUncheckedUpdateWithoutMembreInput>
+}
+
+export type PodiumUpdateManyWithWhereWithoutMembreInput = {
+  where: Prisma.PodiumScalarWhereInput
+  data: Prisma.XOR<Prisma.PodiumUpdateManyMutationInput, Prisma.PodiumUncheckedUpdateManyWithoutMembreInput>
+}
+
+export type PodiumCreateManyFilmInput = {
+  idMembre: number
+  rang: number
+}
+
+export type PodiumUpdateWithoutFilmInput = {
+  rang?: Prisma.IntFieldUpdateOperationsInput | number
+  membre?: Prisma.MembreUpdateOneRequiredWithoutPodiumNestedInput
+}
+
+export type PodiumUncheckedUpdateWithoutFilmInput = {
+  idMembre?: Prisma.IntFieldUpdateOperationsInput | number
+  rang?: Prisma.IntFieldUpdateOperationsInput | number
+}
+
+export type PodiumUncheckedUpdateManyWithoutFilmInput = {
+  idMembre?: Prisma.IntFieldUpdateOperationsInput | number
+  rang?: Prisma.IntFieldUpdateOperationsInput | number
+}
+
 export type PodiumCreateManyMembreInput = {
-  filmId: number
-  rangPodium: number
+  idFilm: number
+  rang: number
 }
 
 export type PodiumUpdateWithoutMembreInput = {
-  rangPodium?: Prisma.IntFieldUpdateOperationsInput | number
+  rang?: Prisma.IntFieldUpdateOperationsInput | number
   film?: Prisma.FilmUpdateOneRequiredWithoutPodiumsNestedInput
 }
 
 export type PodiumUncheckedUpdateWithoutMembreInput = {
-  filmId?: Prisma.IntFieldUpdateOperationsInput | number
-  rangPodium?: Prisma.IntFieldUpdateOperationsInput | number
+  idFilm?: Prisma.IntFieldUpdateOperationsInput | number
+  rang?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type PodiumUncheckedUpdateManyWithoutMembreInput = {
-  filmId?: Prisma.IntFieldUpdateOperationsInput | number
-  rangPodium?: Prisma.IntFieldUpdateOperationsInput | number
-}
-
-export type PodiumCreateManyFilmInput = {
-  membreId: number
-  rangPodium: number
-}
-
-export type PodiumUpdateWithoutFilmInput = {
-  rangPodium?: Prisma.IntFieldUpdateOperationsInput | number
-  membre?: Prisma.MembreUpdateOneRequiredWithoutPodiumsNestedInput
-}
-
-export type PodiumUncheckedUpdateWithoutFilmInput = {
-  membreId?: Prisma.IntFieldUpdateOperationsInput | number
-  rangPodium?: Prisma.IntFieldUpdateOperationsInput | number
-}
-
-export type PodiumUncheckedUpdateManyWithoutFilmInput = {
-  membreId?: Prisma.IntFieldUpdateOperationsInput | number
-  rangPodium?: Prisma.IntFieldUpdateOperationsInput | number
+  idFilm?: Prisma.IntFieldUpdateOperationsInput | number
+  rang?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 
 
 export type PodiumSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  membreId?: boolean
-  filmId?: boolean
-  rangPodium?: boolean
+  idMembre?: boolean
+  idFilm?: boolean
+  rang?: boolean
   membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["podium"]>
 
 export type PodiumSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  membreId?: boolean
-  filmId?: boolean
-  rangPodium?: boolean
+  idMembre?: boolean
+  idFilm?: boolean
+  rang?: boolean
   membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["podium"]>
 
 export type PodiumSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  membreId?: boolean
-  filmId?: boolean
-  rangPodium?: boolean
+  idMembre?: boolean
+  idFilm?: boolean
+  rang?: boolean
   membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["podium"]>
 
 export type PodiumSelectScalar = {
-  membreId?: boolean
-  filmId?: boolean
-  rangPodium?: boolean
+  idMembre?: boolean
+  idFilm?: boolean
+  rang?: boolean
 }
 
-export type PodiumOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"membreId" | "filmId" | "rangPodium", ExtArgs["result"]["podium"]>
+export type PodiumOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"idMembre" | "idFilm" | "rang", ExtArgs["result"]["podium"]>
 export type PodiumInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
@@ -595,9 +601,12 @@ export type $PodiumPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     film: Prisma.$FilmPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    membreId: number
-    filmId: number
-    rangPodium: number
+    idMembre: number
+    idFilm: number
+    /**
+     * De 1 à 3 (CHECK dans la migration).
+     */
+    rang: number
   }, ExtArgs["result"]["podium"]>
   composites: {}
 }
@@ -681,8 +690,8 @@ export interface PodiumDelegate<ExtArgs extends runtime.Types.Extensions.Interna
    * // Get first 10 Podiums
    * const podiums = await prisma.podium.findMany({ take: 10 })
    * 
-   * // Only select the `membreId`
-   * const podiumWithMembreIdOnly = await prisma.podium.findMany({ select: { membreId: true } })
+   * // Only select the `idMembre`
+   * const podiumWithIdMembreOnly = await prisma.podium.findMany({ select: { idMembre: true } })
    * 
    */
   findMany<T extends PodiumFindManyArgs>(args?: Prisma.SelectSubset<T, PodiumFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PodiumPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -726,9 +735,9 @@ export interface PodiumDelegate<ExtArgs extends runtime.Types.Extensions.Interna
    *   ]
    * })
    * 
-   * // Create many Podiums and only return the `membreId`
-   * const podiumWithMembreIdOnly = await prisma.podium.createManyAndReturn({
-   *   select: { membreId: true },
+   * // Create many Podiums and only return the `idMembre`
+   * const podiumWithIdMembreOnly = await prisma.podium.createManyAndReturn({
+   *   select: { idMembre: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -817,9 +826,9 @@ export interface PodiumDelegate<ExtArgs extends runtime.Types.Extensions.Interna
    *   ]
    * })
    * 
-   * // Update zero or more Podiums and only return the `membreId`
-   * const podiumWithMembreIdOnly = await prisma.podium.updateManyAndReturn({
-   *   select: { membreId: true },
+   * // Update zero or more Podiums and only return the `idMembre`
+   * const podiumWithIdMembreOnly = await prisma.podium.updateManyAndReturn({
+   *   select: { idMembre: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -1023,9 +1032,9 @@ export interface Prisma__PodiumClient<T, Null = never, ExtArgs extends runtime.T
  * Fields of the Podium model
  */
 export interface PodiumFieldRefs {
-  readonly membreId: Prisma.FieldRef<"Podium", 'Int'>
-  readonly filmId: Prisma.FieldRef<"Podium", 'Int'>
-  readonly rangPodium: Prisma.FieldRef<"Podium", 'Int'>
+  readonly idMembre: Prisma.FieldRef<"Podium", 'Int'>
+  readonly idFilm: Prisma.FieldRef<"Podium", 'Int'>
+  readonly rang: Prisma.FieldRef<"Podium", 'Int'>
 }
     
 

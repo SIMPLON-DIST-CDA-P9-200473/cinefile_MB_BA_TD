@@ -1,0 +1,44 @@
+:
+SIGNALEMENT: id_signalement, motif_signalement, date_signalement, statut_signalement
+RECEVOIR, 0N AVIS, 11 SIGNALEMENT
+AVIS: id_avis, note_avis, critique_avis, date_creation_avis, date_modification_avis, masque_avis
+:
+GENRE: id_genre, nom_genre
+TYPE_OFFRE: type_offre
+:
+
+ROLE: id_role, nom_role
+ENVOYER, 0N MEMBRE, 11 SIGNALEMENT
+REDIGER, 0N MEMBRE, 11 AVIS
+METTRE_EN_FAVORI, 0N MEMBRE, 0N FILM: date_ajout_favori
+CONCERNER, 0N FILM, 11 AVIS
+APPARTENIR, 1N FILM, 0N GENRE
+ETRE_DISPONIBLE, 0N FILM, 0N PLATEFORME, 0N TYPE_OFFRE
+PLATEFORME: id_plateforme, id_tmdb_plateforme, nom_plateforme, logo_plateforme
+
+AFFECTER, 0N ROLE, 11 MEMBRE
+MEMBRE: id_membre, pseudo_membre, nom_membre, prenom_membre, email_membre, mdp_membre, avatar_membre, date_inscription_membre, biographie_membre
+APPARTIENT, 1N MEMBRE, 11 LISTE
+LISTE: id_liste, nom_liste, visibilite_liste, par_defaut_liste, date_creation_liste
+CONTENIR, 0N LISTE, 0N FILM: position_film_liste, date_ajout_liste
+FILM: id_film, id_tmdb_film, titre_film, date_sortie_film, resume_film, bandeannonce_film, affiche_film
+JOUER, 0N FILM, 0N PERSONNE
+PERSONNE: id_personne, id_tmdb_personne, nom_personne, image_personne
+
+:
+SUIVRE, 0N [suiveur] MEMBRE, 0N [suivi] MEMBRE: date_suivi
+EFFECTUER, 0N MEMBRE, 11 HISTORIQUE
+PODIUM, 0N MEMBRE, 0N FILM: rang_podium
+PORTER_SUR, 0N FILM, 11 HISTORIQUE
+:
+REALISER, 0N FILM, 0N PERSONNE
+:
+
+:
+:
+:
+HISTORIQUE: id_historique, date_visionnage
+:
+:
+:
+:

@@ -27,51 +27,51 @@ export type AggregateGenre = {
 }
 
 export type GenreAvgAggregateOutputType = {
-  idGenre: number | null
+  id: number | null
 }
 
 export type GenreSumAggregateOutputType = {
-  idGenre: number | null
+  id: number | null
 }
 
 export type GenreMinAggregateOutputType = {
-  idGenre: number | null
-  nomGenre: string | null
+  id: number | null
+  nom: string | null
 }
 
 export type GenreMaxAggregateOutputType = {
-  idGenre: number | null
-  nomGenre: string | null
+  id: number | null
+  nom: string | null
 }
 
 export type GenreCountAggregateOutputType = {
-  idGenre: number
-  nomGenre: number
+  id: number
+  nom: number
   _all: number
 }
 
 
 export type GenreAvgAggregateInputType = {
-  idGenre?: true
+  id?: true
 }
 
 export type GenreSumAggregateInputType = {
-  idGenre?: true
+  id?: true
 }
 
 export type GenreMinAggregateInputType = {
-  idGenre?: true
-  nomGenre?: true
+  id?: true
+  nom?: true
 }
 
 export type GenreMaxAggregateInputType = {
-  idGenre?: true
-  nomGenre?: true
+  id?: true
+  nom?: true
 }
 
 export type GenreCountAggregateInputType = {
-  idGenre?: true
-  nomGenre?: true
+  id?: true
+  nom?: true
   _all?: true
 }
 
@@ -162,8 +162,8 @@ export type GenreGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
 }
 
 export type GenreGroupByOutputType = {
-  idGenre: number
-  nomGenre: string
+  id: number
+  nom: string
   _count: GenreCountAggregateOutputType | null
   _avg: GenreAvgAggregateOutputType | null
   _sum: GenreSumAggregateOutputType | null
@@ -190,29 +190,29 @@ export type GenreWhereInput = {
   AND?: Prisma.GenreWhereInput | Prisma.GenreWhereInput[]
   OR?: Prisma.GenreWhereInput[]
   NOT?: Prisma.GenreWhereInput | Prisma.GenreWhereInput[]
-  idGenre?: Prisma.IntFilter<"Genre"> | number
-  nomGenre?: Prisma.StringFilter<"Genre"> | string
+  id?: Prisma.IntFilter<"Genre"> | number
+  nom?: Prisma.StringFilter<"Genre"> | string
   films?: Prisma.AppartenirListRelationFilter
 }
 
 export type GenreOrderByWithRelationInput = {
-  idGenre?: Prisma.SortOrder
-  nomGenre?: Prisma.SortOrder
+  id?: Prisma.SortOrder
+  nom?: Prisma.SortOrder
   films?: Prisma.AppartenirOrderByRelationAggregateInput
 }
 
 export type GenreWhereUniqueInput = Prisma.AtLeast<{
-  idGenre?: number
-  nomGenre?: string
+  id?: number
+  nom?: string
   AND?: Prisma.GenreWhereInput | Prisma.GenreWhereInput[]
   OR?: Prisma.GenreWhereInput[]
   NOT?: Prisma.GenreWhereInput | Prisma.GenreWhereInput[]
   films?: Prisma.AppartenirListRelationFilter
-}, "idGenre" | "nomGenre">
+}, "id" | "nom">
 
 export type GenreOrderByWithAggregationInput = {
-  idGenre?: Prisma.SortOrder
-  nomGenre?: Prisma.SortOrder
+  id?: Prisma.SortOrder
+  nom?: Prisma.SortOrder
   _count?: Prisma.GenreCountOrderByAggregateInput
   _avg?: Prisma.GenreAvgOrderByAggregateInput
   _max?: Prisma.GenreMaxOrderByAggregateInput
@@ -224,67 +224,67 @@ export type GenreScalarWhereWithAggregatesInput = {
   AND?: Prisma.GenreScalarWhereWithAggregatesInput | Prisma.GenreScalarWhereWithAggregatesInput[]
   OR?: Prisma.GenreScalarWhereWithAggregatesInput[]
   NOT?: Prisma.GenreScalarWhereWithAggregatesInput | Prisma.GenreScalarWhereWithAggregatesInput[]
-  idGenre?: Prisma.IntWithAggregatesFilter<"Genre"> | number
-  nomGenre?: Prisma.StringWithAggregatesFilter<"Genre"> | string
+  id?: Prisma.IntWithAggregatesFilter<"Genre"> | number
+  nom?: Prisma.StringWithAggregatesFilter<"Genre"> | string
 }
 
 export type GenreCreateInput = {
-  nomGenre: string
+  nom: string
   films?: Prisma.AppartenirCreateNestedManyWithoutGenreInput
 }
 
 export type GenreUncheckedCreateInput = {
-  idGenre?: number
-  nomGenre: string
+  id?: number
+  nom: string
   films?: Prisma.AppartenirUncheckedCreateNestedManyWithoutGenreInput
 }
 
 export type GenreUpdateInput = {
-  nomGenre?: Prisma.StringFieldUpdateOperationsInput | string
+  nom?: Prisma.StringFieldUpdateOperationsInput | string
   films?: Prisma.AppartenirUpdateManyWithoutGenreNestedInput
 }
 
 export type GenreUncheckedUpdateInput = {
-  idGenre?: Prisma.IntFieldUpdateOperationsInput | number
-  nomGenre?: Prisma.StringFieldUpdateOperationsInput | string
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nom?: Prisma.StringFieldUpdateOperationsInput | string
   films?: Prisma.AppartenirUncheckedUpdateManyWithoutGenreNestedInput
 }
 
 export type GenreCreateManyInput = {
-  idGenre?: number
-  nomGenre: string
+  id?: number
+  nom: string
 }
 
 export type GenreUpdateManyMutationInput = {
-  nomGenre?: Prisma.StringFieldUpdateOperationsInput | string
+  nom?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type GenreUncheckedUpdateManyInput = {
-  idGenre?: Prisma.IntFieldUpdateOperationsInput | number
-  nomGenre?: Prisma.StringFieldUpdateOperationsInput | string
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nom?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type GenreCountOrderByAggregateInput = {
-  idGenre?: Prisma.SortOrder
-  nomGenre?: Prisma.SortOrder
+  id?: Prisma.SortOrder
+  nom?: Prisma.SortOrder
 }
 
 export type GenreAvgOrderByAggregateInput = {
-  idGenre?: Prisma.SortOrder
+  id?: Prisma.SortOrder
 }
 
 export type GenreMaxOrderByAggregateInput = {
-  idGenre?: Prisma.SortOrder
-  nomGenre?: Prisma.SortOrder
+  id?: Prisma.SortOrder
+  nom?: Prisma.SortOrder
 }
 
 export type GenreMinOrderByAggregateInput = {
-  idGenre?: Prisma.SortOrder
-  nomGenre?: Prisma.SortOrder
+  id?: Prisma.SortOrder
+  nom?: Prisma.SortOrder
 }
 
 export type GenreSumOrderByAggregateInput = {
-  idGenre?: Prisma.SortOrder
+  id?: Prisma.SortOrder
 }
 
 export type GenreScalarRelationFilter = {
@@ -307,12 +307,12 @@ export type GenreUpdateOneRequiredWithoutFilmsNestedInput = {
 }
 
 export type GenreCreateWithoutFilmsInput = {
-  nomGenre: string
+  nom: string
 }
 
 export type GenreUncheckedCreateWithoutFilmsInput = {
-  idGenre?: number
-  nomGenre: string
+  id?: number
+  nom: string
 }
 
 export type GenreCreateOrConnectWithoutFilmsInput = {
@@ -332,12 +332,12 @@ export type GenreUpdateToOneWithWhereWithoutFilmsInput = {
 }
 
 export type GenreUpdateWithoutFilmsInput = {
-  nomGenre?: Prisma.StringFieldUpdateOperationsInput | string
+  nom?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type GenreUncheckedUpdateWithoutFilmsInput = {
-  idGenre?: Prisma.IntFieldUpdateOperationsInput | number
-  nomGenre?: Prisma.StringFieldUpdateOperationsInput | string
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nom?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 
@@ -372,28 +372,28 @@ export type GenreCountOutputTypeCountFilmsArgs<ExtArgs extends runtime.Types.Ext
 
 
 export type GenreSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  idGenre?: boolean
-  nomGenre?: boolean
+  id?: boolean
+  nom?: boolean
   films?: boolean | Prisma.Genre$filmsArgs<ExtArgs>
   _count?: boolean | Prisma.GenreCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["genre"]>
 
 export type GenreSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  idGenre?: boolean
-  nomGenre?: boolean
+  id?: boolean
+  nom?: boolean
 }, ExtArgs["result"]["genre"]>
 
 export type GenreSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  idGenre?: boolean
-  nomGenre?: boolean
+  id?: boolean
+  nom?: boolean
 }, ExtArgs["result"]["genre"]>
 
 export type GenreSelectScalar = {
-  idGenre?: boolean
-  nomGenre?: boolean
+  id?: boolean
+  nom?: boolean
 }
 
-export type GenreOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"idGenre" | "nomGenre", ExtArgs["result"]["genre"]>
+export type GenreOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nom", ExtArgs["result"]["genre"]>
 export type GenreInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   films?: boolean | Prisma.Genre$filmsArgs<ExtArgs>
   _count?: boolean | Prisma.GenreCountOutputTypeDefaultArgs<ExtArgs>
@@ -407,8 +407,8 @@ export type $GenrePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     films: Prisma.$AppartenirPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    idGenre: number
-    nomGenre: string
+    id: number
+    nom: string
   }, ExtArgs["result"]["genre"]>
   composites: {}
 }
@@ -492,8 +492,8 @@ export interface GenreDelegate<ExtArgs extends runtime.Types.Extensions.Internal
    * // Get first 10 Genres
    * const genres = await prisma.genre.findMany({ take: 10 })
    * 
-   * // Only select the `idGenre`
-   * const genreWithIdGenreOnly = await prisma.genre.findMany({ select: { idGenre: true } })
+   * // Only select the `id`
+   * const genreWithIdOnly = await prisma.genre.findMany({ select: { id: true } })
    * 
    */
   findMany<T extends GenreFindManyArgs>(args?: Prisma.SelectSubset<T, GenreFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GenrePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -537,9 +537,9 @@ export interface GenreDelegate<ExtArgs extends runtime.Types.Extensions.Internal
    *   ]
    * })
    * 
-   * // Create many Genres and only return the `idGenre`
-   * const genreWithIdGenreOnly = await prisma.genre.createManyAndReturn({
-   *   select: { idGenre: true },
+   * // Create many Genres and only return the `id`
+   * const genreWithIdOnly = await prisma.genre.createManyAndReturn({
+   *   select: { id: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -628,9 +628,9 @@ export interface GenreDelegate<ExtArgs extends runtime.Types.Extensions.Internal
    *   ]
    * })
    * 
-   * // Update zero or more Genres and only return the `idGenre`
-   * const genreWithIdGenreOnly = await prisma.genre.updateManyAndReturn({
-   *   select: { idGenre: true },
+   * // Update zero or more Genres and only return the `id`
+   * const genreWithIdOnly = await prisma.genre.updateManyAndReturn({
+   *   select: { id: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -833,8 +833,8 @@ export interface Prisma__GenreClient<T, Null = never, ExtArgs extends runtime.Ty
  * Fields of the Genre model
  */
 export interface GenreFieldRefs {
-  readonly idGenre: Prisma.FieldRef<"Genre", 'Int'>
-  readonly nomGenre: Prisma.FieldRef<"Genre", 'String'>
+  readonly id: Prisma.FieldRef<"Genre", 'Int'>
+  readonly nom: Prisma.FieldRef<"Genre", 'String'>
 }
     
 

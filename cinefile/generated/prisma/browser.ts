@@ -23,31 +23,6 @@ export * from './enums';
  */
 export type Role = Prisma.RoleModel
 /**
- * Model Membre
- * 
- */
-export type Membre = Prisma.MembreModel
-/**
- * Model Film
- * 
- */
-export type Film = Prisma.FilmModel
-/**
- * Model Liste
- * 
- */
-export type Liste = Prisma.ListeModel
-/**
- * Model Contenir
- * 
- */
-export type Contenir = Prisma.ContenirModel
-/**
- * Model Signalement
- * 
- */
-export type Signalement = Prisma.SignalementModel
-/**
  * Model Genre
  * 
  */
@@ -58,30 +33,40 @@ export type Genre = Prisma.GenreModel
  */
 export type Plateforme = Prisma.PlateformeModel
 /**
- * Model Acteur
- * 
+ * Model Personne
+ * Acteurs et réalisateurs réunis : le rôle est donné par Jouer et Realiser.
  */
-export type Acteur = Prisma.ActeurModel
+export type Personne = Prisma.PersonneModel
 /**
- * Model Realisateur
+ * Model Film
  * 
  */
-export type Realisateur = Prisma.RealisateurModel
+export type Film = Prisma.FilmModel
 /**
- * Model FilmActeur
+ * Model Membre
  * 
  */
-export type FilmActeur = Prisma.FilmActeurModel
-/**
- * Model FilmRealisateur
- * 
- */
-export type FilmRealisateur = Prisma.FilmRealisateurModel
+export type Membre = Prisma.MembreModel
 /**
  * Model Avis
  * 
  */
 export type Avis = Prisma.AvisModel
+/**
+ * Model Liste
+ * 
+ */
+export type Liste = Prisma.ListeModel
+/**
+ * Model Signalement
+ * V2.
+ */
+export type Signalement = Prisma.SignalementModel
+/**
+ * Model Historique
+ * Journal de visionnage (V2) : plusieurs visionnages possibles d'un même film.
+ */
+export type Historique = Prisma.HistoriqueModel
 /**
  * Model Appartenir
  * 
@@ -93,22 +78,32 @@ export type Appartenir = Prisma.AppartenirModel
  */
 export type EtreDisponible = Prisma.EtreDisponibleModel
 /**
- * Model Historique
+ * Model Jouer
  * 
  */
-export type Historique = Prisma.HistoriqueModel
+export type Jouer = Prisma.JouerModel
+/**
+ * Model Realiser
+ * 
+ */
+export type Realiser = Prisma.RealiserModel
+/**
+ * Model Contenir
+ * 
+ */
+export type Contenir = Prisma.ContenirModel
 /**
  * Model Suivre
- * 
+ * Association réflexive : un membre ne peut pas se suivre lui-même (CHECK dans la migration).
  */
 export type Suivre = Prisma.SuivreModel
 /**
- * Model Favori
- * 
+ * Model MettreEnFavori
+ * V2.
  */
-export type Favori = Prisma.FavoriModel
+export type MettreEnFavori = Prisma.MettreEnFavoriModel
 /**
  * Model Podium
- * 
+ * V2 : top 3 d'un membre.
  */
 export type Podium = Prisma.PodiumModel
