@@ -1,4 +1,0 @@
-# Fichiers BAN téléchargés (plusieurs centaines de Mo) : non versionnés
-data/*.csv
-data/*.csv.gz
-data/*.log
