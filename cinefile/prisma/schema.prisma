@@ -102,19 +102,20 @@ model Film {
 }
 
 model Membre {
-  id              Int      @id @default(autoincrement()) @map("id_membre")
-  pseudo          String   @unique @map("pseudo_membre") @db.VarChar(50)
-  nom             String   @map("nom_membre") @db.VarChar(100)
-  prenom          String   @map("prenom_membre") @db.VarChar(100)
-  email           String   @unique @map("email_membre") @db.VarChar(255)
-  /// Hash bcrypt : jamais renvoyé par l'API.
-  motDePasse      String   @map("mdp_membre") @db.Char(60)
+  id Int @id @default(autoincrement()) @map("id_membre")
+
+  pseudo String @unique @map("pseudo_membre") @db.VarChar(50)
+
+  nom    String? @map("nom_membre") @db.VarChar(100)
+  prenom String? @map("prenom_membre") @db.VarChar(100)
+
+  email      String @unique @map("email_membre") @db.VarChar(255)
+  motDePasse String @map("mdp_membre") @db.Char(60)
+
   avatar          String?  @map("avatar_membre") @db.VarChar(255)
   dateInscription DateTime @default(now()) @map("date_inscription_membre")
-  /// V2 (profils enrichis).
   biographie      String?  @map("biographie_membre") @db.VarChar(500)
 
-  /// 1 = rôle « membre » (voir le seed).
   idRole Int  @default(1) @map("id_role")
   role   Role @relation(fields: [idRole], references: [id])
 

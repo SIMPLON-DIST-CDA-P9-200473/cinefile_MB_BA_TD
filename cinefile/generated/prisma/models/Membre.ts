@@ -216,8 +216,8 @@ export type MembreGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalA
 export type MembreGroupByOutputType = {
   id: number
   pseudo: string
-  nom: string
-  prenom: string
+  nom: string | null
+  prenom: string | null
   email: string
   motDePasse: string
   avatar: string | null
@@ -252,8 +252,8 @@ export type MembreWhereInput = {
   NOT?: Prisma.MembreWhereInput | Prisma.MembreWhereInput[]
   id?: Prisma.IntFilter<"Membre"> | number
   pseudo?: Prisma.StringFilter<"Membre"> | string
-  nom?: Prisma.StringFilter<"Membre"> | string
-  prenom?: Prisma.StringFilter<"Membre"> | string
+  nom?: Prisma.StringNullableFilter<"Membre"> | string | null
+  prenom?: Prisma.StringNullableFilter<"Membre"> | string | null
   email?: Prisma.StringFilter<"Membre"> | string
   motDePasse?: Prisma.StringFilter<"Membre"> | string
   avatar?: Prisma.StringNullableFilter<"Membre"> | string | null
@@ -274,8 +274,8 @@ export type MembreWhereInput = {
 export type MembreOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   pseudo?: Prisma.SortOrder
-  nom?: Prisma.SortOrder
-  prenom?: Prisma.SortOrder
+  nom?: Prisma.SortOrderInput | Prisma.SortOrder
+  prenom?: Prisma.SortOrderInput | Prisma.SortOrder
   email?: Prisma.SortOrder
   motDePasse?: Prisma.SortOrder
   avatar?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -300,8 +300,8 @@ export type MembreWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.MembreWhereInput | Prisma.MembreWhereInput[]
   OR?: Prisma.MembreWhereInput[]
   NOT?: Prisma.MembreWhereInput | Prisma.MembreWhereInput[]
-  nom?: Prisma.StringFilter<"Membre"> | string
-  prenom?: Prisma.StringFilter<"Membre"> | string
+  nom?: Prisma.StringNullableFilter<"Membre"> | string | null
+  prenom?: Prisma.StringNullableFilter<"Membre"> | string | null
   motDePasse?: Prisma.StringFilter<"Membre"> | string
   avatar?: Prisma.StringNullableFilter<"Membre"> | string | null
   dateInscription?: Prisma.DateTimeFilter<"Membre"> | Date | string
@@ -321,8 +321,8 @@ export type MembreWhereUniqueInput = Prisma.AtLeast<{
 export type MembreOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   pseudo?: Prisma.SortOrder
-  nom?: Prisma.SortOrder
-  prenom?: Prisma.SortOrder
+  nom?: Prisma.SortOrderInput | Prisma.SortOrder
+  prenom?: Prisma.SortOrderInput | Prisma.SortOrder
   email?: Prisma.SortOrder
   motDePasse?: Prisma.SortOrder
   avatar?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -342,8 +342,8 @@ export type MembreScalarWhereWithAggregatesInput = {
   NOT?: Prisma.MembreScalarWhereWithAggregatesInput | Prisma.MembreScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Membre"> | number
   pseudo?: Prisma.StringWithAggregatesFilter<"Membre"> | string
-  nom?: Prisma.StringWithAggregatesFilter<"Membre"> | string
-  prenom?: Prisma.StringWithAggregatesFilter<"Membre"> | string
+  nom?: Prisma.StringNullableWithAggregatesFilter<"Membre"> | string | null
+  prenom?: Prisma.StringNullableWithAggregatesFilter<"Membre"> | string | null
   email?: Prisma.StringWithAggregatesFilter<"Membre"> | string
   motDePasse?: Prisma.StringWithAggregatesFilter<"Membre"> | string
   avatar?: Prisma.StringNullableWithAggregatesFilter<"Membre"> | string | null
@@ -354,8 +354,8 @@ export type MembreScalarWhereWithAggregatesInput = {
 
 export type MembreCreateInput = {
   pseudo: string
-  nom: string
-  prenom: string
+  nom?: string | null
+  prenom?: string | null
   email: string
   motDePasse: string
   avatar?: string | null
@@ -375,8 +375,8 @@ export type MembreCreateInput = {
 export type MembreUncheckedCreateInput = {
   id?: number
   pseudo: string
-  nom: string
-  prenom: string
+  nom?: string | null
+  prenom?: string | null
   email: string
   motDePasse: string
   avatar?: string | null
@@ -395,8 +395,8 @@ export type MembreUncheckedCreateInput = {
 
 export type MembreUpdateInput = {
   pseudo?: Prisma.StringFieldUpdateOperationsInput | string
-  nom?: Prisma.StringFieldUpdateOperationsInput | string
-  prenom?: Prisma.StringFieldUpdateOperationsInput | string
+  nom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prenom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   motDePasse?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -416,8 +416,8 @@ export type MembreUpdateInput = {
 export type MembreUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   pseudo?: Prisma.StringFieldUpdateOperationsInput | string
-  nom?: Prisma.StringFieldUpdateOperationsInput | string
-  prenom?: Prisma.StringFieldUpdateOperationsInput | string
+  nom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prenom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   motDePasse?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -437,8 +437,8 @@ export type MembreUncheckedUpdateInput = {
 export type MembreCreateManyInput = {
   id?: number
   pseudo: string
-  nom: string
-  prenom: string
+  nom?: string | null
+  prenom?: string | null
   email: string
   motDePasse: string
   avatar?: string | null
@@ -449,8 +449,8 @@ export type MembreCreateManyInput = {
 
 export type MembreUpdateManyMutationInput = {
   pseudo?: Prisma.StringFieldUpdateOperationsInput | string
-  nom?: Prisma.StringFieldUpdateOperationsInput | string
-  prenom?: Prisma.StringFieldUpdateOperationsInput | string
+  nom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prenom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   motDePasse?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -461,8 +461,8 @@ export type MembreUpdateManyMutationInput = {
 export type MembreUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   pseudo?: Prisma.StringFieldUpdateOperationsInput | string
-  nom?: Prisma.StringFieldUpdateOperationsInput | string
-  prenom?: Prisma.StringFieldUpdateOperationsInput | string
+  nom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prenom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   motDePasse?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -691,8 +691,8 @@ export type MembreUpdateOneRequiredWithoutPodiumNestedInput = {
 
 export type MembreCreateWithoutRoleInput = {
   pseudo: string
-  nom: string
-  prenom: string
+  nom?: string | null
+  prenom?: string | null
   email: string
   motDePasse: string
   avatar?: string | null
@@ -711,8 +711,8 @@ export type MembreCreateWithoutRoleInput = {
 export type MembreUncheckedCreateWithoutRoleInput = {
   id?: number
   pseudo: string
-  nom: string
-  prenom: string
+  nom?: string | null
+  prenom?: string | null
   email: string
   motDePasse: string
   avatar?: string | null
@@ -760,8 +760,8 @@ export type MembreScalarWhereInput = {
   NOT?: Prisma.MembreScalarWhereInput | Prisma.MembreScalarWhereInput[]
   id?: Prisma.IntFilter<"Membre"> | number
   pseudo?: Prisma.StringFilter<"Membre"> | string
-  nom?: Prisma.StringFilter<"Membre"> | string
-  prenom?: Prisma.StringFilter<"Membre"> | string
+  nom?: Prisma.StringNullableFilter<"Membre"> | string | null
+  prenom?: Prisma.StringNullableFilter<"Membre"> | string | null
   email?: Prisma.StringFilter<"Membre"> | string
   motDePasse?: Prisma.StringFilter<"Membre"> | string
   avatar?: Prisma.StringNullableFilter<"Membre"> | string | null
@@ -772,8 +772,8 @@ export type MembreScalarWhereInput = {
 
 export type MembreCreateWithoutAvisInput = {
   pseudo: string
-  nom: string
-  prenom: string
+  nom?: string | null
+  prenom?: string | null
   email: string
   motDePasse: string
   avatar?: string | null
@@ -792,8 +792,8 @@ export type MembreCreateWithoutAvisInput = {
 export type MembreUncheckedCreateWithoutAvisInput = {
   id?: number
   pseudo: string
-  nom: string
-  prenom: string
+  nom?: string | null
+  prenom?: string | null
   email: string
   motDePasse: string
   avatar?: string | null
@@ -827,8 +827,8 @@ export type MembreUpdateToOneWithWhereWithoutAvisInput = {
 
 export type MembreUpdateWithoutAvisInput = {
   pseudo?: Prisma.StringFieldUpdateOperationsInput | string
-  nom?: Prisma.StringFieldUpdateOperationsInput | string
-  prenom?: Prisma.StringFieldUpdateOperationsInput | string
+  nom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prenom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   motDePasse?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -847,8 +847,8 @@ export type MembreUpdateWithoutAvisInput = {
 export type MembreUncheckedUpdateWithoutAvisInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   pseudo?: Prisma.StringFieldUpdateOperationsInput | string
-  nom?: Prisma.StringFieldUpdateOperationsInput | string
-  prenom?: Prisma.StringFieldUpdateOperationsInput | string
+  nom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prenom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   motDePasse?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -866,8 +866,8 @@ export type MembreUncheckedUpdateWithoutAvisInput = {
 
 export type MembreCreateWithoutListesInput = {
   pseudo: string
-  nom: string
-  prenom: string
+  nom?: string | null
+  prenom?: string | null
   email: string
   motDePasse: string
   avatar?: string | null
@@ -886,8 +886,8 @@ export type MembreCreateWithoutListesInput = {
 export type MembreUncheckedCreateWithoutListesInput = {
   id?: number
   pseudo: string
-  nom: string
-  prenom: string
+  nom?: string | null
+  prenom?: string | null
   email: string
   motDePasse: string
   avatar?: string | null
@@ -921,8 +921,8 @@ export type MembreUpdateToOneWithWhereWithoutListesInput = {
 
 export type MembreUpdateWithoutListesInput = {
   pseudo?: Prisma.StringFieldUpdateOperationsInput | string
-  nom?: Prisma.StringFieldUpdateOperationsInput | string
-  prenom?: Prisma.StringFieldUpdateOperationsInput | string
+  nom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prenom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   motDePasse?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -941,8 +941,8 @@ export type MembreUpdateWithoutListesInput = {
 export type MembreUncheckedUpdateWithoutListesInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   pseudo?: Prisma.StringFieldUpdateOperationsInput | string
-  nom?: Prisma.StringFieldUpdateOperationsInput | string
-  prenom?: Prisma.StringFieldUpdateOperationsInput | string
+  nom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prenom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   motDePasse?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -960,8 +960,8 @@ export type MembreUncheckedUpdateWithoutListesInput = {
 
 export type MembreCreateWithoutSignalementsInput = {
   pseudo: string
-  nom: string
-  prenom: string
+  nom?: string | null
+  prenom?: string | null
   email: string
   motDePasse: string
   avatar?: string | null
@@ -980,8 +980,8 @@ export type MembreCreateWithoutSignalementsInput = {
 export type MembreUncheckedCreateWithoutSignalementsInput = {
   id?: number
   pseudo: string
-  nom: string
-  prenom: string
+  nom?: string | null
+  prenom?: string | null
   email: string
   motDePasse: string
   avatar?: string | null
@@ -1015,8 +1015,8 @@ export type MembreUpdateToOneWithWhereWithoutSignalementsInput = {
 
 export type MembreUpdateWithoutSignalementsInput = {
   pseudo?: Prisma.StringFieldUpdateOperationsInput | string
-  nom?: Prisma.StringFieldUpdateOperationsInput | string
-  prenom?: Prisma.StringFieldUpdateOperationsInput | string
+  nom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prenom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   motDePasse?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1035,8 +1035,8 @@ export type MembreUpdateWithoutSignalementsInput = {
 export type MembreUncheckedUpdateWithoutSignalementsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   pseudo?: Prisma.StringFieldUpdateOperationsInput | string
-  nom?: Prisma.StringFieldUpdateOperationsInput | string
-  prenom?: Prisma.StringFieldUpdateOperationsInput | string
+  nom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prenom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   motDePasse?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1054,8 +1054,8 @@ export type MembreUncheckedUpdateWithoutSignalementsInput = {
 
 export type MembreCreateWithoutHistoriquesInput = {
   pseudo: string
-  nom: string
-  prenom: string
+  nom?: string | null
+  prenom?: string | null
   email: string
   motDePasse: string
   avatar?: string | null
@@ -1074,8 +1074,8 @@ export type MembreCreateWithoutHistoriquesInput = {
 export type MembreUncheckedCreateWithoutHistoriquesInput = {
   id?: number
   pseudo: string
-  nom: string
-  prenom: string
+  nom?: string | null
+  prenom?: string | null
   email: string
   motDePasse: string
   avatar?: string | null
@@ -1109,8 +1109,8 @@ export type MembreUpdateToOneWithWhereWithoutHistoriquesInput = {
 
 export type MembreUpdateWithoutHistoriquesInput = {
   pseudo?: Prisma.StringFieldUpdateOperationsInput | string
-  nom?: Prisma.StringFieldUpdateOperationsInput | string
-  prenom?: Prisma.StringFieldUpdateOperationsInput | string
+  nom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prenom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   motDePasse?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1129,8 +1129,8 @@ export type MembreUpdateWithoutHistoriquesInput = {
 export type MembreUncheckedUpdateWithoutHistoriquesInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   pseudo?: Prisma.StringFieldUpdateOperationsInput | string
-  nom?: Prisma.StringFieldUpdateOperationsInput | string
-  prenom?: Prisma.StringFieldUpdateOperationsInput | string
+  nom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prenom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   motDePasse?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1148,8 +1148,8 @@ export type MembreUncheckedUpdateWithoutHistoriquesInput = {
 
 export type MembreCreateWithoutAbonnementsInput = {
   pseudo: string
-  nom: string
-  prenom: string
+  nom?: string | null
+  prenom?: string | null
   email: string
   motDePasse: string
   avatar?: string | null
@@ -1168,8 +1168,8 @@ export type MembreCreateWithoutAbonnementsInput = {
 export type MembreUncheckedCreateWithoutAbonnementsInput = {
   id?: number
   pseudo: string
-  nom: string
-  prenom: string
+  nom?: string | null
+  prenom?: string | null
   email: string
   motDePasse: string
   avatar?: string | null
@@ -1192,8 +1192,8 @@ export type MembreCreateOrConnectWithoutAbonnementsInput = {
 
 export type MembreCreateWithoutAbonnesInput = {
   pseudo: string
-  nom: string
-  prenom: string
+  nom?: string | null
+  prenom?: string | null
   email: string
   motDePasse: string
   avatar?: string | null
@@ -1212,8 +1212,8 @@ export type MembreCreateWithoutAbonnesInput = {
 export type MembreUncheckedCreateWithoutAbonnesInput = {
   id?: number
   pseudo: string
-  nom: string
-  prenom: string
+  nom?: string | null
+  prenom?: string | null
   email: string
   motDePasse: string
   avatar?: string | null
@@ -1247,8 +1247,8 @@ export type MembreUpdateToOneWithWhereWithoutAbonnementsInput = {
 
 export type MembreUpdateWithoutAbonnementsInput = {
   pseudo?: Prisma.StringFieldUpdateOperationsInput | string
-  nom?: Prisma.StringFieldUpdateOperationsInput | string
-  prenom?: Prisma.StringFieldUpdateOperationsInput | string
+  nom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prenom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   motDePasse?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1267,8 +1267,8 @@ export type MembreUpdateWithoutAbonnementsInput = {
 export type MembreUncheckedUpdateWithoutAbonnementsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   pseudo?: Prisma.StringFieldUpdateOperationsInput | string
-  nom?: Prisma.StringFieldUpdateOperationsInput | string
-  prenom?: Prisma.StringFieldUpdateOperationsInput | string
+  nom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prenom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   motDePasse?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1297,8 +1297,8 @@ export type MembreUpdateToOneWithWhereWithoutAbonnesInput = {
 
 export type MembreUpdateWithoutAbonnesInput = {
   pseudo?: Prisma.StringFieldUpdateOperationsInput | string
-  nom?: Prisma.StringFieldUpdateOperationsInput | string
-  prenom?: Prisma.StringFieldUpdateOperationsInput | string
+  nom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prenom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   motDePasse?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1317,8 +1317,8 @@ export type MembreUpdateWithoutAbonnesInput = {
 export type MembreUncheckedUpdateWithoutAbonnesInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   pseudo?: Prisma.StringFieldUpdateOperationsInput | string
-  nom?: Prisma.StringFieldUpdateOperationsInput | string
-  prenom?: Prisma.StringFieldUpdateOperationsInput | string
+  nom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prenom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   motDePasse?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1336,8 +1336,8 @@ export type MembreUncheckedUpdateWithoutAbonnesInput = {
 
 export type MembreCreateWithoutFavorisInput = {
   pseudo: string
-  nom: string
-  prenom: string
+  nom?: string | null
+  prenom?: string | null
   email: string
   motDePasse: string
   avatar?: string | null
@@ -1356,8 +1356,8 @@ export type MembreCreateWithoutFavorisInput = {
 export type MembreUncheckedCreateWithoutFavorisInput = {
   id?: number
   pseudo: string
-  nom: string
-  prenom: string
+  nom?: string | null
+  prenom?: string | null
   email: string
   motDePasse: string
   avatar?: string | null
@@ -1391,8 +1391,8 @@ export type MembreUpdateToOneWithWhereWithoutFavorisInput = {
 
 export type MembreUpdateWithoutFavorisInput = {
   pseudo?: Prisma.StringFieldUpdateOperationsInput | string
-  nom?: Prisma.StringFieldUpdateOperationsInput | string
-  prenom?: Prisma.StringFieldUpdateOperationsInput | string
+  nom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prenom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   motDePasse?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1411,8 +1411,8 @@ export type MembreUpdateWithoutFavorisInput = {
 export type MembreUncheckedUpdateWithoutFavorisInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   pseudo?: Prisma.StringFieldUpdateOperationsInput | string
-  nom?: Prisma.StringFieldUpdateOperationsInput | string
-  prenom?: Prisma.StringFieldUpdateOperationsInput | string
+  nom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prenom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   motDePasse?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1430,8 +1430,8 @@ export type MembreUncheckedUpdateWithoutFavorisInput = {
 
 export type MembreCreateWithoutPodiumInput = {
   pseudo: string
-  nom: string
-  prenom: string
+  nom?: string | null
+  prenom?: string | null
   email: string
   motDePasse: string
   avatar?: string | null
@@ -1450,8 +1450,8 @@ export type MembreCreateWithoutPodiumInput = {
 export type MembreUncheckedCreateWithoutPodiumInput = {
   id?: number
   pseudo: string
-  nom: string
-  prenom: string
+  nom?: string | null
+  prenom?: string | null
   email: string
   motDePasse: string
   avatar?: string | null
@@ -1485,8 +1485,8 @@ export type MembreUpdateToOneWithWhereWithoutPodiumInput = {
 
 export type MembreUpdateWithoutPodiumInput = {
   pseudo?: Prisma.StringFieldUpdateOperationsInput | string
-  nom?: Prisma.StringFieldUpdateOperationsInput | string
-  prenom?: Prisma.StringFieldUpdateOperationsInput | string
+  nom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prenom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   motDePasse?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1505,8 +1505,8 @@ export type MembreUpdateWithoutPodiumInput = {
 export type MembreUncheckedUpdateWithoutPodiumInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   pseudo?: Prisma.StringFieldUpdateOperationsInput | string
-  nom?: Prisma.StringFieldUpdateOperationsInput | string
-  prenom?: Prisma.StringFieldUpdateOperationsInput | string
+  nom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prenom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   motDePasse?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1525,8 +1525,8 @@ export type MembreUncheckedUpdateWithoutPodiumInput = {
 export type MembreCreateManyRoleInput = {
   id?: number
   pseudo: string
-  nom: string
-  prenom: string
+  nom?: string | null
+  prenom?: string | null
   email: string
   motDePasse: string
   avatar?: string | null
@@ -1536,8 +1536,8 @@ export type MembreCreateManyRoleInput = {
 
 export type MembreUpdateWithoutRoleInput = {
   pseudo?: Prisma.StringFieldUpdateOperationsInput | string
-  nom?: Prisma.StringFieldUpdateOperationsInput | string
-  prenom?: Prisma.StringFieldUpdateOperationsInput | string
+  nom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prenom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   motDePasse?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1556,8 +1556,8 @@ export type MembreUpdateWithoutRoleInput = {
 export type MembreUncheckedUpdateWithoutRoleInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   pseudo?: Prisma.StringFieldUpdateOperationsInput | string
-  nom?: Prisma.StringFieldUpdateOperationsInput | string
-  prenom?: Prisma.StringFieldUpdateOperationsInput | string
+  nom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prenom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   motDePasse?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1576,8 +1576,8 @@ export type MembreUncheckedUpdateWithoutRoleInput = {
 export type MembreUncheckedUpdateManyWithoutRoleInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   pseudo?: Prisma.StringFieldUpdateOperationsInput | string
-  nom?: Prisma.StringFieldUpdateOperationsInput | string
-  prenom?: Prisma.StringFieldUpdateOperationsInput | string
+  nom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prenom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   motDePasse?: Prisma.StringFieldUpdateOperationsInput | string
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1779,22 +1779,13 @@ export type $MembrePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     pseudo: string
-    nom: string
-    prenom: string
+    nom: string | null
+    prenom: string | null
     email: string
-    /**
-     * Hash bcrypt : jamais renvoyé par l'API.
-     */
     motDePasse: string
     avatar: string | null
     dateInscription: Date
-    /**
-     * V2 (profils enrichis).
-     */
     biographie: string | null
-    /**
-     * 1 = rôle « membre » (voir le seed).
-     */
     idRole: number
   }, ExtArgs["result"]["membre"]>
   composites: {}

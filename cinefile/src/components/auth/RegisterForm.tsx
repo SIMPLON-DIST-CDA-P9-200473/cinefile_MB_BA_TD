@@ -1,6 +1,15 @@
 "use client";
 
+import { useState } from "react";
+
 export default function RegisterForm() {
+    const [email, setEmail] = useState("");
+    const [motDePasse, setMotDePasse] = useState("");
+    const [
+        confirmationMotDePasse,
+        setConfirmationMotDePasse,
+    ] = useState("");
+
     return (
         <div className="card w-full max-w-md bg-base-100 shadow-xl">
             <div className="card-body">
@@ -10,21 +19,33 @@ export default function RegisterForm() {
 
                 <form className="space-y-4">
                     <input
-                        type="text"
-                        placeholder="Pseudo"
-                        className="input input-bordered w-full"
-                    />
-
-                    <input
                         type="email"
                         placeholder="Email"
                         className="input input-bordered w-full"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
                     />
 
                     <input
                         type="password"
                         placeholder="Mot de passe"
                         className="input input-bordered w-full"
+                        value={motDePasse}
+                        onChange={(e) =>
+                            setMotDePasse(e.target.value)
+                        }
+                    />
+
+                    <input
+                        type="password"
+                        placeholder="Confirmer le mot de passe"
+                        className="input input-bordered w-full"
+                        value={confirmationMotDePasse}
+                        onChange={(e) =>
+                            setConfirmationMotDePasse(
+                                e.target.value
+                            )
+                        }
                     />
 
                     <button
