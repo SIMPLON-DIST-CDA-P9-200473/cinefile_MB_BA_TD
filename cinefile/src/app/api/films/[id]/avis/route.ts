@@ -6,9 +6,16 @@ import { getAvisDuFilm } from "@/services/avis.service";
 export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }
 ) {
 
-  // 1. Récupération de l'id depuis la requête
+  // 1. Récupération de l'id depuis la requête et vérification qu'il s'agit d'un entier positif
   const { id } = await params;
   const idFilm = Number(id);
+
+  if(!Number.isInteger(idFilm) || idFilm <= 0){
+    return Response.json(
+      { statut: 400, code: "VALIDATION", message: "Les données envoyées sont invalides"},
+      { status: 400}
+    )
+  }
 
   // 2. Appel du service pour récupérer les avis du film
   const avis = await getAvisDuFilm(idFilm)
