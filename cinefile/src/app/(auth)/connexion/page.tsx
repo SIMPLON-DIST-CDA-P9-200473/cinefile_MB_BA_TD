@@ -1,13 +1,9 @@
-export default function LoginPage() {
+import LoginForm from "@/components/auth/LoginForm";
+
+export default function ConnexionPage() {
   return (
-    <main className="flex justify-center py-20">
-      <div className="card w-96 bg-base-100 shadow-xl">
-        <div className="card-body">
-          <h1 className="card-title">
-            Connexion
-          </h1>
-        </div>
-      </div>
+    <main className="flex justify-center py-12">
+      <LoginForm />
     </main>
   );
 }

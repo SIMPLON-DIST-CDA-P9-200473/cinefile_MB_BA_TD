@@ -1,20 +1,20 @@
-# Lancer toute la stack : docker compose up --build
-# Les variables viennent du fichier .env à côté de ce fichier (voir .env.example).
+
+# Lancer toute la stack :
+# docker compose up --build
 
 x-database-url: &database-url
-  # Dans Docker, la base s'appelle "db" (et non localhost).
-  DATABASE_URL: postgresql://${POSTGRES_USER:-cinefile}:${POSTGRES_PASSWORD:-cinefile}@db:5432/${POSTGRES_DB:-cinefile}
+  DATABASE_URL: postgresql://${POSTGRES_USER:-cinefile_user}:${POSTGRES_PASSWORD:-cinefile_password}@db:5432/${POSTGRES_DB:-cinefile}
 
 services:
   db:
     image: postgres:18
     restart: unless-stopped
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-cinefile}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cinefile}
+      POSTGRES_USER: ${POSTGRES_USER:-cinefile_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cinefile_password}
       POSTGRES_DB: ${POSTGRES_DB:-cinefile}
     ports:
-      - "5432:5432" # accessible depuis le Mac en localhost:5432 (npm run dev, Prisma Studio)
+      - "5433:5432"
     volumes:
       - pgdata:/var/lib/postgresql
     healthcheck:
@@ -23,7 +23,6 @@ services:
       timeout: 5s
       retries: 10
 
-  # Applique les migrations Prisma puis s'arrête.
   migrate:
     build:
       context: ./cinefile
@@ -40,8 +39,7 @@ services:
       target: runner
     restart: unless-stopped
     env_file:
-      - path: .env
-        required: false
+      - .env
     environment:
       <<: *database-url
     ports:

@@ -228,8 +228,8 @@ export type ListeWhereInput = {
   parDefaut?: Prisma.BoolFilter<"Liste"> | boolean
   dateCreation?: Prisma.DateTimeFilter<"Liste"> | Date | string
   idMembre?: Prisma.IntFilter<"Liste"> | number
-  membre?: Prisma.XOR<Prisma.MembreScalarRelationFilter, Prisma.MembreWhereInput>
   films?: Prisma.ContenirListRelationFilter
+  membre?: Prisma.XOR<Prisma.MembreScalarRelationFilter, Prisma.MembreWhereInput>
 }
 
 export type ListeOrderByWithRelationInput = {
@@ -239,12 +239,13 @@ export type ListeOrderByWithRelationInput = {
   parDefaut?: Prisma.SortOrder
   dateCreation?: Prisma.SortOrder
   idMembre?: Prisma.SortOrder
-  membre?: Prisma.MembreOrderByWithRelationInput
   films?: Prisma.ContenirOrderByRelationAggregateInput
+  membre?: Prisma.MembreOrderByWithRelationInput
 }
 
 export type ListeWhereUniqueInput = Prisma.AtLeast<{
   id?: number
+  idMembre?: number
   AND?: Prisma.ListeWhereInput | Prisma.ListeWhereInput[]
   OR?: Prisma.ListeWhereInput[]
   NOT?: Prisma.ListeWhereInput | Prisma.ListeWhereInput[]
@@ -252,10 +253,9 @@ export type ListeWhereUniqueInput = Prisma.AtLeast<{
   publique?: Prisma.BoolFilter<"Liste"> | boolean
   parDefaut?: Prisma.BoolFilter<"Liste"> | boolean
   dateCreation?: Prisma.DateTimeFilter<"Liste"> | Date | string
-  idMembre?: Prisma.IntFilter<"Liste"> | number
-  membre?: Prisma.XOR<Prisma.MembreScalarRelationFilter, Prisma.MembreWhereInput>
   films?: Prisma.ContenirListRelationFilter
-}, "id">
+  membre?: Prisma.XOR<Prisma.MembreScalarRelationFilter, Prisma.MembreWhereInput>
+}, "id" | "idMembre">
 
 export type ListeOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -288,8 +288,8 @@ export type ListeCreateInput = {
   publique?: boolean
   parDefaut?: boolean
   dateCreation?: Date | string
-  membre: Prisma.MembreCreateNestedOneWithoutListesInput
   films?: Prisma.ContenirCreateNestedManyWithoutListeInput
+  membre: Prisma.MembreCreateNestedOneWithoutListesInput
 }
 
 export type ListeUncheckedCreateInput = {
@@ -307,8 +307,8 @@ export type ListeUpdateInput = {
   publique?: Prisma.BoolFieldUpdateOperationsInput | boolean
   parDefaut?: Prisma.BoolFieldUpdateOperationsInput | boolean
   dateCreation?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  membre?: Prisma.MembreUpdateOneRequiredWithoutListesNestedInput
   films?: Prisma.ContenirUpdateManyWithoutListeNestedInput
+  membre?: Prisma.MembreUpdateOneRequiredWithoutListesNestedInput
 }
 
 export type ListeUncheckedUpdateInput = {
@@ -346,14 +346,9 @@ export type ListeUncheckedUpdateManyInput = {
   idMembre?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
-export type ListeListRelationFilter = {
-  every?: Prisma.ListeWhereInput
-  some?: Prisma.ListeWhereInput
-  none?: Prisma.ListeWhereInput
-}
-
-export type ListeOrderByRelationAggregateInput = {
-  _count?: Prisma.SortOrder
+export type ListeNullableScalarRelationFilter = {
+  is?: Prisma.ListeWhereInput | null
+  isNot?: Prisma.ListeWhereInput | null
 }
 
 export type ListeCountOrderByAggregateInput = {
@@ -398,46 +393,36 @@ export type ListeScalarRelationFilter = {
   isNot?: Prisma.ListeWhereInput
 }
 
-export type ListeCreateNestedManyWithoutMembreInput = {
-  create?: Prisma.XOR<Prisma.ListeCreateWithoutMembreInput, Prisma.ListeUncheckedCreateWithoutMembreInput> | Prisma.ListeCreateWithoutMembreInput[] | Prisma.ListeUncheckedCreateWithoutMembreInput[]
-  connectOrCreate?: Prisma.ListeCreateOrConnectWithoutMembreInput | Prisma.ListeCreateOrConnectWithoutMembreInput[]
-  createMany?: Prisma.ListeCreateManyMembreInputEnvelope
-  connect?: Prisma.ListeWhereUniqueInput | Prisma.ListeWhereUniqueInput[]
+export type ListeCreateNestedOneWithoutMembreInput = {
+  create?: Prisma.XOR<Prisma.ListeCreateWithoutMembreInput, Prisma.ListeUncheckedCreateWithoutMembreInput>
+  connectOrCreate?: Prisma.ListeCreateOrConnectWithoutMembreInput
+  connect?: Prisma.ListeWhereUniqueInput
 }
 
-export type ListeUncheckedCreateNestedManyWithoutMembreInput = {
-  create?: Prisma.XOR<Prisma.ListeCreateWithoutMembreInput, Prisma.ListeUncheckedCreateWithoutMembreInput> | Prisma.ListeCreateWithoutMembreInput[] | Prisma.ListeUncheckedCreateWithoutMembreInput[]
-  connectOrCreate?: Prisma.ListeCreateOrConnectWithoutMembreInput | Prisma.ListeCreateOrConnectWithoutMembreInput[]
-  createMany?: Prisma.ListeCreateManyMembreInputEnvelope
-  connect?: Prisma.ListeWhereUniqueInput | Prisma.ListeWhereUniqueInput[]
+export type ListeUncheckedCreateNestedOneWithoutMembreInput = {
+  create?: Prisma.XOR<Prisma.ListeCreateWithoutMembreInput, Prisma.ListeUncheckedCreateWithoutMembreInput>
+  connectOrCreate?: Prisma.ListeCreateOrConnectWithoutMembreInput
+  connect?: Prisma.ListeWhereUniqueInput
 }
 
-export type ListeUpdateManyWithoutMembreNestedInput = {
-  create?: Prisma.XOR<Prisma.ListeCreateWithoutMembreInput, Prisma.ListeUncheckedCreateWithoutMembreInput> | Prisma.ListeCreateWithoutMembreInput[] | Prisma.ListeUncheckedCreateWithoutMembreInput[]
-  connectOrCreate?: Prisma.ListeCreateOrConnectWithoutMembreInput | Prisma.ListeCreateOrConnectWithoutMembreInput[]
-  upsert?: Prisma.ListeUpsertWithWhereUniqueWithoutMembreInput | Prisma.ListeUpsertWithWhereUniqueWithoutMembreInput[]
-  createMany?: Prisma.ListeCreateManyMembreInputEnvelope
-  set?: Prisma.ListeWhereUniqueInput | Prisma.ListeWhereUniqueInput[]
-  disconnect?: Prisma.ListeWhereUniqueInput | Prisma.ListeWhereUniqueInput[]
-  delete?: Prisma.ListeWhereUniqueInput | Prisma.ListeWhereUniqueInput[]
-  connect?: Prisma.ListeWhereUniqueInput | Prisma.ListeWhereUniqueInput[]
-  update?: Prisma.ListeUpdateWithWhereUniqueWithoutMembreInput | Prisma.ListeUpdateWithWhereUniqueWithoutMembreInput[]
-  updateMany?: Prisma.ListeUpdateManyWithWhereWithoutMembreInput | Prisma.ListeUpdateManyWithWhereWithoutMembreInput[]
-  deleteMany?: Prisma.ListeScalarWhereInput | Prisma.ListeScalarWhereInput[]
+export type ListeUpdateOneWithoutMembreNestedInput = {
+  create?: Prisma.XOR<Prisma.ListeCreateWithoutMembreInput, Prisma.ListeUncheckedCreateWithoutMembreInput>
+  connectOrCreate?: Prisma.ListeCreateOrConnectWithoutMembreInput
+  upsert?: Prisma.ListeUpsertWithoutMembreInput
+  disconnect?: Prisma.ListeWhereInput | boolean
+  delete?: Prisma.ListeWhereInput | boolean
+  connect?: Prisma.ListeWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ListeUpdateToOneWithWhereWithoutMembreInput, Prisma.ListeUpdateWithoutMembreInput>, Prisma.ListeUncheckedUpdateWithoutMembreInput>
 }
 
-export type ListeUncheckedUpdateManyWithoutMembreNestedInput = {
-  create?: Prisma.XOR<Prisma.ListeCreateWithoutMembreInput, Prisma.ListeUncheckedCreateWithoutMembreInput> | Prisma.ListeCreateWithoutMembreInput[] | Prisma.ListeUncheckedCreateWithoutMembreInput[]
-  connectOrCreate?: Prisma.ListeCreateOrConnectWithoutMembreInput | Prisma.ListeCreateOrConnectWithoutMembreInput[]
-  upsert?: Prisma.ListeUpsertWithWhereUniqueWithoutMembreInput | Prisma.ListeUpsertWithWhereUniqueWithoutMembreInput[]
-  createMany?: Prisma.ListeCreateManyMembreInputEnvelope
-  set?: Prisma.ListeWhereUniqueInput | Prisma.ListeWhereUniqueInput[]
-  disconnect?: Prisma.ListeWhereUniqueInput | Prisma.ListeWhereUniqueInput[]
-  delete?: Prisma.ListeWhereUniqueInput | Prisma.ListeWhereUniqueInput[]
-  connect?: Prisma.ListeWhereUniqueInput | Prisma.ListeWhereUniqueInput[]
-  update?: Prisma.ListeUpdateWithWhereUniqueWithoutMembreInput | Prisma.ListeUpdateWithWhereUniqueWithoutMembreInput[]
-  updateMany?: Prisma.ListeUpdateManyWithWhereWithoutMembreInput | Prisma.ListeUpdateManyWithWhereWithoutMembreInput[]
-  deleteMany?: Prisma.ListeScalarWhereInput | Prisma.ListeScalarWhereInput[]
+export type ListeUncheckedUpdateOneWithoutMembreNestedInput = {
+  create?: Prisma.XOR<Prisma.ListeCreateWithoutMembreInput, Prisma.ListeUncheckedCreateWithoutMembreInput>
+  connectOrCreate?: Prisma.ListeCreateOrConnectWithoutMembreInput
+  upsert?: Prisma.ListeUpsertWithoutMembreInput
+  disconnect?: Prisma.ListeWhereInput | boolean
+  delete?: Prisma.ListeWhereInput | boolean
+  connect?: Prisma.ListeWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ListeUpdateToOneWithWhereWithoutMembreInput, Prisma.ListeUpdateWithoutMembreInput>, Prisma.ListeUncheckedUpdateWithoutMembreInput>
 }
 
 export type ListeCreateNestedOneWithoutFilmsInput = {
@@ -476,37 +461,32 @@ export type ListeCreateOrConnectWithoutMembreInput = {
   create: Prisma.XOR<Prisma.ListeCreateWithoutMembreInput, Prisma.ListeUncheckedCreateWithoutMembreInput>
 }
 
-export type ListeCreateManyMembreInputEnvelope = {
-  data: Prisma.ListeCreateManyMembreInput | Prisma.ListeCreateManyMembreInput[]
-  skipDuplicates?: boolean
-}
-
-export type ListeUpsertWithWhereUniqueWithoutMembreInput = {
-  where: Prisma.ListeWhereUniqueInput
+export type ListeUpsertWithoutMembreInput = {
   update: Prisma.XOR<Prisma.ListeUpdateWithoutMembreInput, Prisma.ListeUncheckedUpdateWithoutMembreInput>
   create: Prisma.XOR<Prisma.ListeCreateWithoutMembreInput, Prisma.ListeUncheckedCreateWithoutMembreInput>
+  where?: Prisma.ListeWhereInput
 }
 
-export type ListeUpdateWithWhereUniqueWithoutMembreInput = {
-  where: Prisma.ListeWhereUniqueInput
+export type ListeUpdateToOneWithWhereWithoutMembreInput = {
+  where?: Prisma.ListeWhereInput
   data: Prisma.XOR<Prisma.ListeUpdateWithoutMembreInput, Prisma.ListeUncheckedUpdateWithoutMembreInput>
 }
 
-export type ListeUpdateManyWithWhereWithoutMembreInput = {
-  where: Prisma.ListeScalarWhereInput
-  data: Prisma.XOR<Prisma.ListeUpdateManyMutationInput, Prisma.ListeUncheckedUpdateManyWithoutMembreInput>
+export type ListeUpdateWithoutMembreInput = {
+  nom?: Prisma.StringFieldUpdateOperationsInput | string
+  publique?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parDefaut?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  dateCreation?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  films?: Prisma.ContenirUpdateManyWithoutListeNestedInput
 }
 
-export type ListeScalarWhereInput = {
-  AND?: Prisma.ListeScalarWhereInput | Prisma.ListeScalarWhereInput[]
-  OR?: Prisma.ListeScalarWhereInput[]
-  NOT?: Prisma.ListeScalarWhereInput | Prisma.ListeScalarWhereInput[]
-  id?: Prisma.IntFilter<"Liste"> | number
-  nom?: Prisma.StringFilter<"Liste"> | string
-  publique?: Prisma.BoolFilter<"Liste"> | boolean
-  parDefaut?: Prisma.BoolFilter<"Liste"> | boolean
-  dateCreation?: Prisma.DateTimeFilter<"Liste"> | Date | string
-  idMembre?: Prisma.IntFilter<"Liste"> | number
+export type ListeUncheckedUpdateWithoutMembreInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nom?: Prisma.StringFieldUpdateOperationsInput | string
+  publique?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parDefaut?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  dateCreation?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  films?: Prisma.ContenirUncheckedUpdateManyWithoutListeNestedInput
 }
 
 export type ListeCreateWithoutFilmsInput = {
@@ -559,39 +539,6 @@ export type ListeUncheckedUpdateWithoutFilmsInput = {
   idMembre?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
-export type ListeCreateManyMembreInput = {
-  id?: number
-  nom: string
-  publique?: boolean
-  parDefaut?: boolean
-  dateCreation?: Date | string
-}
-
-export type ListeUpdateWithoutMembreInput = {
-  nom?: Prisma.StringFieldUpdateOperationsInput | string
-  publique?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  parDefaut?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  dateCreation?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  films?: Prisma.ContenirUpdateManyWithoutListeNestedInput
-}
-
-export type ListeUncheckedUpdateWithoutMembreInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  nom?: Prisma.StringFieldUpdateOperationsInput | string
-  publique?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  parDefaut?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  dateCreation?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  films?: Prisma.ContenirUncheckedUpdateManyWithoutListeNestedInput
-}
-
-export type ListeUncheckedUpdateManyWithoutMembreInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  nom?: Prisma.StringFieldUpdateOperationsInput | string
-  publique?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  parDefaut?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  dateCreation?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
 
 /**
  * Count Type ListeCountOutputType
@@ -630,8 +577,8 @@ export type ListeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   parDefaut?: boolean
   dateCreation?: boolean
   idMembre?: boolean
-  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   films?: boolean | Prisma.Liste$filmsArgs<ExtArgs>
+  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.ListeCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["liste"]>
 
@@ -666,8 +613,8 @@ export type ListeSelectScalar = {
 
 export type ListeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nom" | "publique" | "parDefaut" | "dateCreation" | "idMembre", ExtArgs["result"]["liste"]>
 export type ListeInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   films?: boolean | Prisma.Liste$filmsArgs<ExtArgs>
+  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.ListeCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ListeIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -680,8 +627,8 @@ export type ListeIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
 export type $ListePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Liste"
   objects: {
-    membre: Prisma.$MembrePayload<ExtArgs>
     films: Prisma.$ContenirPayload<ExtArgs>[]
+    membre: Prisma.$MembrePayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1090,8 +1037,8 @@ readonly fields: ListeFieldRefs;
  */
 export interface Prisma__ListeClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  membre<T extends Prisma.MembreDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MembreDefaultArgs<ExtArgs>>): Prisma.Prisma__MembreClient<runtime.Types.Result.GetResult<Prisma.$MembrePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   films<T extends Prisma.Liste$filmsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Liste$filmsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ContenirPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  membre<T extends Prisma.MembreDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MembreDefaultArgs<ExtArgs>>): Prisma.Prisma__MembreClient<runtime.Types.Result.GetResult<Prisma.$MembrePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.

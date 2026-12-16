@@ -204,16 +204,16 @@ export type MettreEnFavoriWhereInput = {
   idMembre?: Prisma.IntFilter<"MettreEnFavori"> | number
   idFilm?: Prisma.IntFilter<"MettreEnFavori"> | number
   dateAjout?: Prisma.DateTimeFilter<"MettreEnFavori"> | Date | string
-  membre?: Prisma.XOR<Prisma.MembreScalarRelationFilter, Prisma.MembreWhereInput>
   film?: Prisma.XOR<Prisma.FilmScalarRelationFilter, Prisma.FilmWhereInput>
+  membre?: Prisma.XOR<Prisma.MembreScalarRelationFilter, Prisma.MembreWhereInput>
 }
 
 export type MettreEnFavoriOrderByWithRelationInput = {
   idMembre?: Prisma.SortOrder
   idFilm?: Prisma.SortOrder
   dateAjout?: Prisma.SortOrder
-  membre?: Prisma.MembreOrderByWithRelationInput
   film?: Prisma.FilmOrderByWithRelationInput
+  membre?: Prisma.MembreOrderByWithRelationInput
 }
 
 export type MettreEnFavoriWhereUniqueInput = Prisma.AtLeast<{
@@ -224,8 +224,8 @@ export type MettreEnFavoriWhereUniqueInput = Prisma.AtLeast<{
   idMembre?: Prisma.IntFilter<"MettreEnFavori"> | number
   idFilm?: Prisma.IntFilter<"MettreEnFavori"> | number
   dateAjout?: Prisma.DateTimeFilter<"MettreEnFavori"> | Date | string
-  membre?: Prisma.XOR<Prisma.MembreScalarRelationFilter, Prisma.MembreWhereInput>
   film?: Prisma.XOR<Prisma.FilmScalarRelationFilter, Prisma.FilmWhereInput>
+  membre?: Prisma.XOR<Prisma.MembreScalarRelationFilter, Prisma.MembreWhereInput>
 }, "idMembre_idFilm">
 
 export type MettreEnFavoriOrderByWithAggregationInput = {
@@ -250,8 +250,8 @@ export type MettreEnFavoriScalarWhereWithAggregatesInput = {
 
 export type MettreEnFavoriCreateInput = {
   dateAjout?: Date | string
-  membre: Prisma.MembreCreateNestedOneWithoutFavorisInput
   film: Prisma.FilmCreateNestedOneWithoutFavorisInput
+  membre: Prisma.MembreCreateNestedOneWithoutFavorisInput
 }
 
 export type MettreEnFavoriUncheckedCreateInput = {
@@ -262,8 +262,8 @@ export type MettreEnFavoriUncheckedCreateInput = {
 
 export type MettreEnFavoriUpdateInput = {
   dateAjout?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  membre?: Prisma.MembreUpdateOneRequiredWithoutFavorisNestedInput
   film?: Prisma.FilmUpdateOneRequiredWithoutFavorisNestedInput
+  membre?: Prisma.MembreUpdateOneRequiredWithoutFavorisNestedInput
 }
 
 export type MettreEnFavoriUncheckedUpdateInput = {
@@ -542,24 +542,24 @@ export type MettreEnFavoriSelect<ExtArgs extends runtime.Types.Extensions.Intern
   idMembre?: boolean
   idFilm?: boolean
   dateAjout?: boolean
-  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
+  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["mettreEnFavori"]>
 
 export type MettreEnFavoriSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   idMembre?: boolean
   idFilm?: boolean
   dateAjout?: boolean
-  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
+  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["mettreEnFavori"]>
 
 export type MettreEnFavoriSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   idMembre?: boolean
   idFilm?: boolean
   dateAjout?: boolean
-  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
+  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["mettreEnFavori"]>
 
 export type MettreEnFavoriSelectScalar = {
@@ -570,23 +570,23 @@ export type MettreEnFavoriSelectScalar = {
 
 export type MettreEnFavoriOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"idMembre" | "idFilm" | "dateAjout", ExtArgs["result"]["mettreEnFavori"]>
 export type MettreEnFavoriInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
+  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
 }
 export type MettreEnFavoriIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
+  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
 }
 export type MettreEnFavoriIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
+  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
 }
 
 export type $MettreEnFavoriPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "MettreEnFavori"
   objects: {
-    membre: Prisma.$MembrePayload<ExtArgs>
     film: Prisma.$FilmPayload<ExtArgs>
+    membre: Prisma.$MembrePayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     idMembre: number
@@ -986,8 +986,8 @@ readonly fields: MettreEnFavoriFieldRefs;
  */
 export interface Prisma__MettreEnFavoriClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  membre<T extends Prisma.MembreDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MembreDefaultArgs<ExtArgs>>): Prisma.Prisma__MembreClient<runtime.Types.Result.GetResult<Prisma.$MembrePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   film<T extends Prisma.FilmDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FilmDefaultArgs<ExtArgs>>): Prisma.Prisma__FilmClient<runtime.Types.Result.GetResult<Prisma.$FilmPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  membre<T extends Prisma.MembreDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MembreDefaultArgs<ExtArgs>>): Prisma.Prisma__MembreClient<runtime.Types.Result.GetResult<Prisma.$MembrePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.

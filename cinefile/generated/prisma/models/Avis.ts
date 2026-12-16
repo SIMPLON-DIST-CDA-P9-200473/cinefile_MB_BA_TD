@@ -252,8 +252,8 @@ export type AvisWhereInput = {
   masque?: Prisma.BoolFilter<"Avis"> | boolean
   idMembre?: Prisma.IntFilter<"Avis"> | number
   idFilm?: Prisma.IntFilter<"Avis"> | number
-  membre?: Prisma.XOR<Prisma.MembreScalarRelationFilter, Prisma.MembreWhereInput>
   film?: Prisma.XOR<Prisma.FilmScalarRelationFilter, Prisma.FilmWhereInput>
+  membre?: Prisma.XOR<Prisma.MembreScalarRelationFilter, Prisma.MembreWhereInput>
   signalements?: Prisma.SignalementListRelationFilter
 }
 
@@ -266,8 +266,8 @@ export type AvisOrderByWithRelationInput = {
   masque?: Prisma.SortOrder
   idMembre?: Prisma.SortOrder
   idFilm?: Prisma.SortOrder
-  membre?: Prisma.MembreOrderByWithRelationInput
   film?: Prisma.FilmOrderByWithRelationInput
+  membre?: Prisma.MembreOrderByWithRelationInput
   signalements?: Prisma.SignalementOrderByRelationAggregateInput
 }
 
@@ -284,8 +284,8 @@ export type AvisWhereUniqueInput = Prisma.AtLeast<{
   masque?: Prisma.BoolFilter<"Avis"> | boolean
   idMembre?: Prisma.IntFilter<"Avis"> | number
   idFilm?: Prisma.IntFilter<"Avis"> | number
-  membre?: Prisma.XOR<Prisma.MembreScalarRelationFilter, Prisma.MembreWhereInput>
   film?: Prisma.XOR<Prisma.FilmScalarRelationFilter, Prisma.FilmWhereInput>
+  membre?: Prisma.XOR<Prisma.MembreScalarRelationFilter, Prisma.MembreWhereInput>
   signalements?: Prisma.SignalementListRelationFilter
 }, "id" | "idMembre_idFilm">
 
@@ -325,8 +325,8 @@ export type AvisCreateInput = {
   dateCreation?: Date | string
   dateModification?: Date | string | null
   masque?: boolean
-  membre: Prisma.MembreCreateNestedOneWithoutAvisInput
   film: Prisma.FilmCreateNestedOneWithoutAvisInput
+  membre: Prisma.MembreCreateNestedOneWithoutAvisInput
   signalements?: Prisma.SignalementCreateNestedManyWithoutAvisInput
 }
 
@@ -348,8 +348,8 @@ export type AvisUpdateInput = {
   dateCreation?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dateModification?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   masque?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  membre?: Prisma.MembreUpdateOneRequiredWithoutAvisNestedInput
   film?: Prisma.FilmUpdateOneRequiredWithoutAvisNestedInput
+  membre?: Prisma.MembreUpdateOneRequiredWithoutAvisNestedInput
   signalements?: Prisma.SignalementUpdateManyWithoutAvisNestedInput
 }
 
@@ -690,8 +690,8 @@ export type AvisCreateWithoutSignalementsInput = {
   dateCreation?: Date | string
   dateModification?: Date | string | null
   masque?: boolean
-  membre: Prisma.MembreCreateNestedOneWithoutAvisInput
   film: Prisma.FilmCreateNestedOneWithoutAvisInput
+  membre: Prisma.MembreCreateNestedOneWithoutAvisInput
 }
 
 export type AvisUncheckedCreateWithoutSignalementsInput = {
@@ -727,8 +727,8 @@ export type AvisUpdateWithoutSignalementsInput = {
   dateCreation?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dateModification?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   masque?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  membre?: Prisma.MembreUpdateOneRequiredWithoutAvisNestedInput
   film?: Prisma.FilmUpdateOneRequiredWithoutAvisNestedInput
+  membre?: Prisma.MembreUpdateOneRequiredWithoutAvisNestedInput
 }
 
 export type AvisUncheckedUpdateWithoutSignalementsInput = {
@@ -864,8 +864,8 @@ export type AvisSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   masque?: boolean
   idMembre?: boolean
   idFilm?: boolean
-  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
+  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   signalements?: boolean | Prisma.Avis$signalementsArgs<ExtArgs>
   _count?: boolean | Prisma.AvisCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["avis"]>
@@ -879,8 +879,8 @@ export type AvisSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   masque?: boolean
   idMembre?: boolean
   idFilm?: boolean
-  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
+  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["avis"]>
 
 export type AvisSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -892,8 +892,8 @@ export type AvisSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   masque?: boolean
   idMembre?: boolean
   idFilm?: boolean
-  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
+  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["avis"]>
 
 export type AvisSelectScalar = {
@@ -909,25 +909,25 @@ export type AvisSelectScalar = {
 
 export type AvisOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "note" | "critique" | "dateCreation" | "dateModification" | "masque" | "idMembre" | "idFilm", ExtArgs["result"]["avis"]>
 export type AvisInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
+  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   signalements?: boolean | Prisma.Avis$signalementsArgs<ExtArgs>
   _count?: boolean | Prisma.AvisCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AvisIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
+  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
 }
 export type AvisIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
+  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
 }
 
 export type $AvisPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Avis"
   objects: {
-    membre: Prisma.$MembrePayload<ExtArgs>
     film: Prisma.$FilmPayload<ExtArgs>
+    membre: Prisma.$MembrePayload<ExtArgs>
     signalements: Prisma.$SignalementPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1336,8 +1336,8 @@ readonly fields: AvisFieldRefs;
  */
 export interface Prisma__AvisClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  membre<T extends Prisma.MembreDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MembreDefaultArgs<ExtArgs>>): Prisma.Prisma__MembreClient<runtime.Types.Result.GetResult<Prisma.$MembrePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   film<T extends Prisma.FilmDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FilmDefaultArgs<ExtArgs>>): Prisma.Prisma__FilmClient<runtime.Types.Result.GetResult<Prisma.$FilmPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  membre<T extends Prisma.MembreDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MembreDefaultArgs<ExtArgs>>): Prisma.Prisma__MembreClient<runtime.Types.Result.GetResult<Prisma.$MembrePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   signalements<T extends Prisma.Avis$signalementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Avis$signalementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SignalementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
