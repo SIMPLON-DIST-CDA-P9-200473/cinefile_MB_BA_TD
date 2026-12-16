@@ -216,8 +216,8 @@ export type ContenirWhereInput = {
   idFilm?: Prisma.IntFilter<"Contenir"> | number
   position?: Prisma.IntFilter<"Contenir"> | number
   dateAjout?: Prisma.DateTimeFilter<"Contenir"> | Date | string
-  liste?: Prisma.XOR<Prisma.ListeScalarRelationFilter, Prisma.ListeWhereInput>
   film?: Prisma.XOR<Prisma.FilmScalarRelationFilter, Prisma.FilmWhereInput>
+  liste?: Prisma.XOR<Prisma.ListeScalarRelationFilter, Prisma.ListeWhereInput>
 }
 
 export type ContenirOrderByWithRelationInput = {
@@ -225,8 +225,8 @@ export type ContenirOrderByWithRelationInput = {
   idFilm?: Prisma.SortOrder
   position?: Prisma.SortOrder
   dateAjout?: Prisma.SortOrder
-  liste?: Prisma.ListeOrderByWithRelationInput
   film?: Prisma.FilmOrderByWithRelationInput
+  liste?: Prisma.ListeOrderByWithRelationInput
 }
 
 export type ContenirWhereUniqueInput = Prisma.AtLeast<{
@@ -239,8 +239,8 @@ export type ContenirWhereUniqueInput = Prisma.AtLeast<{
   idFilm?: Prisma.IntFilter<"Contenir"> | number
   position?: Prisma.IntFilter<"Contenir"> | number
   dateAjout?: Prisma.DateTimeFilter<"Contenir"> | Date | string
-  liste?: Prisma.XOR<Prisma.ListeScalarRelationFilter, Prisma.ListeWhereInput>
   film?: Prisma.XOR<Prisma.FilmScalarRelationFilter, Prisma.FilmWhereInput>
+  liste?: Prisma.XOR<Prisma.ListeScalarRelationFilter, Prisma.ListeWhereInput>
 }, "idListe_idFilm" | "idListe_position">
 
 export type ContenirOrderByWithAggregationInput = {
@@ -268,8 +268,8 @@ export type ContenirScalarWhereWithAggregatesInput = {
 export type ContenirCreateInput = {
   position: number
   dateAjout?: Date | string
-  liste: Prisma.ListeCreateNestedOneWithoutFilmsInput
   film: Prisma.FilmCreateNestedOneWithoutListesInput
+  liste: Prisma.ListeCreateNestedOneWithoutFilmsInput
 }
 
 export type ContenirUncheckedCreateInput = {
@@ -282,8 +282,8 @@ export type ContenirUncheckedCreateInput = {
 export type ContenirUpdateInput = {
   position?: Prisma.IntFieldUpdateOperationsInput | number
   dateAjout?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  liste?: Prisma.ListeUpdateOneRequiredWithoutFilmsNestedInput
   film?: Prisma.FilmUpdateOneRequiredWithoutListesNestedInput
+  liste?: Prisma.ListeUpdateOneRequiredWithoutFilmsNestedInput
 }
 
 export type ContenirUncheckedUpdateInput = {
@@ -590,8 +590,8 @@ export type ContenirSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   idFilm?: boolean
   position?: boolean
   dateAjout?: boolean
-  liste?: boolean | Prisma.ListeDefaultArgs<ExtArgs>
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
+  liste?: boolean | Prisma.ListeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["contenir"]>
 
 export type ContenirSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -599,8 +599,8 @@ export type ContenirSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   idFilm?: boolean
   position?: boolean
   dateAjout?: boolean
-  liste?: boolean | Prisma.ListeDefaultArgs<ExtArgs>
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
+  liste?: boolean | Prisma.ListeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["contenir"]>
 
 export type ContenirSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -608,8 +608,8 @@ export type ContenirSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   idFilm?: boolean
   position?: boolean
   dateAjout?: boolean
-  liste?: boolean | Prisma.ListeDefaultArgs<ExtArgs>
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
+  liste?: boolean | Prisma.ListeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["contenir"]>
 
 export type ContenirSelectScalar = {
@@ -621,23 +621,23 @@ export type ContenirSelectScalar = {
 
 export type ContenirOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"idListe" | "idFilm" | "position" | "dateAjout", ExtArgs["result"]["contenir"]>
 export type ContenirInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  liste?: boolean | Prisma.ListeDefaultArgs<ExtArgs>
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
+  liste?: boolean | Prisma.ListeDefaultArgs<ExtArgs>
 }
 export type ContenirIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  liste?: boolean | Prisma.ListeDefaultArgs<ExtArgs>
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
+  liste?: boolean | Prisma.ListeDefaultArgs<ExtArgs>
 }
 export type ContenirIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  liste?: boolean | Prisma.ListeDefaultArgs<ExtArgs>
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
+  liste?: boolean | Prisma.ListeDefaultArgs<ExtArgs>
 }
 
 export type $ContenirPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Contenir"
   objects: {
-    liste: Prisma.$ListePayload<ExtArgs>
     film: Prisma.$FilmPayload<ExtArgs>
+    liste: Prisma.$ListePayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     idListe: number
@@ -1041,8 +1041,8 @@ readonly fields: ContenirFieldRefs;
  */
 export interface Prisma__ContenirClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  liste<T extends Prisma.ListeDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ListeDefaultArgs<ExtArgs>>): Prisma.Prisma__ListeClient<runtime.Types.Result.GetResult<Prisma.$ListePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   film<T extends Prisma.FilmDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FilmDefaultArgs<ExtArgs>>): Prisma.Prisma__FilmClient<runtime.Types.Result.GetResult<Prisma.$FilmPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  liste<T extends Prisma.ListeDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ListeDefaultArgs<ExtArgs>>): Prisma.Prisma__ListeClient<runtime.Types.Result.GetResult<Prisma.$ListePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.

@@ -216,8 +216,8 @@ export type HistoriqueWhereInput = {
   dateVisionnage?: Prisma.DateTimeFilter<"Historique"> | Date | string
   idMembre?: Prisma.IntFilter<"Historique"> | number
   idFilm?: Prisma.IntFilter<"Historique"> | number
-  membre?: Prisma.XOR<Prisma.MembreScalarRelationFilter, Prisma.MembreWhereInput>
   film?: Prisma.XOR<Prisma.FilmScalarRelationFilter, Prisma.FilmWhereInput>
+  membre?: Prisma.XOR<Prisma.MembreScalarRelationFilter, Prisma.MembreWhereInput>
 }
 
 export type HistoriqueOrderByWithRelationInput = {
@@ -225,8 +225,8 @@ export type HistoriqueOrderByWithRelationInput = {
   dateVisionnage?: Prisma.SortOrder
   idMembre?: Prisma.SortOrder
   idFilm?: Prisma.SortOrder
-  membre?: Prisma.MembreOrderByWithRelationInput
   film?: Prisma.FilmOrderByWithRelationInput
+  membre?: Prisma.MembreOrderByWithRelationInput
 }
 
 export type HistoriqueWhereUniqueInput = Prisma.AtLeast<{
@@ -237,8 +237,8 @@ export type HistoriqueWhereUniqueInput = Prisma.AtLeast<{
   dateVisionnage?: Prisma.DateTimeFilter<"Historique"> | Date | string
   idMembre?: Prisma.IntFilter<"Historique"> | number
   idFilm?: Prisma.IntFilter<"Historique"> | number
-  membre?: Prisma.XOR<Prisma.MembreScalarRelationFilter, Prisma.MembreWhereInput>
   film?: Prisma.XOR<Prisma.FilmScalarRelationFilter, Prisma.FilmWhereInput>
+  membre?: Prisma.XOR<Prisma.MembreScalarRelationFilter, Prisma.MembreWhereInput>
 }, "id">
 
 export type HistoriqueOrderByWithAggregationInput = {
@@ -265,8 +265,8 @@ export type HistoriqueScalarWhereWithAggregatesInput = {
 
 export type HistoriqueCreateInput = {
   dateVisionnage: Date | string
-  membre: Prisma.MembreCreateNestedOneWithoutHistoriquesInput
   film: Prisma.FilmCreateNestedOneWithoutHistoriquesInput
+  membre: Prisma.MembreCreateNestedOneWithoutHistoriquesInput
 }
 
 export type HistoriqueUncheckedCreateInput = {
@@ -278,8 +278,8 @@ export type HistoriqueUncheckedCreateInput = {
 
 export type HistoriqueUpdateInput = {
   dateVisionnage?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  membre?: Prisma.MembreUpdateOneRequiredWithoutHistoriquesNestedInput
   film?: Prisma.FilmUpdateOneRequiredWithoutHistoriquesNestedInput
+  membre?: Prisma.MembreUpdateOneRequiredWithoutHistoriquesNestedInput
 }
 
 export type HistoriqueUncheckedUpdateInput = {
@@ -571,8 +571,8 @@ export type HistoriqueSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   dateVisionnage?: boolean
   idMembre?: boolean
   idFilm?: boolean
-  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
+  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["historique"]>
 
 export type HistoriqueSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -580,8 +580,8 @@ export type HistoriqueSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   dateVisionnage?: boolean
   idMembre?: boolean
   idFilm?: boolean
-  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
+  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["historique"]>
 
 export type HistoriqueSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -589,8 +589,8 @@ export type HistoriqueSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   dateVisionnage?: boolean
   idMembre?: boolean
   idFilm?: boolean
-  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
+  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["historique"]>
 
 export type HistoriqueSelectScalar = {
@@ -602,23 +602,23 @@ export type HistoriqueSelectScalar = {
 
 export type HistoriqueOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "dateVisionnage" | "idMembre" | "idFilm", ExtArgs["result"]["historique"]>
 export type HistoriqueInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
+  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
 }
 export type HistoriqueIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
+  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
 }
 export type HistoriqueIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
+  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
 }
 
 export type $HistoriquePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Historique"
   objects: {
-    membre: Prisma.$MembrePayload<ExtArgs>
     film: Prisma.$FilmPayload<ExtArgs>
+    membre: Prisma.$MembrePayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1019,8 +1019,8 @@ readonly fields: HistoriqueFieldRefs;
  */
 export interface Prisma__HistoriqueClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  membre<T extends Prisma.MembreDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MembreDefaultArgs<ExtArgs>>): Prisma.Prisma__MembreClient<runtime.Types.Result.GetResult<Prisma.$MembrePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   film<T extends Prisma.FilmDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FilmDefaultArgs<ExtArgs>>): Prisma.Prisma__FilmClient<runtime.Types.Result.GetResult<Prisma.$FilmPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  membre<T extends Prisma.MembreDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MembreDefaultArgs<ExtArgs>>): Prisma.Prisma__MembreClient<runtime.Types.Result.GetResult<Prisma.$MembrePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
