@@ -208,16 +208,16 @@ export type PodiumWhereInput = {
   idMembre?: Prisma.IntFilter<"Podium"> | number
   idFilm?: Prisma.IntFilter<"Podium"> | number
   rang?: Prisma.IntFilter<"Podium"> | number
-  membre?: Prisma.XOR<Prisma.MembreScalarRelationFilter, Prisma.MembreWhereInput>
   film?: Prisma.XOR<Prisma.FilmScalarRelationFilter, Prisma.FilmWhereInput>
+  membre?: Prisma.XOR<Prisma.MembreScalarRelationFilter, Prisma.MembreWhereInput>
 }
 
 export type PodiumOrderByWithRelationInput = {
   idMembre?: Prisma.SortOrder
   idFilm?: Prisma.SortOrder
   rang?: Prisma.SortOrder
-  membre?: Prisma.MembreOrderByWithRelationInput
   film?: Prisma.FilmOrderByWithRelationInput
+  membre?: Prisma.MembreOrderByWithRelationInput
 }
 
 export type PodiumWhereUniqueInput = Prisma.AtLeast<{
@@ -229,8 +229,8 @@ export type PodiumWhereUniqueInput = Prisma.AtLeast<{
   idMembre?: Prisma.IntFilter<"Podium"> | number
   idFilm?: Prisma.IntFilter<"Podium"> | number
   rang?: Prisma.IntFilter<"Podium"> | number
-  membre?: Prisma.XOR<Prisma.MembreScalarRelationFilter, Prisma.MembreWhereInput>
   film?: Prisma.XOR<Prisma.FilmScalarRelationFilter, Prisma.FilmWhereInput>
+  membre?: Prisma.XOR<Prisma.MembreScalarRelationFilter, Prisma.MembreWhereInput>
 }, "idMembre_idFilm" | "idMembre_rang">
 
 export type PodiumOrderByWithAggregationInput = {
@@ -255,8 +255,8 @@ export type PodiumScalarWhereWithAggregatesInput = {
 
 export type PodiumCreateInput = {
   rang: number
-  membre: Prisma.MembreCreateNestedOneWithoutPodiumInput
   film: Prisma.FilmCreateNestedOneWithoutPodiumsInput
+  membre: Prisma.MembreCreateNestedOneWithoutPodiumInput
 }
 
 export type PodiumUncheckedCreateInput = {
@@ -267,8 +267,8 @@ export type PodiumUncheckedCreateInput = {
 
 export type PodiumUpdateInput = {
   rang?: Prisma.IntFieldUpdateOperationsInput | number
-  membre?: Prisma.MembreUpdateOneRequiredWithoutPodiumNestedInput
   film?: Prisma.FilmUpdateOneRequiredWithoutPodiumsNestedInput
+  membre?: Prisma.MembreUpdateOneRequiredWithoutPodiumNestedInput
 }
 
 export type PodiumUncheckedUpdateInput = {
@@ -554,24 +554,24 @@ export type PodiumSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   idMembre?: boolean
   idFilm?: boolean
   rang?: boolean
-  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
+  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["podium"]>
 
 export type PodiumSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   idMembre?: boolean
   idFilm?: boolean
   rang?: boolean
-  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
+  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["podium"]>
 
 export type PodiumSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   idMembre?: boolean
   idFilm?: boolean
   rang?: boolean
-  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
+  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["podium"]>
 
 export type PodiumSelectScalar = {
@@ -582,23 +582,23 @@ export type PodiumSelectScalar = {
 
 export type PodiumOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"idMembre" | "idFilm" | "rang", ExtArgs["result"]["podium"]>
 export type PodiumInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
+  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
 }
 export type PodiumIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
+  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
 }
 export type PodiumIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
   film?: boolean | Prisma.FilmDefaultArgs<ExtArgs>
+  membre?: boolean | Prisma.MembreDefaultArgs<ExtArgs>
 }
 
 export type $PodiumPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Podium"
   objects: {
-    membre: Prisma.$MembrePayload<ExtArgs>
     film: Prisma.$FilmPayload<ExtArgs>
+    membre: Prisma.$MembrePayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     idMembre: number
@@ -1001,8 +1001,8 @@ readonly fields: PodiumFieldRefs;
  */
 export interface Prisma__PodiumClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  membre<T extends Prisma.MembreDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MembreDefaultArgs<ExtArgs>>): Prisma.Prisma__MembreClient<runtime.Types.Result.GetResult<Prisma.$MembrePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   film<T extends Prisma.FilmDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FilmDefaultArgs<ExtArgs>>): Prisma.Prisma__FilmClient<runtime.Types.Result.GetResult<Prisma.$FilmPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  membre<T extends Prisma.MembreDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MembreDefaultArgs<ExtArgs>>): Prisma.Prisma__MembreClient<runtime.Types.Result.GetResult<Prisma.$MembrePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
