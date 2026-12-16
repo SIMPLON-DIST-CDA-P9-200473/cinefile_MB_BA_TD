@@ -13,6 +13,6 @@ export async function GET( request : Request, { params } : { params: Promise<{ i
     // 2. Appel du service pour récupérer les avis du film
     const avis = await getAvisDuFilm(idFilm)
 
-    // Renvoyer le JSON contenant les films
+    // Renvoyer le JSON contenant les avis
     return Response.json(avis);
 }

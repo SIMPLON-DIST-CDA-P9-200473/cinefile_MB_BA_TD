@@ -2,16 +2,16 @@ import prisma from "@/lib/prisma";
 
 // --- METHODE : RECUPERER LES AVIS D'UN FILM ---
 
-export async function getAvisDuFilm ( idFilm : number) {
+export async function getAvisDuFilm(idFilm: number) {
 
     // 1. Chercher les avis de ce film dans la table des avis
 
     const avis = await prisma.avis.findMany({
         where: {
-            idFilm : idFilm,
-            masque : false // Ne pas récupérer les avis masqués
+            idFilm: idFilm,
+            masque: false // Ne pas récupérer les avis masqués
         },
-        orderBy: { dateCreation : "desc"},
+        orderBy: { dateCreation: "desc" },
         // Les éléments qu'on veut récupérer depuis la table avis
         select: {
             id: true,
@@ -25,5 +25,5 @@ export async function getAvisDuFilm ( idFilm : number) {
     });
 
     // Renvoie des avis des films avec les infos des membres associés
-    return avis.map((a) => ({ ...a, note: Number(a.note)}));
+    return avis.map(({ membre, note, ...reste }) => ({ ...reste, auteur: membre, note: Number(note) }))
 }
