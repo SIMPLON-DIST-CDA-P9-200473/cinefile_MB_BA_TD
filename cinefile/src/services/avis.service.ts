@@ -4,7 +4,17 @@ import prisma from "@/lib/prisma";
 
 export async function getAvisDuFilm(idFilm: number) {
 
-    // 1. Chercher les avis de ce film dans la table des avis
+    // 1. Vérifier que le film existe bien 
+    const film = await prisma.film.findUnique({
+        where: { id: idFilm}
+    });
+
+    // Renvoie null si le film n'est pas trouvé
+    if(!film) {
+        return null
+    }
+
+    // 2. Chercher les avis de ce film dans la table des avis
 
     const avis = await prisma.avis.findMany({
         where: {
