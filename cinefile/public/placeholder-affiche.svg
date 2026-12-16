@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="750" viewBox="0 0 500 750" role="img" aria-label="Affiche indisponible">
+  <rect width="500" height="750" fill="#2a2042"/>
+  <rect x="24" y="24" width="452" height="702" rx="16" fill="none" stroke="#4a3d6b" stroke-width="2"/>
+  <text x="250" y="385" text-anchor="middle" font-family="sans-serif" font-size="28" fill="#b9add3">Affiche indisponible</text>
+</svg>
