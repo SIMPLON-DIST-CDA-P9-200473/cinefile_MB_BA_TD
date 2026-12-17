@@ -7,9 +7,9 @@ type Film = {
   id: number;
   idTmdb: number;
   titre: string;
-  dateSortie: string;           // une date arrive en texte dans le JSON : "2021-09-15T00:00:00.000Z"
+  dateSortie: string; // une date arrive en texte dans le JSON : "2021-09-15T00:00:00.000Z"
   resume: string;
-  bandeAnnonce: string | null;  // facultatif en base → peut valoir null
+  bandeAnnonce: string | null; // facultatif en base → peut valoir null
   affiche: string;
 };
 
@@ -23,8 +23,8 @@ export default function ListeFilms() {
     // on crée donc une fonction async à l'intérieur, puis on l'appelle
     async function chargerFilms() {
       const reponse = await fetch("/api/films"); // requête GET vers api/films/route.ts
-      const data = await reponse.json();         // on attend la lecture du JSON
-      setFilms(data);                            // on le range dans l'état → React réaffiche
+      const data = await reponse.json(); // on attend la lecture du JSON
+      setFilms(data.donnees); // on le range dans l'état → React réaffiche
     }
     chargerFilms();
   }, []); // [] = une seule fois, au chargement
