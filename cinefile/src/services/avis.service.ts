@@ -1,15 +1,11 @@
 import prisma from "@/lib/prisma";
-
-// Les deux façons de trier les avis prévues par la doc API (section 6.3)
-export type TriAvis = "recent" | "note";
+import { ListerAvisParams } from "@/validators/avis";
 
 // --- METHODE : RECUPERER LES AVIS D'UN FILM (paginés et triés) ---
 
 export async function getAvisDuFilm(
     idFilm: number,
-    page: number,
-    limite: number,
-    tri: TriAvis
+    parametres: ListerAvisParams
 ) {
 
     // 1. Vérifier que le film existe bien
@@ -31,7 +27,7 @@ export async function getAvisDuFilm(
     // 3. Préparer l'ordre de tri
     //    - "recent" : les plus récents d'abord
     //    - "note"   : les meilleures notes d'abord, puis les plus récents en cas d'égalité
-    const ordre = tri === "note"
+    const ordre = parametres.tri === "note"
         ? [{ note: "desc" as const }, { dateCreation: "desc" as const }]
         : [{ dateCreation: "desc" as const }];
 
@@ -42,8 +38,8 @@ export async function getAvisDuFilm(
         prisma.avis.findMany({
             where: filtre,
             orderBy: ordre,
-            skip: (page - 1) * limite, // nombre d'avis à sauter (ceux des pages précédentes)
-            take: limite,              // nombre d'avis à prendre
+            skip: (parametres.page - 1) * parametres.limite, // nombre d'avis à sauter (ceux des pages précédentes)
+            take: parametres.limite,              // nombre d'avis à prendre
             // Les éléments qu'on veut récupérer depuis la table avis
             select: {
                 id: true,
@@ -62,10 +58,10 @@ export async function getAvisDuFilm(
     return {
         donnees: avis.map(({ membre, note, ...reste }) => ({ ...reste, auteur: membre, note: Number(note) })),
         pagination: {
-            page: page,
-            limite: limite,
+            page: parametres.page,
+            limite: parametres.limite,
             total: total,
-            totalPages: Math.ceil(total / limite),
+            totalPages: Math.ceil(total / parametres.limite),
         },
     };
 }
