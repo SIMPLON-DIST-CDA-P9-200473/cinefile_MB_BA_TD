@@ -33,7 +33,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   const { id } = await params;
   const idFilm = Number(id);
 
-  if(!Number.isInteger(idFilm) || idFilm <= 0 || idFilm > ID_MAX){
+  if (!Number.isInteger(idFilm) || idFilm <= 0 || idFilm > ID_MAX) {
     return erreurValidation();
   }
 
@@ -69,4 +69,21 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   // 6. Si il existe on renvoie les avis de la page et les infos de pagination
   return Response.json(avis)
 
+}
+
+
+// --- METHODE POUR AJOUTER UN AVIS --- 
+
+export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }
+) {
+
+  // 1. Récupérer l'id du film et récupérer l'id de l'utilisateur
+  // 2. Conditions pour que les id soient bien valides 
+  // 3. Vérification que la note est comprise entre 0.5 et 5
+  // 4. Vérification que le contenu de critique ne dépasse pas 2000 caractères
+  // 5. Vérification que le film existe 
+  // 6. Vérification qu'un avis n'a pas déjà été publié par cet utilisateur
+  // 7. Appel du service pour créer un avis 
+  // 8. Renvoyer la réponse JSON statut + contenu 
+  
 }
