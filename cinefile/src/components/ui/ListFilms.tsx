@@ -29,7 +29,7 @@ export default function ListeFilms() {
     chargerFilms();
   }, []); // [] = une seule fois, au chargement
 
-  // On affiche un <li> par genre
+  // On affiche un <li> par film
   return (
     <ul>
       {films.map((film) => (
