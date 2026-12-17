@@ -1,7 +1,7 @@
 import { ApiError, reponseErreur } from "@/lib/api";
 import { getCurrentUser } from "@/lib/auth";
 import { getAvisDuFilm } from "@/services/avis.service";
-import { listerAvisSchema } from "@/validators/avis";
+import { creerAvisSchema, listerAvisSchema } from "@/validators/avis";
 import { idSchema } from "@/validators/commun";
 
 
@@ -54,6 +54,10 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     // 2. Récupération de l'id du film et vérification
     const { id } = await params;
     const idFilm = idSchema.parse(id);
+
+    // 3. Récupération du body et vérification avec le schéma
+    const body = await request.json();
+    const donnees = creerAvisSchema.parse(body);
     
   } catch (erreur) {
     return reponseErreur(erreur)
