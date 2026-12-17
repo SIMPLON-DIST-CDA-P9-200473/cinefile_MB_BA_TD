@@ -1,5 +1,6 @@
 import prisma from "@/lib/prisma";
 import { ListerAvisParams } from "@/validators/avis";
+import { ApiError } from "@/lib/api";
 
 // --- METHODE : RECUPERER LES AVIS D'UN FILM (paginés et triés) ---
 
@@ -13,9 +14,9 @@ export async function getAvisDuFilm(
         where: { id: idFilm}
     });
 
-    // Renvoie null si le film n'est pas trouvé
+    // Renvoie une erreur si le film n'est pas trouvé
     if(!film) {
-        return null
+      throw new ApiError(404, "INTROUVABLE", "Film introuvable")
     }
 
     // 2. Préparer le filtre, utilisé à la fois pour chercher et pour compter

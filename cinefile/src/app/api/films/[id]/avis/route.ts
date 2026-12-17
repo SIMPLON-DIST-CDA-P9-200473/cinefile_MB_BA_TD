@@ -3,6 +3,7 @@ import { getAvisDuFilm } from "@/services/avis.service";
 import { listerAvisSchema } from "@/validators/avis";
 import { idSchema } from "@/validators/commun";
 
+
 // endpoint : GET /api/films/{id}/avis
 // Paramètres facultatifs (query params) :
 //   - page   : numéro de la page (défaut 1)
@@ -25,14 +26,6 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
 
     // 3. Appel du service dédié : getAvisDuFilm
     const avis = await getAvisDuFilm(idFilm, parametres)
-
-    // 4. Si le film demandé n'existe pas on renvoie une erreur
-    if (avis === null) {
-      return Response.json(
-        { statut: 404, code: "INTROUVABLE", message: "Film introuvable" },
-        { status: 404 }
-      );
-    }
 
     // Renvoie des avis
     return Response.json(avis);
