@@ -1,4 +1,5 @@
-import { reponseErreur } from "@/lib/api";
+import { ApiError, reponseErreur } from "@/lib/api";
+import { getCurrentUser } from "@/lib/auth";
 import { getAvisDuFilm } from "@/services/avis.service";
 import { listerAvisSchema } from "@/validators/avis";
 import { idSchema } from "@/validators/commun";
@@ -35,12 +36,28 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   }
 }
 
-
 // --- METHODE POUR AJOUTER UN AVIS --- 
 
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }
 ) {
 
+  try {
+
+    // 1. Vérification de l'authentification de l'utilisateur
+    const user = await getCurrentUser();
+
+    // Erreur renvoyée si l'utilisateur n'est pas connecté
+    if(!user){
+      throw new ApiError(401, "NON_AUTHENTIFIE", "Connexion requise pour publier un avis"   )
+    }
+
+    // 2. Récupération de l'id du film et vérification
+    const { id } = await params;
+    const idFilm = idSchema.parse(id);
+    
+  } catch (erreur) {
+    return reponseErreur(erreur)
+  }
   // 1. Récupérer l'id du film et récupérer l'id de l'utilisateur
   // 2. Conditions pour que les id soient bien valides 
   // 3. Vérification que la note est comprise entre 0.5 et 5
