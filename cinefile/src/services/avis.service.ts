@@ -1,5 +1,5 @@
 import prisma from "@/lib/prisma";
-import { ListerAvisParams } from "@/validators/avis";
+import { CreerAvisParams, ListerAvisParams } from "@/validators/avis";
 import { ApiError } from "@/lib/api";
 
 // --- METHODE : RECUPERER LES AVIS D'UN FILM (paginés et triés) ---
@@ -65,4 +65,43 @@ export async function getAvisDuFilm(
             totalPages: Math.ceil(total / parametres.limite),
         },
     };
+}
+
+// --- METHODE : AJOUTER UN NOUVEL AVIS SUR UN FILM ---
+
+export async function creerAvis(
+    idFilm : number,
+    idMembre: number ,
+    donnees : CreerAvisParams
+) {
+
+    // 1. Vérification que le film existe ou renvoie d'erreur
+    const film = await prisma.film.findUnique({
+        where: { id: idFilm }
+    });
+
+    if(!film){
+        throw new ApiError(404, "INTROUVABLE", "Film introuvable")
+    }
+
+    // 2. Vérification que l'utilisateur n'a pas déjà posté un avis sur ce film 
+    const avisExistant = await prisma.avis.findUnique({
+        where: {
+            idMembre_idFilm:{ idMembre: idMembre, idFilm: idFilm}
+        }
+    });
+
+    if(avisExistant){
+        throw new ApiError(409, "CONFLIT", "Vous avez déjà écrit un avis pour ce film.")
+    }
+
+    // 3. Création de l'avis en base de données
+    const avis = await prisma.avis.create({
+        data : {
+            note : donnees.note,
+            critique: donnees.critique,
+            idMembre: idMembre,
+            idFilm: idFilm
+        }
+    })
 }
