@@ -1,7 +1,9 @@
-import { reponseErreur } from "@/lib/api";
-import { getAvisDuFilm } from "@/services/avis.service";
-import { listerAvisSchema } from "@/validators/avis";
+import { ApiError, reponseErreur } from "@/lib/api";
+import { getCurrentUser } from "@/lib/auth";
+import { creerAvis, getAvisDuFilm } from "@/services/avis.service";
+import { creerAvisSchema, listerAvisSchema } from "@/validators/avis";
 import { idSchema } from "@/validators/commun";
+
 
 // endpoint : GET /api/films/{id}/avis
 // Paramètres facultatifs (query params) :
@@ -26,14 +28,6 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
     // 3. Appel du service dédié : getAvisDuFilm
     const avis = await getAvisDuFilm(idFilm, parametres)
 
-    // 4. Si le film demandé n'existe pas on renvoie une erreur
-    if (avis === null) {
-      return Response.json(
-        { statut: 404, code: "INTROUVABLE", message: "Film introuvable" },
-        { status: 404 }
-      );
-    }
-
     // Renvoie des avis
     return Response.json(avis);
 
@@ -42,19 +36,49 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   }
 }
 
+// --- METHODE POUR AJOUTER UN AVIS ---
 
-// --- METHODE POUR AJOUTER UN AVIS --- 
+// endpoint : POST /api/films/{id}/avis
+// Accès : Membre (connecté)
+// Corps attendu (JSON) :
+//   - note     : obligatoire, de 0.5 à 5 par pas de 0.5
+//   - critique : facultative, 2000 caractères maximum
+// Exemple : { "note": 4, "critique": "Visuellement immense..." }
+// Réponse 201 : l'avis créé
+// Erreurs : 400 (données invalides), 401 (non connecté), 404 (film inexistant), 409 (avis déjà publié sur ce film)
 
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }
 ) {
 
-  // 1. Récupérer l'id du film et récupérer l'id de l'utilisateur
-  // 2. Conditions pour que les id soient bien valides 
-  // 3. Vérification que la note est comprise entre 0.5 et 5
-  // 4. Vérification que le contenu de critique ne dépasse pas 2000 caractères
-  // 5. Vérification que le film existe 
-  // 6. Vérification qu'un avis n'a pas déjà été publié par cet utilisateur
-  // 7. Appel du service pour créer un avis 
-  // 8. Renvoyer la réponse JSON statut + contenu 
+  try {
 
+    // 1. Vérification de l'authentification de l'utilisateur
+    const user = await getCurrentUser();
+
+    // Erreur renvoyée si l'utilisateur n'est pas connecté
+    if(!user){
+      throw new ApiError(401, "NON_AUTHENTIFIE", "Connexion requise pour publier un avis"   )
+    }
+
+    // 2. Récupération de l'id du film et vérification
+    const { id } = await params;
+    const idFilm = idSchema.parse(id);
+
+    // 3. Récupération du body et vérification avec le schéma
+    //    Si le corps n'est pas un JSON valide, request.json() lance une SyntaxError (qui donnerait une 500) :
+    //    on la transforme en erreur 400, car c'est le client qui a envoyé des données invalides
+    const body = await request.json().catch(() => {
+      throw new ApiError(400, "VALIDATION", "Le corps de la requête n'est pas un JSON valide");
+    });
+    const donnees = creerAvisSchema.parse(body);
+
+    // 4. Appel du service dédié : creerAvis
+    const avis = await creerAvis(idFilm, user.id , donnees)
+
+    // 5. Renvoie du code et de l'avis 
+    return Response.json(avis, { status: 201});
+    
+  } catch (erreur) {
+    return reponseErreur(erreur)
+  }
 }
