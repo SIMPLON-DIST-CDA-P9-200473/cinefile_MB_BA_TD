@@ -11,12 +11,12 @@ export async function getAvisDuFilm(
 
     // 1. Vérifier que le film existe bien
     const film = await prisma.film.findUnique({
-        where: { id: idFilm}
+        where: { id: idFilm }
     });
 
     // Renvoie une erreur si le film n'est pas trouvé
-    if(!film) {
-      throw new ApiError(404, "INTROUVABLE", "Film introuvable")
+    if (!film) {
+        throw new ApiError(404, "INTROUVABLE", "Film introuvable")
     }
 
     // 2. Préparer le filtre, utilisé à la fois pour chercher et pour compter
@@ -70,9 +70,9 @@ export async function getAvisDuFilm(
 // --- METHODE : AJOUTER UN NOUVEL AVIS SUR UN FILM ---
 
 export async function creerAvis(
-    idFilm : number,
-    idMembre: number ,
-    donnees : CreerAvisParams
+    idFilm: number,
+    idMembre: number,
+    donnees: CreerAvisParams
 ) {
 
     // 1. Vérification que le film existe ou renvoie d'erreur
@@ -80,28 +80,40 @@ export async function creerAvis(
         where: { id: idFilm }
     });
 
-    if(!film){
+    if (!film) {
         throw new ApiError(404, "INTROUVABLE", "Film introuvable")
     }
 
     // 2. Vérification que l'utilisateur n'a pas déjà posté un avis sur ce film 
     const avisExistant = await prisma.avis.findUnique({
         where: {
-            idMembre_idFilm:{ idMembre: idMembre, idFilm: idFilm}
+            idMembre_idFilm: { idMembre: idMembre, idFilm: idFilm }
         }
     });
 
-    if(avisExistant){
+    if (avisExistant) {
         throw new ApiError(409, "CONFLIT", "Vous avez déjà écrit un avis pour ce film.")
     }
 
     // 3. Création de l'avis en base de données
     const avis = await prisma.avis.create({
-        data : {
-            note : donnees.note,
+        data: {
+            note: donnees.note,
             critique: donnees.critique,
             idMembre: idMembre,
             idFilm: idFilm
-        }
+        },
+        select: {
+            id: true,
+            note: true,
+            critique: true,
+            dateCreation: true,
+            dateModification: true,
+            membre: { select: { id: true, pseudo: true, avatar: true } },
+        },
     })
+
+    // 4. Renvoyer l'avis créé au format de la doc API : membre → auteur, note → nombre
+    const { membre, note, ...reste } = avis;
+    return { ...reste, auteur: membre, note: Number(note) };
 }
